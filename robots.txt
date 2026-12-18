@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fimaro-app.github.io/sitemap.xml

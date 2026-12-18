@@ -2,950 +2,252 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fimaro — Робоча область для вашого бізнесу</title>
-<meta name="description" content="Fimaro — десктопний застосунок що замінює 10 окремих сервісів. Клієнти, фінанси, команда, документи, розклад — в одному місці.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fimaro — весь бізнес в одному вікні: клієнти, рахунки, каса, податки</title>
+<meta name="description" content="Fimaro замінює Excel, блокнот і десяток сервісів: клієнти, рахунки з PDF і оплатою, каса, банк, податки ФОП, зарплата, онлайн-запис і команда. 37 модулів, 27 ніш, Free назавжди.">
+<link rel="canonical" href="https://fimaro-app.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fimaro-app.github.io/">
+<meta property="og:title" content="Fimaro — весь бізнес в одному вікні: клієнти, рахунки, каса, податки">
+<meta property="og:description" content="Fimaro замінює Excel, блокнот і десяток сервісів: клієнти, рахунки з PDF і оплатою, каса, банк, податки ФОП, зарплата, онлайн-запис і команда. 37 модулів, 27 ніш, Free назавжди.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%236D4AFF%22/><stop offset=%221%22 stop-color=%22%23B04CFF%22/></linearGradient></defs><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22url(%23g)%22/><text x=%2250%22 y=%2269%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%237C5CFC%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22800%22>F</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-<!-- ── NAV ── -->
 <header class="nav">
-  <div class="container nav-inner">
-    <div class="brand">
-      <div class="brand-logo">F</div>
-      Fimaro
+  <div class="wrap nav-in">
+    <a class="brand" href="./" aria-label="Fimaro"><span class="brand-mark">F</span>Fimaro</a>
+    <nav class="nav-links"><a href="#features"><span data-i18n="nav.features">Можливості</span></a><a href="#niches"><span data-i18n="nav.niches">Ніші</span></a><a href="#pricing"><span data-i18n="nav.pricing">Тарифи</span></a><a href="#faq"><span data-i18n="nav.faq">Питання</span></a></nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language"><button data-lang="uk" class="on">UA</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+      <a class="btn btn-primary btn-sm" href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" data-dl><span data-i18n="nav.download">Скачати безкоштовно</span></a>
+      <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
-    <nav class="nav-links">
-      <a href="#features" data-i18n="nav.features">Можливості</a>
-      <a href="#pricing" data-i18n="nav.pricing">Тарифи</a>
-      <a href="#faq" data-i18n="nav.faq">Питання</a>
-    </nav>
-    <div class="lang-switcher">
-      <button class="lang-btn active" data-lang="uk">UA</button>
-      <button class="lang-btn" data-lang="ru">RU</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-    </div>
-    <a href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" class="btn btn-primary btn-sm" id="dl-win-nav" data-i18n="nav.download">Скачати безкоштовно</a>
   </div>
+  <div class="mnav"><a href="#features"><span data-i18n="nav.features">Можливості</span></a><a href="#niches"><span data-i18n="nav.niches">Ніші</span></a><a href="#pricing"><span data-i18n="nav.pricing">Тарифи</span></a><a href="#faq"><span data-i18n="nav.faq">Питання</span></a><a class="btn btn-primary" href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 5.6 10.2 4.6v6.9H3zM11.1 4.5 21 3.1v8.4h-9.9zM3 12.5h7.2v6.9L3 18.4zM11.1 12.5H21v8.4l-9.9-1.4z"/></svg><span data-i18n="btn.download">Скачати для Windows</span></a></div>
 </header>
-
-<!-- ── HERO ── -->
+<main>
 <section class="hero">
-  <div class="hero-bg">
-    <div class="hero-glow"></div>
-    <div class="hero-grid"></div>
-  </div>
-  <div class="container hero-inner">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        <span data-i18n="hero.badge">Десктоп-застосунок · Windows</span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">37 модулів · 27 готових ніш · Windows</span></span>
+      <h1 data-i18n="hero.title">Весь бізнес.<br><span class="grad">Одне вікно.</span></h1>
+      <p class="lead" data-i18n="hero.sub">Клієнти, рахунки, каса, податки, зарплата, онлайн-запис і команда — в одному швидкому застосунку. Замість Excel, блокнота і десятка вкладок.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 5.6 10.2 4.6v6.9H3zM11.1 4.5 21 3.1v8.4h-9.9zM3 12.5h7.2v6.9L3 18.4zM11.1 12.5H21v8.4l-9.9-1.4z"/></svg><span data-i18n="btn.download">Скачати для Windows</span></a>
+        <a class="btn btn-ghost" href="#pricing"><span data-i18n="btn.pricing">Дивитись тарифи</span></a>
       </div>
-      <h1>
-        <span data-i18n="hero.title1">Ваш бізнес.</span><br>
-        <span class="grad-text" data-i18n="hero.title2">Одна вкладка.</span>
-      </h1>
-      <p class="hero-sub" data-i18n="hero.sub">
-        Fimaro — це не CRM і не планувальник. Це повна робоча область: клієнти, фінанси, команда, документи, розклад і аналітика — в одному швидкому застосунку.
-      </p>
-      <div class="hero-actions">
-        <a href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" class="btn btn-primary btn-lg" id="dl-win-hero">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-          <span data-i18n="hero.dl_win">Скачати для Windows</span>
-        </a>
-        <a href="#features" class="btn btn-ghost btn-lg" data-i18n="hero.explore">Що всередині →</a>
-      </div>
-      <div class="hero-trust">
-        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="hero.trust1">Безкоштовний план назавжди</span></span>
-        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="hero.trust2">Дані у вашій хмарі</span></span>
-        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="hero.trust3">Повністю українською</span></span>
-      </div>
+      <div class="dl-meta"></div>
+      <div class="checks"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="check.free">Free назавжди</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="check.nocard">Без картки</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="check.ua">Українською</span></span></div>
     </div>
-
     <div class="hero-visual">
-      <div class="mock-window">
-        <div class="mock-bar">
-          <div class="mock-dots"><span></span><span></span><span></span></div>
-          <div class="mock-url">Fimaro</div>
-        </div>
-        <img src="Full.jpg" alt="Fimaro Dashboard" class="mock-img">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── STATS ── -->
-<div class="container">
-  <div class="stats-row">
-    <div class="stat-item">
-      <div class="stat-num">29+</div>
-      <div class="stat-label" data-i18n="stats.modules">модулів у застосунку</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">4</div>
-      <div class="stat-label" data-i18n="stats.niches">готові ніші з коробки</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num" data-i18n="stats.setup_num">&lt;2 хв</div>
-      <div class="stat-label" data-i18n="stats.setup">від встановлення до першого клієнта</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">₴0</div>
-      <div class="stat-label" data-i18n="stats.free">безкоштовний план назавжди</div>
-    </div>
-  </div>
-</div>
-
-<!-- ── NICHES ── -->
-<div class="niches-strip">
-  <div class="container">
-    <p class="niches-label" data-i18n="niches.label">Для всіх хто веде власну справу</p>
-    <div class="niches-row">
-      <a class="niche" href="freelance/index.html">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        <span data-i18n="niche.freelancer">Фрілансери</span>
-      </a>
-      <div class="niche-sep"></div>
-      <a class="niche" href="fop/index.html">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 3 5-7"/></svg>
-        <span data-i18n="niche.accountant">Бухгалтери / ФОП</span>
-      </a>
-      <div class="niche-sep"></div>
-      <a class="niche" href="it/index.html">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        <span data-i18n="niche.it">IT-агенції</span>
-      </a>
-      <div class="niche-sep"></div>
-      <a class="niche" href="salon/index.html">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.5L18 9l-4.1 1.5L12 15l-1.9-4.5L6 9l4.1-1.5z"/></svg>
-        <span data-i18n="niche.beauty">Салони краси</span>
-      </a>
-      <div class="niche-sep"></div>
-      <a class="niche" href="smm/index.html">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
-        <span data-i18n="niche.smm">SMM-агенції</span>
-      </a>
-      <div class="niche-sep"></div>
-      <div class="niche">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/></svg>
-        <span data-i18n="niche.atelier">Ательє / Студії</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ── WHO IS IT FOR ── -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-tag" data-i18n="who.tag">ДЛЯ КОГО FIMARO</div>
-      <h2 data-i18n="who.title">Для кого зроблено Fimaro</h2>
-      <p class="section-sub" data-i18n="who.sub">П'ять ніш, де хаос у клієнтах, рахунках і дедлайнах — звичайна справа. Знайоме?</p>
-    </div>
-    <div class="audience-grid">
-      <a class="audience-card" href="freelance/index.html">
-        <div class="audience-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h4 data-i18n="who.free.title">Фрілансер</h4>
-        <p data-i18n="who.free.desc">Рахунки в Excel, клієнти в блокноті, дедлайни в голові? Веди все в одному місці — від першого ліда до оплаченого рахунку.</p>
-      </a>
-      <a class="audience-card" href="fop/index.html">
-        <div class="audience-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 3 5-7"/></svg></div>
-        <h4 data-i18n="who.acc.title">Бухгалтер / ФОП</h4>
-        <p data-i18n="who.acc.desc">Забув коли платити ЄСВ чи ПДФО? Податковий календар і автоматичні розрахунки знімають цю турботу.</p>
-      </a>
-      <a class="audience-card" href="smm/index.html">
-        <div class="audience-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div>
-        <h4 data-i18n="who.smm.title">SMM-агенція</h4>
-        <p data-i18n="who.smm.desc">Контент-план у Trello, паролі клієнтів у нотатках? Веди кожного клієнта в одному застосунку, з доступами під замком.</p>
-      </a>
-      <a class="audience-card" href="salon/index.html">
-        <div class="audience-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.5L18 9l-4.1 1.5L12 15l-1.9-4.5L6 9l4.1-1.5z"/></svg></div>
-        <h4 data-i18n="who.beauty.title">Салон краси</h4>
-        <p data-i18n="who.beauty.desc">Клієнти записуються в директ, каса рахується на калькуляторі? Онлайн-запис і каса рахують все самі.</p>
-      </a>
-      <a class="audience-card" href="it/index.html">
-        <div class="audience-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
-        <h4 data-i18n="who.it.title">IT-агенція</h4>
-        <p data-i18n="who.it.desc">Проекти в Jira, рахунки в Excel, команда в Slack? Об'єднай усе — від задачі до оплаченого інвойсу.</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ── COMPARE ── -->
-<section class="section section-dim">
-  <div class="container container-narrow">
-    <div class="compare-head">
-      <div class="section-tag" data-i18n="cmp.tag">ЧОМУ НЕ EXCEL</div>
-      <h2 data-i18n="cmp.title">Таблиця — це ілюзія контролю</h2>
-      <p class="section-sub" data-i18n="cmp.sub">Excel не нагадає, кому виставити рахунок сьогодні</p>
-    </div>
-  </div>
-  <div class="container">
-    <div class="compare-row">
-      <div class="compare-card pain">
-        <div class="compare-card-head">
-          <h4 data-i18n="cmp.pain.title">Excel / блокнот</h4>
-          <span class="tag">😩</span>
-        </div>
-        <ul class="compare-list">
-          <li data-i18n="cmp.pain.1">Рахунок клієнту — 20 хвилин копіювання шаблону вручну</li>
-          <li data-i18n="cmp.pain.2">Забув хто оплатив, хто ні — плутанина в кінці місяця</li>
-          <li data-i18n="cmp.pain.3">Файл лежить в тебе одного — команда нічого не бачить</li>
-          <li data-i18n="cmp.pain.4">Про податковий дедлайн дізнався в останній день</li>
-        </ul>
-      </div>
-      <div class="compare-card win">
-        <div class="compare-card-head">
-          <h4 data-i18n="cmp.win.title">Fimaro</h4>
-          <span class="tag">✓</span>
-        </div>
-        <ul class="compare-list">
-          <li data-i18n="cmp.win.1">Рахунок з PDF і логотипом — готовий за 30 секунд</li>
-          <li data-i18n="cmp.win.2">Оплата фіксується сама, статус видно одразу</li>
-          <li data-i18n="cmp.win.3">Дані в хмарі — доступні команді з будь-якого пристрою</li>
-          <li data-i18n="cmp.win.4">Податковий календар нагадує про дедлайн заздалегідь</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FEATURES ── -->
-<section class="section" id="features">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-tag" data-i18n="features.tag">МОЖЛИВОСТІ</div>
-      <h2 data-i18n="features.title">Все що потрібно — вже всередині</h2>
-      <p class="section-sub" data-i18n="features.sub">29+ модулів, що підключаються під вашу нішу автоматично. Зайве — вимикається в один клік.</p>
-    </div>
-
-    <div class="features-bento">
-
-      <div class="bento-card bento-wide">
-        <div class="bento-icon" style="color:#7C5CFC">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <h3 data-i18n="feat.clients.title">Клієнти та воронка продажів</h3>
-        <p data-i18n="feat.clients.desc">Картки клієнтів, Kanban-воронка від ліда до угоди, аналітика по конверсії та доходу. Клієнтський портал — клієнт бачить свої рахунки онлайн.</p>
-        <div class="bento-tags">
-          <span data-i18n="feat.clients.t1">Клієнти</span><span data-i18n="feat.clients.t2">Воронка</span><span data-i18n="feat.clients.t3">Портал</span>
-        </div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-icon" style="color:#22C55E">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-        </div>
-        <h3 data-i18n="feat.finance.title">Рахунки та фінанси</h3>
-        <p data-i18n="feat.finance.desc">PDF-рахунки, оплата карткою або крипто. Повторювані рахунки — генеруються автоматично. Нагадування клієнту якщо не оплатив.</p>
-        <div class="bento-tags"><span>PRO</span></div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-icon" style="color:#F59E0B">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        </div>
-        <h3 data-i18n="feat.tasks.title">Задачі та проекти</h3>
-        <p data-i18n="feat.tasks.desc">Kanban-дошка, дедлайни, пріоритети, таймер робочого часу. Вставка скріншотів прямо з буфера (Ctrl+V).</p>
-      </div>
-
-      <div class="bento-card bento-wide">
-        <div class="bento-icon" style="color:#38BDF8">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
-        </div>
-        <h3 data-i18n="feat.cash.title">Каса, банк і зарплата</h3>
-        <p data-i18n="feat.cash.desc">ПКО/РКО з ПДВ та акцизом, кілька банківських рахунків, нарахування зарплати з автоматичним розрахунком ПДФО і ЄСВ. ПРРО для фіскальних чеків і Z-звітів.</p>
-        <div class="bento-tags">
-          <span data-i18n="feat.cash.t1">Каса</span><span data-i18n="feat.cash.t2">Банк</span><span data-i18n="feat.cash.t3">Зарплата</span><span>ПРРО</span>
-        </div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-icon" style="color:#F472B6">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        </div>
-        <h3 data-i18n="feat.booking.title">Онлайн-запис для салонів</h3>
-        <p data-i18n="feat.booking.desc">Клієнт сам бронює час за посиланням. Ви налаштовуєте робочі години і отримуєте запис в розкладі.</p>
-        <div class="bento-tags"><span data-i18n="feat.booking.t1">Салони краси</span></div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-icon" style="color:#A78BFA">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <h3 data-i18n="feat.team.title">Команда та права доступу</h3>
-        <p data-i18n="feat.team.desc">Запрошуй співробітників, обирай кому які модулі видно. Облік персоналу, накази HR, особові картки.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── SHOWCASE: CALENDAR ── -->
-<section class="section">
-  <div class="container">
-    <div class="showcase">
-      <div class="showcase-img">
-        <img src="calendar.jpg" alt="Календар платежів Fimaro">
-      </div>
-      <div class="showcase-text">
-        <h3 data-i18n="sc.cal.title">Календар платежів</h3>
-        <p data-i18n="sc.cal.desc">Усі майбутні надходження, витрати, зарплати й податки — в одному списку, з датами і статусом "прострочено / через N днів". Щоб планувати наперед, а не дізнаватись про дедлайн в останній день.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── SHOWCASE: SECURITY ── -->
-<section class="section">
-  <div class="container">
-    <div class="showcase reverse">
-      <div class="showcase-glow br"></div>
-      <div class="showcase-img">
-        <img src="secureti.jpg" alt="Безпека акаунта Fimaro">
-      </div>
-      <div class="showcase-text">
-        <h3 data-i18n="sc.sec.title">Безпека без компромісів</h3>
-        <p data-i18n="sc.sec.desc">Дані клієнтів і фінанси бізнесу — чутлива інформація. Fimaro захищає акаунт на кількох рівнях, а не одним паролем.</p>
-        <div class="showcase-list">
-          <div class="showcase-list-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
-            <span data-i18n="sc.sec.l1">Двофакторна автентифікація (Google Authenticator)</span>
-          </div>
-          <div class="showcase-list-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <span data-i18n="sc.sec.l2">AES-шифрування паролів</span>
-          </div>
-          <div class="showcase-list-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>
-            <span data-i18n="sc.sec.l3">Активні сесії — бачите всі пристрої, з яких заходили</span>
-          </div>
-          <div class="showcase-list-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
-            <span data-i18n="sc.sec.l4">Дані у хмарі Google (Firebase), не лише на вашому диску</span>
+      <div class="app" aria-hidden="true">
+        <div class="app-bar"><i></i><i></i><i></i><b>Fimaro</b></div>
+        <div class="app-body">
+          <div class="app-side"><div class="app-biz"><em>Л</em><span data-i18n="mk.biz">Студія «Лінія»</span></div><div class="app-nav"><span class="on" data-i18n="mk.side.1">Дашборд</span><span data-i18n="mk.side.2">Клієнти</span><span data-i18n="mk.side.3">Рахунки</span><span data-i18n="mk.side.4">Каса</span><span data-i18n="mk.side.5">Календар платежів</span><span data-i18n="mk.side.6">Задачі</span><span data-i18n="mk.side.7">Склад</span><span data-i18n="mk.side.8">Команда</span></div></div>
+          <div class="app-main">
+            <div class="app-h"><span data-i18n="mk.h">Огляд</span><small data-i18n="mk.month">Грудень</small></div>
+            <div class="kpis">
+              <div class="kpi"><small data-i18n="mk.k1">Дохід за місяць</small><b>₴184 300</b><span class="up" data-i18n="mk.k1d">+18% до листопада</span></div>
+              <div class="kpi"><small data-i18n="mk.k2">Чекає оплати</small><b>₴23 900</b><span class="warn" data-i18n="mk.k2d">3 рахунки</span></div>
+              <div class="kpi"><small data-i18n="mk.k3">Клієнтів</small><b>142</b><span class="up" data-i18n="mk.k3d">+9 нових</span></div>
+            </div>
+            <div class="chart"><svg viewBox="0 0 300 96" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B6CFF" stop-opacity=".55"/><stop offset="1" stop-color="#8B6CFF" stop-opacity="0"/></linearGradient></defs><path d="M0 78 C30 70 45 74 70 60 S120 52 140 44 S190 50 210 34 S260 20 300 12 L300 96 L0 96 Z" fill="url(#ga)"/><path d="M0 78 C30 70 45 74 70 60 S120 52 140 44 S190 50 210 34 S260 20 300 12" fill="none" stroke="#A48CFF" stroke-width="2.5"/><circle cx="300" cy="12" r="4" fill="#fff"/></svg></div>
+            <div class="rows"><div class="row"><div><span data-i18n="mk.r1">Рахунок #0142 · ТОВ «Вектор»</span><small data-i18n="mk.r1d">сьогодні</small></div><div>₴12 400</div><span class="pill ok" data-i18n="mk.paid">Оплачено</span></div><div class="row"><div><span data-i18n="mk.r2">Рахунок #0141 · Олена Коваль</span><small data-i18n="mk.r2d">до 22.12</small></div><div>₴8 900</div><span class="pill part" data-i18n="mk.part">Частково</span></div><div class="row"><div><span data-i18n="mk.r3">Рахунок #0139 · ФОП Мельник</span><small data-i18n="mk.r3d">прострочено 4 дні</small></div><div>₴15 000</div><span class="pill late" data-i18n="mk.late">Борг</span></div></div>
           </div>
         </div>
       </div>
+      <div class="float f1" aria-hidden="true"><span class="ic mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-i18n="mk.f1">Оплату отримано</b><small data-i18n="mk.f1s">#0142 · ₴12 400 · Monobank</small></div></div>
+      <div class="float f2" aria-hidden="true"><span class="ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><b data-i18n="mk.f2">ЄСВ через 3 дні</b><small data-i18n="mk.f2s">Податковий календар</small></div></div>
+      <div class="float f3" aria-hidden="true"><span class="ic violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b data-i18n="mk.f3">Новий онлайн-запис</b><small data-i18n="mk.f3s">Олена · пт, 14:30</small></div></div>
+    </div>
+  </div>
+</section>
+<section class="marquee-wrap">
+  <div class="wrap"><p class="marquee-title" data-i18n="m.title">Готові налаштування для 27 ніш — оберіть свою, і потрібні модулі ввімкнуться самі</p></div>
+  <div class="marquee"><div class="marquee-track"><span class="chip" style="--c:#4F8EF7"><i></i><span data-i18n="nn.freelancer">Фрілансер</span></span><span class="chip" style="--c:#34D399"><i></i><span data-i18n="nn.accountant">Бухгалтер / ФОП</span></span><span class="chip" style="--c:#A78BFA"><i></i><span data-i18n="nn.smm">SMM / Маркетолог</span></span><span class="chip" style="--c:#F472B6"><i></i><span data-i18n="nn.beauty">Салон краси</span></span><span class="chip" style="--c:#38BDF8"><i></i><span data-i18n="nn.it_agency">IT-агенція</span></span><span class="chip" style="--c:#FBBF24"><i></i><span data-i18n="nn.photographer">Фотограф / Відеограф</span></span><span class="chip" style="--c:#F97316"><i></i><span data-i18n="nn.ad_agency">Рекламне агентство</span></span><span class="chip" style="--c:#8B5CF6"><i></i><span data-i18n="nn.atelier">Ательє</span></span><span class="chip" style="--c:#64748B"><i></i><span data-i18n="nn.sto">СТО / Автосервіс</span></span><span class="chip" style="--c:#06B6D4"><i></i><span data-i18n="nn.car_wash">Автомийка</span></span><span class="chip" style="--c:#0EA5E9"><i></i><span data-i18n="nn.real_estate">Агентство нерухомості</span></span><span class="chip" style="--c:#10B981"><i></i><span data-i18n="nn.fitness">Фітнес-клуб</span></span><span class="chip" style="--c:#EF4444"><i></i><span data-i18n="nn.dental">Стоматологія</span></span><span class="chip" style="--c:#0EA5E9"><i></i><span data-i18n="nn.lawyer">Юрист / Нотаріус</span></span><span class="chip" style="--c:#EF4444"><i></i><span data-i18n="nn.clinic">Лікар / Клініка</span></span><span class="chip" style="--c:#D97706"><i></i><span data-i18n="nn.restaurant">Ресторан / Кафе</span></span><span class="chip" style="--c:#92400E"><i></i><span data-i18n="nn.construction">Будівництво / Ремонт</span></span><span class="chip" style="--c:#10B981"><i></i><span data-i18n="nn.tutor">Репетитор / Освіта</span></span><span class="chip" style="--c:#EC4899"><i></i><span data-i18n="nn.dropshipping">Дропшипінг</span></span><span class="chip" style="--c:#F59E0B"><i></i><span data-i18n="nn.ecommerce">Інтернет-магазин</span></span><span class="chip" style="--c:#F97316"><i></i><span data-i18n="nn.sushi">Суші / Ресторан</span></span><span class="chip" style="--c:#14B8A6"><i></i><span data-i18n="nn.recruiting">Рекрутингова агенція</span></span><span class="chip" style="--c:#6366F1"><i></i><span data-i18n="nn.insurance">Страховий агент/брокер</span></span><span class="chip" style="--c:#0D9488"><i></i><span data-i18n="nn.translator">Перекладацьке бюро</span></span><span class="chip" style="--c:#CA8A04"><i></i><span data-i18n="nn.consulting">Консалтинг / Коучинг</span></span><span class="chip" style="--c:#78716C"><i></i><span data-i18n="nn.architecture">Архітектурне бюро</span></span><span class="chip" style="--c:#C026D3"><i></i><span data-i18n="nn.design_studio">Веб / Дизайн-студія</span></span><span class="chip" style="--c:#4F8EF7"><i></i><span aria-hidden="true" data-i18n="nn.freelancer">Фрілансер</span></span><span class="chip" style="--c:#34D399"><i></i><span aria-hidden="true" data-i18n="nn.accountant">Бухгалтер / ФОП</span></span><span class="chip" style="--c:#A78BFA"><i></i><span aria-hidden="true" data-i18n="nn.smm">SMM / Маркетолог</span></span><span class="chip" style="--c:#F472B6"><i></i><span aria-hidden="true" data-i18n="nn.beauty">Салон краси</span></span><span class="chip" style="--c:#38BDF8"><i></i><span aria-hidden="true" data-i18n="nn.it_agency">IT-агенція</span></span><span class="chip" style="--c:#FBBF24"><i></i><span aria-hidden="true" data-i18n="nn.photographer">Фотограф / Відеограф</span></span><span class="chip" style="--c:#F97316"><i></i><span aria-hidden="true" data-i18n="nn.ad_agency">Рекламне агентство</span></span><span class="chip" style="--c:#8B5CF6"><i></i><span aria-hidden="true" data-i18n="nn.atelier">Ательє</span></span><span class="chip" style="--c:#64748B"><i></i><span aria-hidden="true" data-i18n="nn.sto">СТО / Автосервіс</span></span><span class="chip" style="--c:#06B6D4"><i></i><span aria-hidden="true" data-i18n="nn.car_wash">Автомийка</span></span><span class="chip" style="--c:#0EA5E9"><i></i><span aria-hidden="true" data-i18n="nn.real_estate">Агентство нерухомості</span></span><span class="chip" style="--c:#10B981"><i></i><span aria-hidden="true" data-i18n="nn.fitness">Фітнес-клуб</span></span><span class="chip" style="--c:#EF4444"><i></i><span aria-hidden="true" data-i18n="nn.dental">Стоматологія</span></span><span class="chip" style="--c:#0EA5E9"><i></i><span aria-hidden="true" data-i18n="nn.lawyer">Юрист / Нотаріус</span></span><span class="chip" style="--c:#EF4444"><i></i><span aria-hidden="true" data-i18n="nn.clinic">Лікар / Клініка</span></span><span class="chip" style="--c:#D97706"><i></i><span aria-hidden="true" data-i18n="nn.restaurant">Ресторан / Кафе</span></span><span class="chip" style="--c:#92400E"><i></i><span aria-hidden="true" data-i18n="nn.construction">Будівництво / Ремонт</span></span><span class="chip" style="--c:#10B981"><i></i><span aria-hidden="true" data-i18n="nn.tutor">Репетитор / Освіта</span></span><span class="chip" style="--c:#EC4899"><i></i><span aria-hidden="true" data-i18n="nn.dropshipping">Дропшипінг</span></span><span class="chip" style="--c:#F59E0B"><i></i><span aria-hidden="true" data-i18n="nn.ecommerce">Інтернет-магазин</span></span><span class="chip" style="--c:#F97316"><i></i><span aria-hidden="true" data-i18n="nn.sushi">Суші / Ресторан</span></span><span class="chip" style="--c:#14B8A6"><i></i><span aria-hidden="true" data-i18n="nn.recruiting">Рекрутингова агенція</span></span><span class="chip" style="--c:#6366F1"><i></i><span aria-hidden="true" data-i18n="nn.insurance">Страховий агент/брокер</span></span><span class="chip" style="--c:#0D9488"><i></i><span aria-hidden="true" data-i18n="nn.translator">Перекладацьке бюро</span></span><span class="chip" style="--c:#CA8A04"><i></i><span aria-hidden="true" data-i18n="nn.consulting">Консалтинг / Коучинг</span></span><span class="chip" style="--c:#78716C"><i></i><span aria-hidden="true" data-i18n="nn.architecture">Архітектурне бюро</span></span><span class="chip" style="--c:#C026D3"><i></i><span aria-hidden="true" data-i18n="nn.design_studio">Веб / Дизайн-студія</span></span></div></div>
+</section>
+
+<section class="sec-tight">
+  <div class="wrap stats">
+    <div class="stat rv"><b>37</b><span data-i18n="st.1">модулів в одному застосунку</span></div>
+    <div class="stat rv"><b>27</b><span data-i18n="st.2">готових ніш з коробки</span></div>
+    <div class="stat rv"><b data-i18n="st.3n">2 хв</b><span data-i18n="st.3">від встановлення до першого рахунку</span></div>
+    <div class="stat rv"><b class="grad">₴0</b><span data-i18n="st.4">щоб почати</span></div>
+  </div>
+</section>
+<section class="sec sec-dark">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow" data-i18n="swap.tag">Замість зоопарку сервісів</span><h2 data-i18n="swap.title">Одна підписка замість <span class="grad">десяти вкладок</span></h2><p class="lead" data-i18n="swap.sub">Кожен окремий інструмент — це ще один пароль, ще одна оплата і ще одне місце, де губляться дані.</p></div>
+    <div class="swap">
+      <div class="tools rv"><span class="tool" data-i18n="swap.t1">Excel з клієнтами</span><span class="tool" data-i18n="swap.t2">Блокнот із записами</span><span class="tool" data-i18n="swap.t3">Trello</span><span class="tool" data-i18n="swap.t4">Калькулятор податків</span><span class="tool" data-i18n="swap.t5">Шаблон рахунку в Word</span><span class="tool" data-i18n="swap.t6">Паролі в нотатках</span><span class="tool" data-i18n="swap.t7">Нагадування в Telegram</span><span class="tool" data-i18n="swap.t8">Касова книга на папері</span></div>
+      <div class="swap-arrow rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      <div class="one rv"><span class="brand"><span class="brand-mark">F</span>Fimaro</span><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="swap.f1">Клієнти, угоди й історія — в одній картці</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="swap.f2">Рахунок з PDF і посиланням на оплату за 30 секунд</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="swap.f3">Каса, банк і календар платежів поруч</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="swap.f4">Податки ФОП і зарплата рахуються самі</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="swap.f5">Команда бачить лише те, що їй дозволено</span></li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- ── MODULE LIST ── -->
-<section class="section section-dim">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-tag" data-i18n="modules.tag">МОДУЛІ</div>
-      <h2 data-i18n="modules.title">29+ модулів в одному застосунку</h2>
-      <p class="section-sub" data-i18n="modules.sub">Підключаються автоматично під обрану нішу. Непотрібні — вимкнені за замовчуванням.</p>
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="compare">
+      <div class="cmp bad rv"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="cmp.bad">Як зараз</span></h3><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="cmp.b1">Рахунок клієнту — 20 хвилин копіювання шаблону</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="cmp.b2">Хто оплатив, а хто ні — з’ясовуєте в кінці місяця</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="cmp.b3">Про податковий дедлайн дізнаєтесь в останній день</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span data-i18n="cmp.b4">Файл лежить в одного — команда нічого не бачить</span></li></ul></div>
+      <div class="cmp good rv"><h3><span class="brand-mark" style="width:28px;height:28px;font-size:14px">F</span><span data-i18n="cmp.good">З Fimaro</span></h3><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="cmp.g1">PDF-рахунок з логотипом і кнопкою оплати — 30 секунд</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="cmp.g2">Оплата підтягується сама, борги видно одразу</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="cmp.g3">Календар нагадає про ЄСВ, ЄП і зарплату заздалегідь</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="cmp.g4">Дані в хмарі — команда працює з будь-якого комп’ютера</span></li></ul></div>
     </div>
-    <div class="module-grid">
 
-      <div class="module-col">
-        <div class="module-col-title" data-i18n="mod.col1.title">Бізнес та клієнти</div>
-        <ul>
-          <li data-i18n="mod.col1.1">Клієнти</li>
-          <li data-i18n="mod.col1.2">Воронка продажів</li>
-          <li data-i18n="mod.col1.3">Проекти</li>
-          <li data-i18n="mod.col1.4">Задачі</li>
-          <li data-i18n="mod.col1.5">Таймер</li>
-          <li data-i18n="mod.col1.6">Нотатки</li>
-          <li data-i18n="mod.col1.7">Шаблони документів</li>
-        </ul>
+    <div class="feat" style="margin-top:140px">
+      <div class="feat-text rv"><span class="eyebrow" data-i18n="f1.tag">Рахунки</span><h2 data-i18n="f1.title">Рахунки, які <span class="grad">оплачують вчасно</span></h2><p class="lead" data-i18n="f1.sub">Виставили — надіслали — отримали гроші. Fimaro сам відстежує оплату й нагадує тим, хто забув.</p><ul class="bul"><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f1.b1"><b>PDF рахунку, акта і накладної</b> з вашими реквізитами й логотипом</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f1.b2"><b>Посилання на оплату через Monobank</b> — статус оновлюється сам</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f1.b3"><b>Часткові оплати</b> й переплати видно в рахунку</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f1.b4"><b>Нагадування боржникам</b> і повторювані рахунки для постійних клієнтів</span></li></ul></div>
+      <div class="stage rv"><div class="doc" aria-hidden="true">
+          <div class="doc-top"><div class="doc-logo">Т</div><h4><span data-i18n="mk.inv">Рахунок</span><small data-i18n="mk.inv.n">№ 0142 від 18.12.2026</small></h4></div>
+          <div class="doc-meta"><div><small data-i18n="mk.inv.from">Від</small><b data-i18n="mk.inv.fromv">ФОП Ткаченко О.</b></div><div><small data-i18n="mk.inv.to">Кому</small><b data-i18n="mk.inv.tov">ТОВ «Вектор»</b></div></div>
+          <div class="doc-line"><span data-i18n="mk.inv.l1">Дизайн лендингу</span><span>1</span><span>₴7 000</span></div><div class="doc-line"><span data-i18n="mk.inv.l2">Адаптив під мобільні</span><span>1</span><span>₴3 400</span></div><div class="doc-line"><span data-i18n="mk.inv.l3">Супровід, грудень</span><span>1</span><span>₴2 000</span></div>
+          <div class="doc-total"><span data-i18n="mk.inv.total">До сплати</span><b>₴12 400</b></div>
+          <div class="paybtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="mk.inv.pay">Оплатити через Monobank</span></div>
+          <div class="stamp" data-i18n="mk.stamp">ОПЛАЧЕНО</div>
+        </div>
+        <div class="mini" style="left:18px;bottom:18px"><span class="ic amber" style="background:var(--amber-soft);color:#B45309"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><span data-i18n="mk.rem">Нагадування надіслано</span><small data-i18n="mk.rem.s">ФОП Мельник · #0139</small></div></div>
       </div>
+    </div>
 
-      <div class="module-col">
-        <div class="module-col-title" data-i18n="mod.col2.title">Фінанси</div>
-        <ul>
-          <li data-i18n="mod.col2.1">Рахунки (PDF + email)</li>
-          <li data-i18n="mod.col2.2">Повторювані рахунки</li>
-          <li data-i18n="mod.col2.3">Договори</li>
-          <li data-i18n="mod.col2.4">Фінанси</li>
-          <li data-i18n="mod.col2.5">Каса (ПКО/РКО)</li>
-          <li data-i18n="mod.col2.6">Банк</li>
-          <li data-i18n="mod.col2.7">Конвертер валют</li>
-          <li data-i18n="mod.col2.8">Календар платежів</li>
-        </ul>
-      </div>
+    <div class="feat flip">
+      <div class="feat-text rv"><span class="eyebrow" data-i18n="f2.tag">Гроші й податки</span><h2 data-i18n="f2.title">Знаєте, скільки грошей буде <span class="grad">через місяць</span></h2><p class="lead" data-i18n="f2.sub">Каса, банк, зарплата й податки в одному місці — і календар, який показує все, що треба оплатити або отримати.</p><ul class="bul"><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f2.b1"><b>Каса ПКО/РКО</b> з автонумерацією, банк і звірка виписок</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f2.b2"><b>Календар платежів</b>: надходження, витрати, податки й зарплати з дедлайнами</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f2.b3"><b>Податки ФОП</b> — ЄП, ЄСВ, ВЗ — і нагадування заздалегідь</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f2.b4"><b>Зарплата</b> з ПДФО, ВЗ і ЄСВ, оклад або погодинна, ₴ / $ / €; <b>ПРРО</b> через Checkbox</span></li></ul></div>
+      <div class="stage mint rv"><div class="cal" aria-hidden="true"><div class="cal-h"><span data-i18n="mk.cal">Календар платежів</span><small data-i18n="mk.cal.s">наступні 30 днів</small></div><div class="cal-row"><div class="cal-d">18<small data-i18n="mk.dec">гру</small></div><div><b data-i18n="mk.c1">Оплата від ТОВ «Вектор»</b><em data-i18n="mk.c1s">рахунок #0141</em></div>
+            <div style="text-align:right"><div class="amt in">+₴8 900</div><span class="chip-s ok" data-i18n="mk.today">сьогодні</span></div></div><div class="cal-row"><div class="cal-d">20<small data-i18n="mk.dec">гру</small></div><div><b data-i18n="mk.c2">ЄСВ за IV квартал</b><em data-i18n="mk.c2s">податок</em></div>
+            <div style="text-align:right"><div class="amt out">−₴1 902</div><span class="chip-s soon" data-i18n="mk.soon">через 3 дні</span></div></div><div class="cal-row"><div class="cal-d">25<small data-i18n="mk.dec">гру</small></div><div><b data-i18n="mk.c3">Зарплата команді</b><em data-i18n="mk.c3s">3 співробітники</em></div>
+            <div style="text-align:right"><div class="amt out">−₴64 500</div><span class="chip-s ok" data-i18n="mk.ok">заплановано</span></div></div><div class="cal-row"><div class="cal-d">01<small data-i18n="mk.jan">січ</small></div><div><b data-i18n="mk.c4">Оренда офісу</b><em data-i18n="mk.c4s">регулярний платіж</em></div>
+            <div style="text-align:right"><div class="amt out">−₴18 000</div><span class="chip-s ok" data-i18n="mk.ok">заплановано</span></div></div></div></div>
+    </div>
 
-      <div class="module-col">
-        <div class="module-col-title" data-i18n="mod.col3.title">ФОП і звіти</div>
-        <ul>
-          <li data-i18n="mod.col3.1">Зарплата (ПДФО/ЄСВ)</li>
-          <li>ПРРО</li>
-          <li data-i18n="mod.col3.3">Податковий календар</li>
-          <li data-i18n="mod.col3.4">Аналітика бізнесу</li>
-          <li data-i18n="mod.col3.5">Квартальні звіти</li>
-        </ul>
-      </div>
-
-      <div class="module-col">
-        <div class="module-col-title" data-i18n="mod.col4.title">Спеціалізовані</div>
-        <ul>
-          <li data-i18n="mod.col4.1">Розклад та записи</li>
-          <li data-i18n="mod.col4.2">Онлайн-бронювання</li>
-          <li data-i18n="mod.col4.3">Послуги</li>
-          <li data-i18n="mod.col4.4">Склад</li>
-          <li data-i18n="mod.col4.5">Контент-план (SMM)</li>
-          <li data-i18n="mod.col4.6">Портфоліо</li>
-          <li data-i18n="mod.col4.7">Акаунти соцмереж</li>
-        </ul>
-      </div>
-
-      <div class="module-col">
-        <div class="module-col-title" data-i18n="mod.col5.title">Команда і безпека</div>
-        <ul>
-          <li data-i18n="mod.col5.1">Команда / HR</li>
-          <li data-i18n="mod.col5.2">Персонал</li>
-          <li data-i18n="mod.col5.3">Клієнтський портал</li>
-          <li data-i18n="mod.col5.4">Паролі</li>
-          <li data-i18n="mod.col5.5">API та інтеграції</li>
-          <li data-i18n="mod.col5.6">2FA (Google Auth)</li>
-          <li data-i18n="mod.col5.7">Підтримка</li>
-        </ul>
-      </div>
-
+    <div class="feat">
+      <div class="feat-text rv"><span class="eyebrow" data-i18n="f3.tag">Клієнти й запис</span><h2 data-i18n="f3.title">Клієнти записуються <span class="grad">самі</span></h2><p class="lead" data-i18n="f3.sub">Даєте посилання — клієнт обирає майстра, послугу й вільний час. Запис одразу у вашому розкладі.</p><ul class="bul"><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f3.b1"><b>Онлайн-запис</b> з урахуванням робочих днів і відпусток кожного майстра</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f3.b2"><b>Картка клієнта</b>: контакти, історія, рахунки, документи</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f3.b3"><b>Воронка продажів</b> від заявки до оплати</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="f3.b4"><b>Клієнтський портал</b> — клієнт бачить свої рахунки онлайн</span></li></ul></div>
+      <div class="stage amber rv"><div class="book" aria-hidden="true">
+          <div class="book-h"><div class="ava">Л</div><div><b data-i18n="mk.book.n">Студія краси «Лінія»</b><small data-i18n="mk.book.s">Манікюр + покриття · 90 хв</small></div></div>
+          <div class="days"><div class="day off"><small data-i18n="mk.d1">Пн</small>15</div><div class="day "><small data-i18n="mk.d2">Вт</small>16</div><div class="day "><small data-i18n="mk.d3">Ср</small>17</div><div class="day "><small data-i18n="mk.d4">Чт</small>18</div><div class="day on"><small data-i18n="mk.d5">Пт</small>19</div></div><div class="slots"><div class="slot ">10:00</div><div class="slot busy">11:30</div><div class="slot ">13:00</div><div class="slot pick">14:30</div><div class="slot ">16:00</div><div class="slot busy">17:30</div><div class="slot ">18:00</div><div class="slot ">19:30</div></div>
+          <div class="btn btn-accent btn-block"><span data-i18n="mk.book.btn">Записатися на пт, 14:30</span></div>
+        </div></div>
     </div>
   </div>
 </section>
-
-<!-- ── HOW IT WORKS ── -->
-<section class="section" id="how">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-tag" data-i18n="how.tag">ЯК ЦЕ ПРАЦЮЄ</div>
-      <h2 data-i18n="how.title">Від встановлення до першого клієнта — 2 хвилини</h2>
-    </div>
-    <div class="steps-row">
-      <div class="step-item">
-        <div class="step-num">01</div>
-        <h3 data-i18n="how.s1.title">Завантаж і встанови</h3>
-        <p data-i18n="how.s1.desc">Один .exe файл. Без адмін-прав, без залежностей, без реєстрації. Просто запускаєш і працюєш.</p>
-      </div>
-      <div class="step-arrow">→</div>
-      <div class="step-item">
-        <div class="step-num">02</div>
-        <h3 data-i18n="how.s2.title">Обери свою нішу</h3>
-        <p data-i18n="how.s2.desc">Фрілансер, IT-агенція, бухгалтер, SMM чи салон краси — нужні модулі підключаться самі.</p>
-      </div>
-      <div class="step-arrow">→</div>
-      <div class="step-item">
-        <div class="step-num">03</div>
-        <h3 data-i18n="how.s3.title">Починай працювати</h3>
-        <p data-i18n="how.s3.desc">Додай клієнта, виставь рахунок, приймай оплату. Дані синхронізуються в хмарі автоматично.</p>
-      </div>
-    </div>
+<section class="sec sec-soft">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow" data-i18n="b.tag">А ще</span><h2 data-i18n="b.title">Усе, що зазвичай <span class="grad">розкидано по сервісах</span></h2></div>
+    <div class="bento"><div class="cell w8 dark rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg></div><h3 data-i18n="b.1.t">Задачі, проєкти й таймер</h3><p data-i18n="b.1.d">Kanban-дошка, дедлайни, бюджети й облік часу по кожному проєкту.</p></div><div class="cell  rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div><h3 data-i18n="b.2.t">Склад і продажі</h3><p data-i18n="b.2.d">Залишки, повернення, замовлення й інтернет-магазин — без продажу «в мінус».</p></div><div class="cell  rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3 data-i18n="b.3.t">Команда і права</h3><p data-i18n="b.3.d">Запрошуйте людей і обирайте, кому які модулі видно. Накази й особові картки.</p></div><div class="cell  rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div><h3 data-i18n="b.4.t">Договори й документи</h3><p data-i18n="b.4.d">Шаблони договорів, акти, файли клієнтів — усе в картці, а не в папці на диску.</p></div><div class="cell  rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><h3 data-i18n="b.5.t">Доставка й Нова Пошта</h3><p data-i18n="b.5.d">Замовлення з Glovo, Bolt Food і Uklon у касі, ТТН Нової Пошти прямо із застосунку.</p></div><div class="cell w12 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><h3 data-i18n="b.6.t">Аналітика</h3><p data-i18n="b.6.d">Дохід, витрати, борги й найприбутковіші клієнти — без зведених таблиць.</p></div></div>
+  </div>
+</section>
+<section class="sec" id="niches">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow" data-i18n="n.tag">Під вашу справу</span><h2 data-i18n="n.title">Fimaro налаштовується <span class="grad">під вашу нішу</span></h2><p class="lead" data-i18n="n.sub">Оберіть сферу при першому запуску — і потрібні модулі ввімкнуться самі. Зайве ховається в один клік.</p></div>
+    <div class="niches"><a class="niche rv" href="salon/" style="--c:#EC4899"><div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 17v4M17 19h4"/></svg></span></div>
+        <div><h3 data-i18n="niche.salon">Салони краси</h3><p data-i18n="n.salon">Онлайн-запис, каса зміни, послуги й склад матеріалів.</p></div><span class="go"><span data-i18n="n.go">Детальніше</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="niche rv" href="fop/" style="--c:#10B981"><div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg></span></div>
+        <div><h3 data-i18n="niche.fop">Бухгалтери і ФОП</h3><p data-i18n="n.fop">Каса, ПРРО, податковий календар, зарплата й кадри.</p></div><span class="go"><span data-i18n="n.go">Детальніше</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="niche rv" href="freelance/" style="--c:#3B82F6"><div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg></span></div>
+        <div><h3 data-i18n="niche.freelance">Фрілансери</h3><p data-i18n="n.freelance">Рахунки за 30 секунд, проєкти, таймер і паролі.</p></div><span class="go"><span data-i18n="n.go">Детальніше</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="niche rv" href="it/" style="--c:#0EA5E9"><div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span></div>
+        <div><h3 data-i18n="niche.it">IT-агенції</h3><p data-i18n="n.it">Проєкти, команда з правами, таймер і клієнтський портал.</p></div><span class="go"><span data-i18n="n.go">Детальніше</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="niche rv" href="smm/" style="--c:#8B5CF6"><div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span></div>
+        <div><h3 data-i18n="niche.smm">SMM-агенції</h3><p data-i18n="n.smm">Контент-план, доступи клієнтів, портфоліо й рахунки.</p></div><span class="go"><span data-i18n="n.go">Детальніше</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+    <p class="muted" data-i18n="n.more" style="text-align:center;margin-top:24px;font-weight:600">+ ще 22 ніші: СТО, стоматологія, фітнес, ресторан, нерухомість, ательє…</p>
   </div>
 </section>
 
-<!-- ── PRICING ── -->
-<section class="section section-dim" id="pricing">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-tag" data-i18n="pricing.tag">ТАРИФИ</div>
-      <h2 data-i18n="pricing.title">Почни безкоштовно</h2>
-      <p class="section-sub" data-i18n="pricing.sub">Без прив'язки картки. Скасування в один клік. Дані не видаляються.</p>
-    </div>
-
-    <div class="pricing-row">
-
-      <div class="price-card">
-        <div class="price-tier">FREE</div>
-        <div class="price-amount">₴0<span data-i18n="pricing.period">/міс</span></div>
-        <p class="price-desc" data-i18n="pricing.free.desc">Для старту та ознайомлення</p>
-        <ul class="price-list">
-          <li data-i18n="pricing.free.1">До 50 клієнтів</li>
-          <li data-i18n="pricing.free.2">До 20 рахунків на місяць</li>
-          <li data-i18n="pricing.free.3">Базові модулі</li>
-          <li data-i18n="pricing.free.4">1 користувач</li>
-        </ul>
-        <a href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" class="btn btn-outline btn-block" data-i18n="pricing.free.btn">Почати безкоштовно</a>
-      </div>
-
-      <div class="price-card price-featured">
-        <div class="price-popular" data-i18n="pricing.popular">Найпопулярніший</div>
-        <div class="price-tier" style="color:#7C5CFC">PRO</div>
-        <div class="price-amount">₴299<span data-i18n="pricing.period">/міс</span></div>
-        <p class="price-desc" data-i18n="pricing.pro.desc">Для активної роботи</p>
-        <ul class="price-list">
-          <li data-i18n="pricing.pro.1">Необмежено клієнтів і рахунків</li>
-          <li data-i18n="pricing.pro.2">PDF-експорт та email розсилка</li>
-          <li data-i18n="pricing.pro.3">Повторювані рахунки</li>
-          <li data-i18n="pricing.pro.4">Нагадування про борги</li>
-          <li data-i18n="pricing.pro.5">Клієнтський портал</li>
-          <li data-i18n="pricing.pro.6">Розширена аналітика</li>
-          <li data-i18n="pricing.pro.7">Всі модулі</li>
-        </ul>
-        <a href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" class="btn btn-primary btn-block" data-i18n="pricing.pro.btn">Обрати PRO</a>
-      </div>
-
-      <div class="price-card">
-        <div class="price-tier" style="color:#A78BFA">BUSINESS</div>
-        <div class="price-amount">₴799<span data-i18n="pricing.period">/міс</span></div>
-        <p class="price-desc" data-i18n="pricing.biz.desc">Для команди та кількох бізнесів</p>
-        <ul class="price-list">
-          <li data-i18n="pricing.biz.1">Все з PRO</li>
-          <li data-i18n="pricing.biz.2">Команда до 5 осіб</li>
-          <li data-i18n="pricing.biz.3">До 3 окремих бізнесів</li>
-          <li data-i18n="pricing.biz.4">Пріоритетна підтримка</li>
-        </ul>
-        <a href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" class="btn btn-outline btn-block" data-i18n="pricing.biz.btn">Обрати BUSINESS</a>
-      </div>
-
-    </div>
+<section class="sec sec-dark">
+  <div class="wrap sec-grid">
+    <div class="rv"><span class="eyebrow" data-i18n="s.tag">Безпека</span><div style="height:18px"></div><h2 data-i18n="s.title">Дані бізнесу під <span class="grad">кількома замками</span></h2><div style="height:18px"></div><p class="lead" data-i18n="s.sub">Клієнтська база й фінанси — найцінніше, що у вас є. Тому захист не обмежується одним паролем.</p></div>
+    <div class="shield-list"><div class="shield rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><b data-i18n="s.1.t">Двофакторний вхід</b><p data-i18n="s.1.d">Код з Google Authenticator на додачу до пароля.</p></div><div class="shield rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg></div><b data-i18n="s.2.t">Шифроване сховище паролів</b><p data-i18n="s.2.d">Доступи клієнтів зашифровані AES ще до відправки в хмару.</p></div><div class="shield rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><b data-i18n="s.3.t">Активні сесії</b><p data-i18n="s.3.d">Видно всі пристрої, з яких заходили, і можна вийти з усіх інших одним кліком.</p></div><div class="shield rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><b data-i18n="s.4.t">Права для кожного</b><p data-i18n="s.4.d">Працівник бачить лише модулі, які ви йому відкрили. Це перевіряє сервер, а не лише інтерфейс.</p></div></div>
   </div>
 </section>
 
-<!-- ── FAQ ── -->
-<section class="section" id="faq">
-  <div class="container container-narrow">
-    <div class="section-head">
-      <div class="section-tag" data-i18n="faq.tag">ПИТАННЯ</div>
-      <h2 data-i18n="faq.title">Часті запитання</h2>
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow" data-i18n="h.tag">Як почати</span><h2 data-i18n="h.title">Від завантаження до першого рахунку — <span class="grad">2 хвилини</span></h2></div>
+    <div class="steps"><div class="step rv"><h3 data-i18n="h.1.t">Скачайте й встановіть</h3><p data-i18n="h.1.d">Один файл для Windows. Без адмін-прав і складних налаштувань.</p></div><div class="step rv"><h3 data-i18n="h.2.t">Оберіть свою нішу</h3><p data-i18n="h.2.d">Салон, ФОП, агенція чи ще 24 сфери — модулі підлаштуються самі.</p></div><div class="step rv"><h3 data-i18n="h.3.t">Працюйте</h3><p data-i18n="h.3.d">Додайте клієнта, виставте рахунок, прийміть оплату. Дані синхронізуються в хмарі.</p></div></div>
+  </div>
+</section>
+<section class="sec sec-soft" id="pricing">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow" data-i18n="pricing.tag">Тарифи</span>
+      <h2 data-i18n="pricing.title">Почніть безкоштовно.<br>Платіть, коли <span class="grad">заробляєте більше</span>.</h2>
+      <p class="lead" data-i18n="pricing.sub">Free — назавжди і без картки. PRO знімає ліміти й додає те, що повертає гроші: PDF-рахунки, нагадування боржникам і клієнтський портал.</p>
+      <div class="bill" role="group"><button data-period="m" class="on"><span data-i18n="pricing.month">Щомісяця</span></button><button data-period="y"><span data-i18n="pricing.year">За рік</span> <span class="save">−20%</span></button></div>
     </div>
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary data-i18n="faq.q1">Чим Fimaro відрізняється від звичайної CRM?</summary>
-        <p data-i18n="faq.a1">Fimaro — це не просто CRM. Це повна робоча область: клієнти, фінанси, каса, зарплата, ПРРО, розклад, команда, документи і аналітика — в одному застосунку. Замість 8–10 окремих сервісів — одне рішення під вашу нішу.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq.q2">Де зберігаються мої дані?</summary>
-        <p data-i18n="faq.a2">Дані синхронізуються через Firebase — вашу приватну хмару. Застосунок працює і офлайн, синхронізується при підключенні. Ви завжди контролюєте свої дані.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq.q3">Чи потрібен ФОП для роботи?</summary>
-        <p data-i18n="faq.a3">Ні. Fimaro можна використовувати як фізособа. Для оплати підписки — картка, Monobank або криптовалюта.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq.q4">Можна запросити команду?</summary>
-        <p data-i18n="faq.a4">Так, на плані BUSINESS — до 5 співробітників за кодом запрошення. Кожному налаштовуєте доступ до потрібних модулів.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq.q5">Чи є мобільна версія?</summary>
-        <p data-i18n="faq.a5">Наразі Fimaro — десктопний застосунок для Windows. Мобільна версія в планах розвитку.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq.q6">Як скасувати підписку?</summary>
-        <p data-i18n="faq.a6">В будь-який момент через Налаштування → Підписка. Акаунт переходить на FREE план, дані не видаляються.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq.q7">Які способи оплати підтримуються?</summary>
-        <p data-i18n="faq.a7">Картка через AIFO, Monobank-банка та криптовалюта (USDT, BTC, ETH).</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq.q8">Чи працює ПРРО та фіскалізація?</summary>
-        <p data-i18n="faq.a8">Так. Окремий модуль ПРРО для фіскальних чеків, змін та Z-звітів. Плюс податковий календар з автоматичними нагадуваннями про ЄП, ЄСВ і ВЗ.</p>
-      </details>
+    <div class="plans">
+      <div class="plan  rv">
+        
+        <div class="plan-name">FREE</div>
+        <div class="plan-price"><b data-price="0/0">₴0</b><span><span data-i18n="pricing.per">/міс</span></span></div>
+        <div class="plan-note" data-note="0/0/0"></div>
+        <p class="plan-desc" data-i18n="pricing.free.desc">Щоб спробувати на реальних клієнтах</p>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.free.1">До 50 клієнтів і 10 проєктів</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.free.2">20 рахунків на місяць</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.free.3">Модулі під вашу нішу</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.free.4">1 користувач · 500 МБ файлів</span></li></ul>
+        <a class="btn btn-block btn-ghost" href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" data-dl><span data-i18n="pricing.btn.free">Скачати безкоштовно</span></a>
+      </div>
+      <div class="plan hot rv">
+        <div class="plan-badge"><span data-i18n="pricing.popular">Обирають найчастіше</span></div>
+        <div class="plan-name">PRO</div>
+        <div class="plan-price"><b data-price="299/239">₴299</b><span><span data-i18n="pricing.per">/міс</span></span></div>
+        <div class="plan-note" data-note="299/2870/718"></div>
+        <p class="plan-desc" data-i18n="pricing.pro.desc">Для тих, хто працює щодня</p>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.pro.1"><b>Без лімітів</b> на клієнтів, рахунки й проєкти</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.pro.2">PDF рахунків, актів і накладних</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.pro.3">Автонагадування боржникам</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.pro.4">Клієнтський портал</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.pro.5">Шифроване сховище паролів</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.pro.6">5 ГБ файлів</span></li></ul>
+        <a class="btn btn-block btn-primary" href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" data-dl><span data-i18n="pricing.btn.pro">Почати з PRO</span></a>
+      </div>
+      <div class="plan  rv">
+        
+        <div class="plan-name">BUSINESS</div>
+        <div class="plan-price"><b data-price="799/639">₴799</b><span><span data-i18n="pricing.per">/міс</span></span></div>
+        <div class="plan-note" data-note="799/7670/1918"></div>
+        <p class="plan-desc" data-i18n="pricing.biz.desc">Для команди та кількох напрямків</p>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.biz.1"><b>Усе з PRO</b></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.biz.2">Команда до 5 людей з правами доступу</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.biz.3">2 окремі бізнеси в одному акаунті</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.biz.4">20 ГБ файлів</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pricing.biz.5">Пріоритетна підтримка</span></li></ul>
+        <a class="btn btn-block btn-ghost" href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" data-dl><span data-i18n="pricing.btn.biz">Обрати BUSINESS</span></a>
+      </div>
+    </div>
+    <div class="more-plans"><div class="mp rv"><div><b>HOLDING</b><p data-i18n="pricing.hold.desc">До 10 бізнесів · команда до 15 людей · 50 ГБ</p></div>
+        <div class="p"><strong data-price="1999/1599">₴1 999</strong><span data-i18n="pricing.per">/міс</span></div></div><div class="mp rv"><div><b>ENTERPRISE</b><p data-i18n="pricing.ent.desc">До 25 бізнесів · команда до 30 людей · 100 ГБ</p></div>
+        <div class="p"><strong data-price="3999/3199">₴3 999</strong><span data-i18n="pricing.per">/міс</span></div></div></div>
+    <div class="value rv"><big><span data-i18n="value.big">₴10</span><small>/день</small></big><p data-i18n="value.text">Стільки коштує PRO. Менше, ніж кава, — і <b>один вчасно оплачений рахунок</b> окуповує рік підписки.</p><a class="btn btn-accent" href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" data-dl><span data-i18n="btn.start">Почати безкоштовно</span></a></div>
+    <div class="guarantees"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="guar.1">Скасування в один клік</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="guar.2">Дані не видаляються, якщо повернетесь на Free</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="guar.3">Знижка до 20% при оплаті наперед</span></span></div>
+    <div class="paymethods"><span data-i18n="pay.card">Картка</span><span data-i18n="pay.mono">Monobank</span><span data-i18n="pay.crypto">USDT · BTC · ETH</span><span data-i18n="pay.invoice">Рахунок для ФОП / ТОВ</span></div>
+    <p class="muted" style="text-align:center;margin-top:14px;font-size:14px"><span data-i18n="pricing.how">Тариф оформлюється в самому застосунку: Профіль → Підписка.</span></p>
+  </div>
+</section>
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow" data-i18n="faq.tag">Питання</span><h2 data-i18n="faq.title">Часті запитання</h2></div>
+    <div class="faq"><details class="rv"><summary><span data-i18n="q.1">Чим Fimaro відрізняється від звичайної CRM?</span><i></i></summary><p data-i18n="a.1">CRM веде клієнтів. Fimaro веде весь бізнес: клієнтів, рахунки, касу, банк, податки, зарплату, склад, онлайн-запис, документи й команду. Замість 8–10 окремих сервісів — один застосунок під вашу нішу.</p></details><details class="rv"><summary><span data-i18n="q.2">Чи потрібен ФОП?</span><i></i></summary><p data-i18n="a.2">Ні. Fimaro можна використовувати і як фізособа. Реквізити для рахунків додаєте, коли вони з’являться.</p></details><details class="rv"><summary><span data-i18n="faq.data.q">Де зберігаються мої дані?</span><i></i></summary><p data-i18n="faq.data.a">У захищеній хмарі Google (Firebase), а не лише на вашому диску: комп’ютер зламається — дані залишаться. Доступ до бази перевіряють правила на сервері, а вхід можна захистити двофакторною автентифікацією.</p></details><details class="rv"><summary><span data-i18n="q.3">Можна працювати командою?</span><i></i></summary><p data-i18n="a.3">Так. На BUSINESS — до 5 людей, на HOLDING — до 15. Кожному відкриваєте лише потрібні модулі.</p></details><details class="rv"><summary><span data-i18n="q.4">Чи є ПРРО і податки для ФОП?</span><i></i></summary><p data-i18n="a.4">Так. Модуль ПРРО (Checkbox) для фіскальних чеків, змін і Z-звітів, податковий календар з ЄП, ЄСВ і ВЗ та зарплата з автоматичними ПДФО, ВЗ і ЄСВ.</p></details><details class="rv"><summary><span data-i18n="faq.pay.q">Як можна оплатити?</span><i></i></summary><p data-i18n="faq.pay.a">Карткою, через Monobank, криптовалютою (USDT, BTC, ETH) або за рахунком для ФОП чи ТОВ. За 3 місяці наперед — знижка 5%, за 6 — 10%, за рік — 20%.</p></details><details class="rv"><summary><span data-i18n="faq.cancel.q">Як скасувати підписку?</span><i></i></summary><p data-i18n="faq.cancel.a">Будь-коли в застосунку: Профіль → Підписка. Акаунт повертається на Free, усі дані залишаються на місці.</p></details><details class="rv"><summary><span data-i18n="q.5">Чи є версія для Mac чи телефона?</span><i></i></summary><p data-i18n="a.5">Зараз Fimaro — застосунок для Windows. Мобільна версія в розробці.</p></details></div>
+  </div>
+</section>
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="cta rv">
+      <h2 data-i18n="cta.title">Наведіть лад у бізнесі <span class="grad">вже сьогодні</span></h2>
+      <p class="lead" data-i18n="cta.sub">Встановлення займає хвилину. Free — назавжди і без картки, на PRO можна перейти будь-коли.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 5.6 10.2 4.6v6.9H3zM11.1 4.5 21 3.1v8.4h-9.9zM3 12.5h7.2v6.9L3 18.4zM11.1 12.5H21v8.4l-9.9-1.4z"/></svg><span data-i18n="btn.download">Скачати для Windows</span></a>
+        <a class="btn btn-ghost" href="#pricing"><span data-i18n="btn.pricing">Дивитись тарифи</span></a>
+      </div>
+      <div class="dl-meta"></div>
     </div>
   </div>
 </section>
-
-<!-- ── CTA ── -->
-<section class="cta-section">
-  <div class="cta-glow"></div>
-  <div class="container cta-inner">
-    <h2 data-i18n="cta.title">Готовий спробувати?</h2>
-    <p data-i18n="cta.sub">Встановлення займає менше хвилини. Безкоштовно, без картки.</p>
-    <div class="cta-actions">
-      <a href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" class="btn btn-primary btn-lg" id="dl-win-cta">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        <span data-i18n="cta.dl_win">Завантажити для Windows</span>
-      </a>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="./"><span class="brand-mark">F</span>Fimaro</a><p data-i18n="foot.about">Робоча область для малого бізнесу: клієнти, гроші, документи й команда в одному застосунку.</p><div class="socials"><a href="https://t.me/fimaroapp_official" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.7.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13.5 1.3 12c-1-.3-1-1 .2-1.5l19-7.3c.9-.3 1.6.2 1.4 1.1z"/></svg></a><a href="https://www.instagram.com/fimaro.app/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://x.com/fimaroapp" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.18h1.7L7.4 4.73H5.58z"/></svg></a><a href="https://www.threads.com/@fimaro.app" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7.5C17.7 4.5 15.2 3 12 3 7 3 4 6.5 4 12s3 9 8 9c4 0 7-2.4 7-6 0-3-2.2-4.8-5.6-4.8-3 0-4.6 1.6-4.6 3.4 0 1.8 1.5 3 3.4 3 3 0 4.3-2.3 4.3-6.6"/></svg></a><a href="https://github.com/Fimaro-App" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a></div></div>
+      <div><h4><span data-i18n="foot.product">Продукт</span></h4><ul>
+        <li><a href="./#features"><span data-i18n="foot.f1">Можливості</span></a></li><li><a href="#pricing"><span data-i18n="foot.f2">Тарифи</span></a></li>
+        <li><a href="#faq"><span data-i18n="foot.f3">Питання</span></a></li><li><a href="https://github.com/Fimaro-App/fimaro-releases/releases/latest" data-dl><span data-i18n="foot.f4">Завантажити</span></a></li></ul></div>
+      <div><h4><span data-i18n="foot.niches">Ніші</span></h4><ul><li><a href="salon/"><span data-i18n="niche.salon">Салони краси</span></a></li><li><a href="fop/"><span data-i18n="niche.fop">Бухгалтери і ФОП</span></a></li><li><a href="freelance/"><span data-i18n="niche.freelance">Фрілансери</span></a></li><li><a href="it/"><span data-i18n="niche.it">IT-агенції</span></a></li><li><a href="smm/"><span data-i18n="niche.smm">SMM-агенції</span></a></li></ul></div>
+      <div><h4><span data-i18n="foot.community">Спільнота</span></h4><ul>
+        <li><a href="https://t.me/fimaroapp_official" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://www.instagram.com/fimaro.app/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/fimaroapp" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://www.threads.com/@fimaro.app" target="_blank" rel="noopener">Threads</a></li></ul></div>
     </div>
-    <p class="cta-meta" id="dl-meta"></p>
-  </div>
-</section>
-
-<!-- ── FOOTER ── -->
-<footer class="footer">
-  <div class="container footer-inner">
-    <div class="brand">
-      <div class="brand-logo">F</div>
-      Fimaro
-    </div>
-    <p class="footer-copy" data-i18n="footer.copy">© 2025–2026 Pavlo Turanskyi. Усі права захищені.</p>
-    <div class="footer-links">
-      <a href="https://t.me/fimaroapp_official" target="_blank" rel="noopener" title="Telegram">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12s5.15 11.5 11.5 11.5S23.5 18.35 23.5 12 18.35.5 12 .5zm5.4 7.9l-1.9 9.05c-.14.64-.52.79-1.05.49l-2.9-2.14-1.4 1.35c-.16.16-.29.29-.59.29l.21-2.99 5.44-4.92c.24-.21-.05-.33-.36-.12l-6.73 4.24-2.9-.91c-.63-.2-.64-.63.13-.93l11.34-4.37c.52-.19.98.13.71 1.3z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/fimaro.app/" target="_blank" rel="noopener" title="Instagram">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a href="https://x.com/fimaroapp" target="_blank" rel="noopener" title="X (Twitter)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-      </a>
-      <a href="https://www.threads.com/@fimaro.app" target="_blank" rel="noopener" title="Threads">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.68 1.293 2.858 3.13 3.502 5.463l-2.4.666c-1.02-3.696-3.61-5.573-7.688-5.606-2.93.024-5.15 1.008-6.606 2.928-1.36 1.79-2.06 4.253-2.084 7.32.024 3.066.724 5.529 2.084 7.318 1.456 1.92 3.676 2.905 6.606 2.929 2.635-.018 4.378-.652 5.828-2.12 1.652-1.67 1.617-3.72 1.086-4.947-.317-.73-.892-1.335-1.665-1.79-.192 1.352-.622 2.442-1.284 3.257-.878 1.083-2.124 1.673-3.708 1.751-1.202.06-2.362-.226-3.267-.804-1.075-.687-1.706-1.746-1.775-2.98-.135-2.436 1.799-4.187 4.815-4.361a13.9 13.9 0 0 1 2.902.14c-.12-.72-.365-1.291-.73-1.699-.5-.56-1.278-.845-2.313-.851h-.028c-.834 0-1.962.23-2.681 1.324l-2.04-1.402c.964-1.462 2.53-2.267 4.412-2.267h.037c3.15.02 5.024 1.945 5.21 5.322.107.06.212.121.315.185 1.457.907 2.522 2.28 3.007 3.868.67 2.184.31 5.418-2.42 7.897-1.815 1.65-4.083 2.443-7.086 2.462Z"/></svg>
-      </a>
-      <a href="https://github.com/Fimaro-App" target="_blank" rel="noopener" title="GitHub">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.42.36.78 1.07.78 2.16 0 1.56-.01 2.81-.01 3.19 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-      </a>
-    </div>
+    <div class="foot-bottom"><span data-i18n="foot.copy">© 2025–2026 Pavlo Turanskyi. Усі права захищені.</span><span data-i18n="foot.made">Зроблено в Україні 🇺🇦</span></div>
   </div>
 </footer>
-
-<script>
-// ── Translations ──────────────────────────────────────────────────────────────
-const T = {
-  uk: {
-    'page.title': 'Fimaro — Робоча область для вашого бізнесу',
-    'page.desc': 'Fimaro — десктопний застосунок що замінює 10 окремих сервісів. Клієнти, фінанси, команда, документи, розклад — в одному місці.',
-    'nav.features': 'Можливості', 'nav.pricing': 'Тарифи', 'nav.faq': 'Питання', 'nav.download': 'Скачати безкоштовно',
-    'hero.badge': 'Десктоп-застосунок · Windows',
-    'hero.title1': 'Ваш бізнес.', 'hero.title2': 'Одна вкладка.',
-    'hero.sub': 'Fimaro — це не CRM і не планувальник. Це повна робоча область: клієнти, фінанси, команда, документи, розклад і аналітика — в одному швидкому застосунку.',
-    'hero.dl_win': 'Скачати для Windows', 'hero.explore': 'Що всередині →',
-    'hero.trust1': 'Безкоштовний план назавжди', 'hero.trust2': 'Дані у вашій хмарі', 'hero.trust3': 'Повністю українською',
-    'stats.modules': 'модулів у застосунку', 'stats.niches': 'готові ніші з коробки',
-    'stats.setup_num': '<2 хв', 'stats.setup': 'від встановлення до першого клієнта',
-    'stats.free': 'безкоштовний план назавжди',
-    'niches.label': 'Для всіх хто веде власну справу',
-    'niche.freelancer': 'Фрілансери', 'niche.accountant': 'Бухгалтери / ФОП', 'niche.it': 'IT-агенції',
-    'niche.beauty': 'Салони краси', 'niche.smm': 'SMM-агенції', 'niche.atelier': 'Ательє / Студії',
-    'who.tag': 'ДЛЯ КОГО FIMARO', 'who.title': 'Для кого зроблено Fimaro',
-    'who.sub': "П'ять ніш, де хаос у клієнтах, рахунках і дедлайнах — звичайна справа. Знайоме?",
-    'who.free.title': 'Фрілансер', 'who.free.desc': 'Рахунки в Excel, клієнти в блокноті, дедлайни в голові? Веди все в одному місці — від першого ліда до оплаченого рахунку.',
-    'who.acc.title': 'Бухгалтер / ФОП', 'who.acc.desc': 'Забув коли платити ЄСВ чи ПДФО? Податковий календар і автоматичні розрахунки знімають цю турботу.',
-    'who.smm.title': 'SMM-агенція', 'who.smm.desc': 'Контент-план у Trello, паролі клієнтів у нотатках? Веди кожного клієнта в одному застосунку, з доступами під замком.',
-    'who.beauty.title': 'Салон краси', 'who.beauty.desc': 'Клієнти записуються в директ, каса рахується на калькуляторі? Онлайн-запис і каса рахують все самі.',
-    'who.it.title': 'IT-агенція', 'who.it.desc': "Проекти в Jira, рахунки в Excel, команда в Slack? Об'єднай усе — від задачі до оплаченого інвойсу.",
-    'cmp.tag': 'ЧОМУ НЕ EXCEL', 'cmp.title': 'Таблиця — це ілюзія контролю',
-    'cmp.sub': 'Excel не нагадає, кому виставити рахунок сьогодні',
-    'cmp.pain.title': 'Excel / блокнот',
-    'cmp.pain.1': 'Рахунок клієнту — 20 хвилин копіювання шаблону вручну',
-    'cmp.pain.2': 'Забув хто оплатив, хто ні — плутанина в кінці місяця',
-    'cmp.pain.3': 'Файл лежить в тебе одного — команда нічого не бачить',
-    'cmp.pain.4': 'Про податковий дедлайн дізнався в останній день',
-    'cmp.win.title': 'Fimaro',
-    'cmp.win.1': 'Рахунок з PDF і логотипом — готовий за 30 секунд',
-    'cmp.win.2': 'Оплата фіксується сама, статус видно одразу',
-    'cmp.win.3': 'Дані в хмарі — доступні команді з будь-якого пристрою',
-    'cmp.win.4': 'Податковий календар нагадує про дедлайн заздалегідь',
-    'features.tag': 'МОЖЛИВОСТІ', 'features.title': 'Все що потрібно — вже всередині',
-    'features.sub': '29+ модулів, що підключаються під вашу нішу автоматично. Зайве — вимикається в один клік.',
-    'feat.clients.title': 'Клієнти та воронка продажів',
-    'feat.clients.desc': 'Картки клієнтів, Kanban-воронка від ліда до угоди, аналітика по конверсії та доходу. Клієнтський портал — клієнт бачить свої рахунки онлайн.',
-    'feat.clients.t1': 'Клієнти', 'feat.clients.t2': 'Воронка', 'feat.clients.t3': 'Портал',
-    'feat.finance.title': 'Рахунки та фінанси',
-    'feat.finance.desc': 'PDF-рахунки, оплата карткою або крипто. Повторювані рахунки — генеруються автоматично. Нагадування клієнту якщо не оплатив.',
-    'feat.tasks.title': 'Задачі та проекти',
-    'feat.tasks.desc': 'Kanban-дошка, дедлайни, пріоритети, таймер робочого часу. Вставка скріншотів прямо з буфера (Ctrl+V).',
-    'feat.cash.title': 'Каса, банк і зарплата',
-    'feat.cash.desc': 'ПКО/РКО з ПДВ та акцизом, кілька банківських рахунків, нарахування зарплати з автоматичним розрахунком ПДФО і ЄСВ. ПРРО для фіскальних чеків і Z-звітів.',
-    'feat.cash.t1': 'Каса', 'feat.cash.t2': 'Банк', 'feat.cash.t3': 'Зарплата',
-    'feat.booking.title': 'Онлайн-запис для салонів',
-    'feat.booking.desc': 'Клієнт сам бронює час за посиланням. Ви налаштовуєте робочі години і отримуєте запис в розкладі.',
-    'feat.booking.t1': 'Салони краси',
-    'feat.team.title': 'Команда та права доступу',
-    'feat.team.desc': 'Запрошуй співробітників, обирай кому які модулі видно. Облік персоналу, накази HR, особові картки.',
-    'sc.cal.title': 'Календар платежів',
-    'sc.cal.desc': 'Усі майбутні надходження, витрати, зарплати й податки — в одному списку, з датами і статусом "прострочено / через N днів". Щоб планувати наперед, а не дізнаватись про дедлайн в останній день.',
-    'sc.sec.title': 'Безпека без компромісів',
-    'sc.sec.desc': 'Дані клієнтів і фінанси бізнесу — чутлива інформація. Fimaro захищає акаунт на кількох рівнях, а не одним паролем.',
-    'sc.sec.l1': 'Двофакторна автентифікація (Google Authenticator)',
-    'sc.sec.l2': 'AES-шифрування паролів',
-    'sc.sec.l3': 'Активні сесії — бачите всі пристрої, з яких заходили',
-    'sc.sec.l4': 'Дані у хмарі Google (Firebase), не лише на вашому диску',
-    'modules.tag': 'МОДУЛІ', 'modules.title': '29+ модулів в одному застосунку',
-    'modules.sub': 'Підключаються автоматично під обрану нішу. Непотрібні — вимкнені за замовчуванням.',
-    'mod.col1.title': 'Бізнес та клієнти', 'mod.col1.1': 'Клієнти', 'mod.col1.2': 'Воронка продажів',
-    'mod.col1.3': 'Проекти', 'mod.col1.4': 'Задачі', 'mod.col1.5': 'Таймер', 'mod.col1.6': 'Нотатки', 'mod.col1.7': 'Шаблони документів',
-    'mod.col2.title': 'Фінанси', 'mod.col2.1': 'Рахунки (PDF + email)', 'mod.col2.2': 'Повторювані рахунки',
-    'mod.col2.3': 'Договори', 'mod.col2.4': 'Фінанси', 'mod.col2.5': 'Каса (ПКО/РКО)', 'mod.col2.6': 'Банк', 'mod.col2.7': 'Конвертер валют', 'mod.col2.8': 'Календар платежів',
-    'mod.col3.title': 'ФОП і звіти', 'mod.col3.1': 'Зарплата (ПДФО/ЄСВ)', 'mod.col3.3': 'Податковий календар', 'mod.col3.4': 'Аналітика бізнесу', 'mod.col3.5': 'Квартальні звіти',
-    'mod.col4.title': 'Спеціалізовані', 'mod.col4.1': 'Розклад та записи', 'mod.col4.2': 'Онлайн-бронювання',
-    'mod.col4.3': 'Послуги', 'mod.col4.4': 'Склад', 'mod.col4.5': 'Контент-план (SMM)', 'mod.col4.6': 'Портфоліо', 'mod.col4.7': 'Акаунти соцмереж',
-    'mod.col5.title': 'Команда і безпека', 'mod.col5.1': 'Команда / HR', 'mod.col5.2': 'Персонал',
-    'mod.col5.3': 'Клієнтський портал', 'mod.col5.4': 'Паролі', 'mod.col5.5': 'API та інтеграції', 'mod.col5.6': '2FA (Google Auth)', 'mod.col5.7': 'Підтримка',
-    'how.tag': 'ЯК ЦЕ ПРАЦЮЄ', 'how.title': 'Від встановлення до першого клієнта — 2 хвилини',
-    'how.s1.title': 'Завантаж і встанови', 'how.s1.desc': 'Один .exe файл. Без адмін-прав, без залежностей, без реєстрації. Просто запускаєш і працюєш.',
-    'how.s2.title': 'Обери свою нішу', 'how.s2.desc': 'Фрілансер, IT-агенція, бухгалтер, SMM чи салон краси — нужні модулі підключаться самі.',
-    'how.s3.title': 'Починай працювати', 'how.s3.desc': 'Додай клієнта, виставь рахунок, приймай оплату. Дані синхронізуються в хмарі автоматично.',
-    'pricing.tag': 'ТАРИФИ', 'pricing.title': 'Почни безкоштовно', 'pricing.period': '/міс',
-    'pricing.sub': "Без прив'язки картки. Скасування в один клік. Дані не видаляються.", 'pricing.popular': 'Найпопулярніший',
-    'pricing.free.desc': 'Для старту та ознайомлення', 'pricing.free.1': 'До 50 клієнтів', 'pricing.free.2': 'До 20 рахунків на місяць',
-    'pricing.free.3': 'Базові модулі', 'pricing.free.4': '1 користувач', 'pricing.free.btn': 'Почати безкоштовно',
-    'pricing.pro.desc': 'Для активної роботи', 'pricing.pro.1': 'Необмежено клієнтів і рахунків', 'pricing.pro.2': 'PDF-експорт та email розсилка',
-    'pricing.pro.3': 'Повторювані рахунки', 'pricing.pro.4': 'Нагадування про борги', 'pricing.pro.5': 'Клієнтський портал', 'pricing.pro.6': 'Розширена аналітика', 'pricing.pro.7': 'Всі модулі', 'pricing.pro.btn': 'Обрати PRO',
-    'pricing.biz.desc': 'Для команди та кількох бізнесів', 'pricing.biz.1': 'Все з PRO', 'pricing.biz.2': 'Команда до 5 осіб',
-    'pricing.biz.3': 'До 3 окремих бізнесів', 'pricing.biz.4': 'Пріоритетна підтримка', 'pricing.biz.btn': 'Обрати BUSINESS',
-    'faq.tag': 'ПИТАННЯ', 'faq.title': 'Часті запитання',
-    'faq.q1': 'Чим Fimaro відрізняється від звичайної CRM?',
-    'faq.a1': 'Fimaro — це не просто CRM. Це повна робоча область: клієнти, фінанси, каса, зарплата, ПРРО, розклад, команда, документи і аналітика — в одному застосунку. Замість 8–10 окремих сервісів — одне рішення під вашу нішу.',
-    'faq.q2': 'Де зберігаються мої дані?', 'faq.a2': 'Дані синхронізуються через Firebase — вашу приватну хмару. Застосунок працює і офлайн, синхронізується при підключенні. Ви завжди контролюєте свої дані.',
-    'faq.q3': 'Чи потрібен ФОП для роботи?', 'faq.a3': 'Ні. Fimaro можна використовувати як фізособа. Для оплати підписки — картка, Monobank або криптовалюта.',
-    'faq.q4': 'Можна запросити команду?', 'faq.a4': 'Так, на плані BUSINESS — до 5 співробітників за кодом запрошення. Кожному налаштовуєте доступ до потрібних модулів.',
-    'faq.q5': 'Чи є мобільна версія?', 'faq.a5': 'Наразі Fimaro — десктопний застосунок для Windows. Мобільна версія в планах розвитку.',
-    'faq.q6': 'Як скасувати підписку?', 'faq.a6': 'В будь-який момент через Налаштування → Підписка. Акаунт переходить на FREE план, дані не видаляються.',
-    'faq.q7': 'Які способи оплати підтримуються?', 'faq.a7': 'Картка через AIFO, Monobank-банка та криптовалюта (USDT, BTC, ETH).',
-    'faq.q8': 'Чи працює ПРРО та фіскалізація?', 'faq.a8': 'Так. Окремий модуль ПРРО для фіскальних чеків, змін та Z-звітів. Плюс податковий календар з автоматичними нагадуваннями про ЄП, ЄСВ і ВЗ.',
-    'cta.title': 'Готовий спробувати?', 'cta.sub': 'Встановлення займає менше хвилини. Безкоштовно, без картки.',
-    'cta.dl_win': 'Завантажити для Windows',
-    'footer.copy': '© 2025–2026 Pavlo Turanskyi. Усі права захищені.',
-  },
-
-  ru: {
-    'page.title': 'Fimaro — Рабочая область для вашего бизнеса',
-    'page.desc': 'Fimaro — десктопное приложение, заменяющее 10 отдельных сервисов. Клиенты, финансы, команда, документы, расписание — в одном месте.',
-    'nav.features': 'Возможности', 'nav.pricing': 'Тарифы', 'nav.faq': 'Вопросы', 'nav.download': 'Скачать бесплатно',
-    'hero.badge': 'Десктоп-приложение · Windows',
-    'hero.title1': 'Ваш бизнес.', 'hero.title2': 'Одна вкладка.',
-    'hero.sub': 'Fimaro — это не CRM и не планировщик. Это полная рабочая область: клиенты, финансы, команда, документы, расписание и аналитика — в одном быстром приложении.',
-    'hero.dl_win': 'Скачать для Windows', 'hero.explore': 'Что внутри →',
-    'hero.trust1': 'Бесплатный план навсегда', 'hero.trust2': 'Данные в вашем облаке', 'hero.trust3': 'Полностью на украинском',
-    'stats.modules': 'модулей в приложении', 'stats.niches': 'готовые ниши из коробки',
-    'stats.setup_num': '<2 мин', 'stats.setup': 'от установки до первого клиента',
-    'stats.free': 'бесплатный план навсегда',
-    'niches.label': 'Для всех кто ведёт своё дело',
-    'niche.freelancer': 'Фрилансеры', 'niche.accountant': 'Бухгалтеры / ФЛП', 'niche.it': 'IT-агентства',
-    'niche.beauty': 'Салоны красоты', 'niche.smm': 'SMM-агентства', 'niche.atelier': 'Ателье / Студии',
-    'who.tag': 'ДЛЯ КОГО FIMARO', 'who.title': 'Для кого создан Fimaro',
-    'who.sub': 'Пять ниш, где хаос в клиентах, счетах и дедлайнах — обычное дело. Знакомо?',
-    'who.free.title': 'Фрилансер', 'who.free.desc': 'Счета в Excel, клиенты в блокноте, дедлайны в голове? Веди всё в одном месте — от первого лида до оплаченного счёта.',
-    'who.acc.title': 'Бухгалтер / ФЛП', 'who.acc.desc': 'Забыл когда платить ЕСВ или НДФЛ? Налоговый календарь и автоматические расчёты снимают эту заботу.',
-    'who.smm.title': 'SMM-агентство', 'who.smm.desc': 'Контент-план в Trello, пароли клиентов в заметках? Веди каждого клиента в одном приложении, с доступами под замком.',
-    'who.beauty.title': 'Салон красоты', 'who.beauty.desc': 'Клиенты записываются в директ, касса считается на калькуляторе? Онлайн-запись и касса считают всё сами.',
-    'who.it.title': 'IT-агентство', 'who.it.desc': 'Проекты в Jira, счета в Excel, команда в Slack? Объедини всё — от задачи до оплаченного инвойса.',
-    'cmp.tag': 'ПОЧЕМУ НЕ EXCEL', 'cmp.title': 'Таблица — это иллюзия контроля',
-    'cmp.sub': 'Excel не напомнит, кому выставить счёт сегодня',
-    'cmp.pain.title': 'Excel / блокнот',
-    'cmp.pain.1': 'Счёт клиенту — 20 минут копирования шаблона вручную',
-    'cmp.pain.2': 'Забыл кто оплатил, кто нет — путаница в конце месяца',
-    'cmp.pain.3': 'Файл лежит только у тебя — команда ничего не видит',
-    'cmp.pain.4': 'О налоговом дедлайне узнал в последний день',
-    'cmp.win.title': 'Fimaro',
-    'cmp.win.1': 'Счёт с PDF и логотипом — готов за 30 секунд',
-    'cmp.win.2': 'Оплата фиксируется сама, статус виден сразу',
-    'cmp.win.3': 'Данные в облаке — доступны команде с любого устройства',
-    'cmp.win.4': 'Налоговый календарь напоминает о дедлайне заранее',
-    'features.tag': 'ВОЗМОЖНОСТИ', 'features.title': 'Всё что нужно — уже внутри',
-    'features.sub': '29+ модулей, подключающихся под вашу нишу автоматически. Лишнее — отключается в один клик.',
-    'feat.clients.title': 'Клиенты и воронка продаж',
-    'feat.clients.desc': 'Карточки клиентов, Kanban-воронка от лида до сделки, аналитика по конверсии и доходу. Клиентский портал — клиент видит свои счета онлайн.',
-    'feat.clients.t1': 'Клиенты', 'feat.clients.t2': 'Воронка', 'feat.clients.t3': 'Портал',
-    'feat.finance.title': 'Счета и финансы',
-    'feat.finance.desc': 'PDF-счета, оплата картой или крипто. Повторяющиеся счета — генерируются автоматически. Напоминание клиенту если не оплатил.',
-    'feat.tasks.title': 'Задачи и проекты',
-    'feat.tasks.desc': 'Kanban-доска, дедлайны, приоритеты, таймер рабочего времени. Вставка скриншотов прямо из буфера (Ctrl+V).',
-    'feat.cash.title': 'Касса, банк и зарплата',
-    'feat.cash.desc': 'ПКО/РКО с НДС и акцизом, несколько банковских счётов, начисление зарплаты с автоматическим расчётом НДФЛ и ЕСВ. ПРРО для фискальных чеков и Z-отчётов.',
-    'feat.cash.t1': 'Касса', 'feat.cash.t2': 'Банк', 'feat.cash.t3': 'Зарплата',
-    'feat.booking.title': 'Онлайн-запись для салонов',
-    'feat.booking.desc': 'Клиент сам бронирует время по ссылке. Вы настраиваете рабочие часы и получаете запись в расписании.',
-    'feat.booking.t1': 'Салоны красоты',
-    'feat.team.title': 'Команда и права доступа',
-    'feat.team.desc': 'Приглашай сотрудников, выбирай кому какие модули видны. Учёт персонала, HR-приказы, личные карточки.',
-    'sc.cal.title': 'Календарь платежей',
-    'sc.cal.desc': 'Все будущие поступления, расходы, зарплаты и налоги — в одном списке, с датами и статусом "просрочено / через N дней". Чтобы планировать заранее, а не узнавать о дедлайне в последний день.',
-    'sc.sec.title': 'Безопасность без компромиссов',
-    'sc.sec.desc': 'Данные клиентов и финансы бизнеса — чувствительная информация. Fimaro защищает аккаунт на нескольких уровнях, а не одним паролем.',
-    'sc.sec.l1': 'Двухфакторная аутентификация (Google Authenticator)',
-    'sc.sec.l2': 'AES-шифрование паролей',
-    'sc.sec.l3': 'Активные сессии — видны все устройства, с которых заходили',
-    'sc.sec.l4': 'Данные в облаке Google (Firebase), а не только на вашем диске',
-    'modules.tag': 'МОДУЛИ', 'modules.title': '29+ модулей в одном приложении',
-    'modules.sub': 'Подключаются автоматически под выбранную нишу. Ненужные — отключены по умолчанию.',
-    'mod.col1.title': 'Бизнес и клиенты', 'mod.col1.1': 'Клиенты', 'mod.col1.2': 'Воронка продаж',
-    'mod.col1.3': 'Проекты', 'mod.col1.4': 'Задачи', 'mod.col1.5': 'Таймер', 'mod.col1.6': 'Заметки', 'mod.col1.7': 'Шаблоны документов',
-    'mod.col2.title': 'Финансы', 'mod.col2.1': 'Счета (PDF + email)', 'mod.col2.2': 'Повторяющиеся счета',
-    'mod.col2.3': 'Договоры', 'mod.col2.4': 'Финансы', 'mod.col2.5': 'Касса (ПКО/РКО)', 'mod.col2.6': 'Банк', 'mod.col2.7': 'Конвертер валют', 'mod.col2.8': 'Календарь платежей',
-    'mod.col3.title': 'ФЛП и отчёты', 'mod.col3.1': 'Зарплата (НДФЛ/ЕСВ)', 'mod.col3.3': 'Налоговый календарь', 'mod.col3.4': 'Аналитика бизнеса', 'mod.col3.5': 'Квартальные отчёты',
-    'mod.col4.title': 'Специализированные', 'mod.col4.1': 'Расписание и записи', 'mod.col4.2': 'Онлайн-бронирование',
-    'mod.col4.3': 'Услуги', 'mod.col4.4': 'Склад', 'mod.col4.5': 'Контент-план (SMM)', 'mod.col4.6': 'Портфолио', 'mod.col4.7': 'Аккаунты соцсетей',
-    'mod.col5.title': 'Команда и безопасность', 'mod.col5.1': 'Команда / HR', 'mod.col5.2': 'Персонал',
-    'mod.col5.3': 'Клиентский портал', 'mod.col5.4': 'Пароли', 'mod.col5.5': 'API и интеграции', 'mod.col5.6': '2FA (Google Auth)', 'mod.col5.7': 'Поддержка',
-    'how.tag': 'КАК ЭТО РАБОТАЕТ', 'how.title': 'От установки до первого клиента — 2 минуты',
-    'how.s1.title': 'Скачай и установи', 'how.s1.desc': 'Один .exe файл. Без прав администратора, без зависимостей, без регистрации. Просто запускаешь и работаешь.',
-    'how.s2.title': 'Выбери свою нишу', 'how.s2.desc': 'Фрилансер, IT-агентство, бухгалтер, SMM или салон красоты — нужные модули подключатся сами.',
-    'how.s3.title': 'Начинай работать', 'how.s3.desc': 'Добавь клиента, выставь счёт, принимай оплату. Данные синхронизируются в облаке автоматически.',
-    'pricing.tag': 'ТАРИФЫ', 'pricing.title': 'Начни бесплатно', 'pricing.period': '/мес',
-    'pricing.sub': 'Без привязки карты. Отмена в один клик. Данные не удаляются.', 'pricing.popular': 'Самый популярный',
-    'pricing.free.desc': 'Для старта и знакомства', 'pricing.free.1': 'До 50 клиентов', 'pricing.free.2': 'До 20 счетов в месяц',
-    'pricing.free.3': 'Базовые модули', 'pricing.free.4': '1 пользователь', 'pricing.free.btn': 'Начать бесплатно',
-    'pricing.pro.desc': 'Для активной работы', 'pricing.pro.1': 'Безлимитные клиенты и счета', 'pricing.pro.2': 'PDF-экспорт и email рассылка',
-    'pricing.pro.3': 'Повторяющиеся счета', 'pricing.pro.4': 'Напоминания о долгах', 'pricing.pro.5': 'Клиентский портал', 'pricing.pro.6': 'Расширенная аналитика', 'pricing.pro.7': 'Все модули', 'pricing.pro.btn': 'Выбрать PRO',
-    'pricing.biz.desc': 'Для команды и нескольких бизнесов', 'pricing.biz.1': 'Всё из PRO', 'pricing.biz.2': 'Команда до 5 человек',
-    'pricing.biz.3': 'До 3 отдельных бизнесов', 'pricing.biz.4': 'Приоритетная поддержка', 'pricing.biz.btn': 'Выбрать BUSINESS',
-    'faq.tag': 'ВОПРОСЫ', 'faq.title': 'Частые вопросы',
-    'faq.q1': 'Чем Fimaro отличается от обычной CRM?',
-    'faq.a1': 'Fimaro — это не просто CRM. Это полная рабочая область: клиенты, финансы, касса, зарплата, ПРРО, расписание, команда, документы и аналитика — в одном приложении. Вместо 8–10 отдельных сервисов — одно решение под вашу нишу.',
-    'faq.q2': 'Где хранятся мои данные?', 'faq.a2': 'Данные синхронизируются через Firebase — ваше приватное облако. Приложение работает и офлайн, синхронизируется при подключении. Вы всегда контролируете свои данные.',
-    'faq.q3': 'Нужен ли ФЛП для работы?', 'faq.a3': 'Нет. Fimaro можно использовать как физическое лицо. Для оплаты подписки — карта, Monobank или криптовалюта.',
-    'faq.q4': 'Можно пригласить команду?', 'faq.a4': 'Да, на плане BUSINESS — до 5 сотрудников по коду приглашения. Каждому настраиваете доступ к нужным модулям.',
-    'faq.q5': 'Есть ли мобильная версия?', 'faq.a5': 'Сейчас Fimaro — десктопное приложение для Windows. Мобильная версия в планах развития.',
-    'faq.q6': 'Как отменить подписку?', 'faq.a6': 'В любой момент через Настройки → Подписка. Аккаунт переходит на FREE план, данные не удаляются.',
-    'faq.q7': 'Какие способы оплаты поддерживаются?', 'faq.a7': 'Карта через AIFO, Monobank и криптовалюта (USDT, BTC, ETH).',
-    'faq.q8': 'Работает ли ПРРО и фискализация?', 'faq.a8': 'Да. Отдельный модуль ПРРО для фискальных чеков, смен и Z-отчётов. Плюс налоговый календарь с автоматическими напоминаниями.',
-    'cta.title': 'Готов попробовать?', 'cta.sub': 'Установка занимает меньше минуты. Бесплатно, без карты.',
-    'cta.dl_win': 'Скачать для Windows',
-    'footer.copy': '© 2025–2026 Pavlo Turanskyi. Все права защищены.',
-  },
-
-  en: {
-    'page.title': 'Fimaro — The All-in-One Workspace for Your Business',
-    'page.desc': 'Fimaro — a desktop app replacing 10 separate services. Clients, finances, team, documents, schedule — in one place.',
-    'nav.features': 'Features', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ', 'nav.download': 'Download free',
-    'hero.badge': 'Desktop app · Windows',
-    'hero.title1': 'Your business.', 'hero.title2': 'One tab.',
-    'hero.sub': 'Fimaro is not a CRM or a planner. It\'s a complete workspace: clients, finances, team, documents, schedule and analytics — in one fast app.',
-    'hero.dl_win': 'Download for Windows', 'hero.explore': 'What\'s inside →',
-    'hero.trust1': 'Free plan forever', 'hero.trust2': 'Data in your cloud', 'hero.trust3': 'Available in Ukrainian',
-    'stats.modules': 'modules in the app', 'stats.niches': 'ready-made niches out of the box',
-    'stats.setup_num': '<2 min', 'stats.setup': 'from install to your first client',
-    'stats.free': 'free plan forever',
-    'niches.label': 'For everyone running their own business',
-    'niche.freelancer': 'Freelancers', 'niche.accountant': 'Accountants / FOP', 'niche.it': 'IT Agencies',
-    'niche.beauty': 'Beauty Salons', 'niche.smm': 'SMM Agencies', 'niche.atelier': 'Ateliers / Studios',
-    'who.tag': 'WHO IT\'S FOR', 'who.title': 'Who Fimaro is built for',
-    'who.sub': 'Five niches where chaos in clients, invoices, and deadlines is business as usual. Sound familiar?',
-    'who.free.title': 'Freelancer', 'who.free.desc': "Invoices in Excel, clients in a notebook, deadlines in your head? Keep it all in one place — from first lead to paid invoice.",
-    'who.acc.title': 'Accountant / FOP', 'who.acc.desc': "Forgot when to pay ЄСВ or income tax? A tax calendar and automatic calculations take that worry off your plate.",
-    'who.smm.title': 'SMM Agency', 'who.smm.desc': "Content plan in Trello, client passwords in notes? Manage every client in one app, with access locked down.",
-    'who.beauty.title': 'Beauty Salon', 'who.beauty.desc': "Clients book via DMs, cash counted on a calculator? Online booking and cash register do it all automatically.",
-    'who.it.title': 'IT Agency', 'who.it.desc': "Projects in Jira, invoices in Excel, team in Slack? Bring it all together — from task to paid invoice.",
-    'cmp.tag': 'WHY NOT EXCEL', 'cmp.title': 'A spreadsheet is an illusion of control',
-    'cmp.sub': "Excel won't remind you who to invoice today",
-    'cmp.pain.title': 'Excel / notebook',
-    'cmp.pain.1': 'A client invoice — 20 minutes of copying a template by hand',
-    'cmp.pain.2': "Forgot who paid and who didn't — confusion by month-end",
-    'cmp.pain.3': "The file lives only on your machine — your team sees nothing",
-    'cmp.pain.4': 'You find out about a tax deadline on the last day',
-    'cmp.win.title': 'Fimaro',
-    'cmp.win.1': 'An invoice with PDF and your logo — ready in 30 seconds',
-    'cmp.win.2': 'Payment is recorded automatically, status visible instantly',
-    'cmp.win.3': "Data in the cloud — accessible to your team from any device",
-    'cmp.win.4': 'The tax calendar reminds you of deadlines ahead of time',
-    'features.tag': 'FEATURES', 'features.title': 'Everything you need — already inside',
-    'features.sub': '29+ modules that connect automatically for your niche. Unused ones — disabled by default.',
-    'feat.clients.title': 'Clients & Sales Pipeline',
-    'feat.clients.desc': 'Client cards, Kanban pipeline from lead to deal, conversion and revenue analytics. Client portal — clients see their invoices online.',
-    'feat.clients.t1': 'Clients', 'feat.clients.t2': 'Pipeline', 'feat.clients.t3': 'Portal',
-    'feat.finance.title': 'Invoices & Finances',
-    'feat.finance.desc': 'PDF invoices, card or crypto payments. Recurring invoices generated automatically. Reminders to clients if unpaid.',
-    'feat.tasks.title': 'Tasks & Projects',
-    'feat.tasks.desc': 'Kanban board, deadlines, priorities, work time tracker. Paste screenshots directly from clipboard (Ctrl+V).',
-    'feat.cash.title': 'Cash Register, Bank & Payroll',
-    'feat.cash.desc': 'Cash orders with VAT and excise, multiple bank accounts, payroll with automatic tax calculations. Fiscal receipt module for Z-reports.',
-    'feat.cash.t1': 'Cash', 'feat.cash.t2': 'Bank', 'feat.cash.t3': 'Payroll',
-    'feat.booking.title': 'Online Booking for Salons',
-    'feat.booking.desc': 'Clients book their own time via a link. Set your working hours and get the appointment in your schedule.',
-    'feat.booking.t1': 'Beauty Salons',
-    'feat.team.title': 'Team & Access Control',
-    'feat.team.desc': 'Invite staff, choose who sees which modules. Personnel records, HR orders, employee cards.',
-    'sc.cal.title': 'Payment calendar',
-    'sc.cal.desc': 'All upcoming income, expenses, payroll and taxes — in one list, with dates and an "overdue / in N days" status. Plan ahead instead of finding out about a deadline on the last day.',
-    'sc.sec.title': 'Security without compromise',
-    'sc.sec.desc': 'Client data and business finances are sensitive. Fimaro protects your account on multiple levels, not just a password.',
-    'sc.sec.l1': 'Two-factor authentication (Google Authenticator)',
-    'sc.sec.l2': 'AES-encrypted passwords',
-    'sc.sec.l3': 'Active sessions — see every device you\'ve logged in from',
-    'sc.sec.l4': 'Data in Google Cloud (Firebase), not just on your disk',
-    'modules.tag': 'MODULES', 'modules.title': '29+ modules in one app',
-    'modules.sub': 'Connected automatically for your chosen niche. Unused ones are off by default.',
-    'mod.col1.title': 'Business & Clients', 'mod.col1.1': 'Clients', 'mod.col1.2': 'Sales Pipeline',
-    'mod.col1.3': 'Projects', 'mod.col1.4': 'Tasks', 'mod.col1.5': 'Timer', 'mod.col1.6': 'Notes', 'mod.col1.7': 'Document Templates',
-    'mod.col2.title': 'Finances', 'mod.col2.1': 'Invoices (PDF + email)', 'mod.col2.2': 'Recurring Invoices',
-    'mod.col2.3': 'Contracts', 'mod.col2.4': 'Finances', 'mod.col2.5': 'Cash Register', 'mod.col2.6': 'Bank', 'mod.col2.7': 'Currency Converter', 'mod.col2.8': 'Payment Calendar',
-    'mod.col3.title': 'Taxes & Reports', 'mod.col3.1': 'Payroll (tax auto-calc)', 'mod.col3.3': 'Tax Calendar', 'mod.col3.4': 'Business Analytics', 'mod.col3.5': 'Quarterly Reports',
-    'mod.col4.title': 'Specialized', 'mod.col4.1': 'Schedule & Appointments', 'mod.col4.2': 'Online Booking',
-    'mod.col4.3': 'Services', 'mod.col4.4': 'Warehouse', 'mod.col4.5': 'Content Plan (SMM)', 'mod.col4.6': 'Portfolio', 'mod.col4.7': 'Social Media Accounts',
-    'mod.col5.title': 'Team & Security', 'mod.col5.1': 'Team / HR', 'mod.col5.2': 'Staff',
-    'mod.col5.3': 'Client Portal', 'mod.col5.4': 'Passwords', 'mod.col5.5': 'API & Integrations', 'mod.col5.6': '2FA (Google Auth)', 'mod.col5.7': 'Support',
-    'how.tag': 'HOW IT WORKS', 'how.title': 'From install to first client — 2 minutes',
-    'how.s1.title': 'Download & Install', 'how.s1.desc': 'One .exe file. No admin rights, no dependencies, no registration. Just launch and start working.',
-    'how.s2.title': 'Choose your niche', 'how.s2.desc': 'Freelancer, IT agency, accountant, SMM or beauty salon — the right modules connect automatically.',
-    'how.s3.title': 'Start working', 'how.s3.desc': 'Add a client, send an invoice, accept payment. Data syncs to the cloud automatically.',
-    'pricing.tag': 'PRICING', 'pricing.title': 'Start for free', 'pricing.period': '/mo',
-    'pricing.sub': 'No credit card required. Cancel anytime. Data is never deleted.', 'pricing.popular': 'Most popular',
-    'pricing.free.desc': 'For getting started', 'pricing.free.1': 'Up to 50 clients', 'pricing.free.2': 'Up to 20 invoices/month',
-    'pricing.free.3': 'Core modules', 'pricing.free.4': '1 user', 'pricing.free.btn': 'Start for free',
-    'pricing.pro.desc': 'For active work', 'pricing.pro.1': 'Unlimited clients & invoices', 'pricing.pro.2': 'PDF export & email delivery',
-    'pricing.pro.3': 'Recurring invoices', 'pricing.pro.4': 'Overdue reminders', 'pricing.pro.5': 'Client portal', 'pricing.pro.6': 'Advanced analytics', 'pricing.pro.7': 'All modules', 'pricing.pro.btn': 'Get PRO',
-    'pricing.biz.desc': 'For teams & multiple businesses', 'pricing.biz.1': 'Everything in PRO', 'pricing.biz.2': 'Team up to 5 people',
-    'pricing.biz.3': 'Up to 3 separate businesses', 'pricing.biz.4': 'Priority support', 'pricing.biz.btn': 'Get BUSINESS',
-    'faq.tag': 'FAQ', 'faq.title': 'Frequently asked questions',
-    'faq.q1': 'How is Fimaro different from a regular CRM?',
-    'faq.a1': 'Fimaro is not just a CRM. It\'s a complete workspace: clients, finances, cash register, payroll, fiscal receipts, scheduling, team, documents and analytics — in one app. Instead of 8–10 separate tools — one solution for your niche.',
-    'faq.q2': 'Where is my data stored?', 'faq.a2': 'Data syncs through Firebase — your private cloud. The app works offline and syncs when connected. You always control your data.',
-    'faq.q3': 'Do I need to be a registered business?', 'faq.a3': 'No. Fimaro can be used as an individual. Payment accepts card, Monobank or cryptocurrency.',
-    'faq.q4': 'Can I invite a team?', 'faq.a4': 'Yes, on the BUSINESS plan — up to 5 employees via invite code. You configure each person\'s module access.',
-    'faq.q5': 'Is there a mobile version?', 'faq.a5': 'Currently Fimaro is a desktop app for Windows. A mobile version is on the roadmap.',
-    'faq.q6': 'How do I cancel my subscription?', 'faq.a6': 'Anytime via Settings → Subscription. The account reverts to the FREE plan, data is kept.',
-    'faq.q7': 'What payment methods are supported?', 'faq.a7': 'Card via AIFO, Monobank and cryptocurrency (USDT, BTC, ETH).',
-    'faq.q8': 'Does fiscal receipt printing work?', 'faq.a8': 'Yes. A dedicated module for fiscal receipts, shifts and Z-reports. Plus a tax calendar with automatic deadline reminders.',
-    'cta.title': 'Ready to try?', 'cta.sub': 'Installation takes under a minute. Free, no credit card.',
-    'cta.dl_win': 'Download for Windows',
-    'footer.copy': '© 2025–2026 Pavlo Turanskyi. All rights reserved.',
-  },
-}
-
-// ── Language engine ────────────────────────────────────────────────────────────
-function applyLang(lang) {
-  const dict = T[lang] || T.uk
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const val = dict[el.dataset.i18n]
-    if (val !== undefined) el.textContent = val
-  })
-  document.title = dict['page.title'] || document.title
-  const meta = document.querySelector('meta[name="description"]')
-  if (meta && dict['page.desc']) meta.content = dict['page.desc']
-  document.documentElement.lang = lang
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang))
-  localStorage.setItem('wh-lang', lang)
-}
-
-document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.addEventListener('click', () => applyLang(btn.dataset.lang))
-})
-
-// Apply saved or browser language on load
-(function () {
-  const saved = localStorage.getItem('wh-lang')
-  const browser = navigator.language?.slice(0, 2)
-  const lang = saved || (['uk','ru','en'].includes(browser) ? browser : 'uk')
-  if (lang !== 'uk') applyLang(lang)
-})()
-
-// ── Scroll reveal ──────────────────────────────────────────────────────────────
-(function scrollReveal() {
-  const els = document.querySelectorAll('.section-head, .bento-card, .module-col, .step-item, .price-card, .faq-item');
-  els.forEach(el => el.classList.add('reveal'));
-  const map = new Map();
-  els.forEach(el => {
-    const p = el.parentElement, i = map.get(p) || 0;
-    el.style.transitionDelay = Math.min(i * 60, 240) + 'ms';
-    map.set(p, i + 1);
-  });
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(el => io.observe(el));
-})();
-
-// ── Direct download links from GitHub ─────────────────────────────────────────
-const DL_BTN_IDS = ['dl-win-nav', 'dl-win-hero', 'dl-win-cta'];
-
-(async function directDownloads() {
-  try {
-    const res = await fetch('https://api.github.com/repos/Fimaro-App/fimaro-releases/releases/latest');
-    if (!res.ok) return;
-    const data = await res.json();
-    const exe = data.assets?.find(a => /\.exe$/i.test(a.name));
-    const v = (data.tag_name || '').replace(/^v/, '');
-    if (exe) DL_BTN_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.href = exe.browser_download_url; });
-    const meta = document.getElementById('dl-meta');
-    if (meta && v) {
-      const lang = localStorage.getItem('wh-lang') || 'uk';
-      const period = lang === 'en' ? 'free' : lang === 'ru' ? 'бесплатно' : 'безкоштовно';
-      meta.textContent = `v${v}${exe ? ' · ' + (exe.size/1024/1024).toFixed(0) + ' MB' : ''} · ${period}`;
-    }
-  } catch {}
-})();
-</script>
+<script>window.T={"uk":{"nav.features":"Можливості","nav.niches":"Ніші","nav.pricing":"Тарифи","nav.faq":"Питання","nav.download":"Скачати безкоштовно","btn.download":"Скачати для Windows","btn.pricing":"Дивитись тарифи","btn.start":"Почати безкоштовно","dl.meta":"v{v} · {mb} МБ · Windows 10/11 · безкоштовно","check.free":"Free назавжди","check.nocard":"Без картки","check.ua":"Українською","pricing.tag":"Тарифи","pricing.title":"Почніть безкоштовно.<br>Платіть, коли <span class=\"grad\">заробляєте більше</span>.","pricing.sub":"Free — назавжди і без картки. PRO знімає ліміти й додає те, що повертає гроші: PDF-рахунки, нагадування боржникам і клієнтський портал.","pricing.month":"Щомісяця","pricing.year":"За рік","pricing.per":"/міс","pricing.popular":"Обирають найчастіше","pricing.day_note":"Це ≈ {day} на день","pricing.year_note":"{total} за рік · економія {saved}","pricing.free_note":"Назавжди, без картки","pricing.free.desc":"Щоб спробувати на реальних клієнтах","pricing.free.1":"До 50 клієнтів і 10 проєктів","pricing.free.2":"20 рахунків на місяць","pricing.free.3":"Модулі під вашу нішу","pricing.free.4":"1 користувач · 500 МБ файлів","pricing.pro.desc":"Для тих, хто працює щодня","pricing.pro.1":"<b>Без лімітів</b> на клієнтів, рахунки й проєкти","pricing.pro.2":"PDF рахунків, актів і накладних","pricing.pro.3":"Автонагадування боржникам","pricing.pro.4":"Клієнтський портал","pricing.pro.5":"Шифроване сховище паролів","pricing.pro.6":"5 ГБ файлів","pricing.biz.desc":"Для команди та кількох напрямків","pricing.biz.1":"<b>Усе з PRO</b>","pricing.biz.2":"Команда до 5 людей з правами доступу","pricing.biz.3":"2 окремі бізнеси в одному акаунті","pricing.biz.4":"20 ГБ файлів","pricing.biz.5":"Пріоритетна підтримка","pricing.btn.free":"Скачати безкоштовно","pricing.btn.pro":"Почати з PRO","pricing.btn.biz":"Обрати BUSINESS","pricing.hold.desc":"До 10 бізнесів · команда до 15 людей · 50 ГБ","pricing.ent.desc":"До 25 бізнесів · команда до 30 людей · 100 ГБ","pricing.how":"Тариф оформлюється в самому застосунку: Профіль → Підписка.","guar.1":"Скасування в один клік","guar.2":"Дані не видаляються, якщо повернетесь на Free","guar.3":"Знижка до 20% при оплаті наперед","pay.card":"Картка","pay.mono":"Monobank","pay.crypto":"USDT · BTC · ETH","pay.invoice":"Рахунок для ФОП / ТОВ","value.big":"₴10","value.small":"/день","value.text":"Стільки коштує PRO. Менше, ніж кава, — і <b>один вчасно оплачений рахунок</b> окуповує рік підписки.","faq.tag":"Питання","faq.title":"Часті запитання","faq.data.q":"Де зберігаються мої дані?","faq.data.a":"У захищеній хмарі Google (Firebase), а не лише на вашому диску: комп’ютер зламається — дані залишаться. Доступ до бази перевіряють правила на сервері, а вхід можна захистити двофакторною автентифікацією.","faq.cancel.q":"Як скасувати підписку?","faq.cancel.a":"Будь-коли в застосунку: Профіль → Підписка. Акаунт повертається на Free, усі дані залишаються на місці.","faq.pay.q":"Як можна оплатити?","faq.pay.a":"Карткою, через Monobank, криптовалютою (USDT, BTC, ETH) або за рахунком для ФОП чи ТОВ. За 3 місяці наперед — знижка 5%, за 6 — 10%, за рік — 20%.","cta.sub":"Встановлення займає хвилину. Free — назавжди і без картки, на PRO можна перейти будь-коли.","foot.about":"Робоча область для малого бізнесу: клієнти, гроші, документи й команда в одному застосунку.","foot.product":"Продукт","foot.niches":"Ніші","foot.community":"Спільнота","foot.f1":"Можливості","foot.f2":"Тарифи","foot.f3":"Питання","foot.f4":"Завантажити","foot.copy":"© 2025–2026 Pavlo Turanskyi. Усі права захищені.","foot.made":"Зроблено в Україні 🇺🇦","niche.salon":"Салони краси","niche.fop":"Бухгалтери і ФОП","niche.freelance":"Фрілансери","niche.it":"IT-агенції","niche.smm":"SMM-агенції","mk.side.1":"Дашборд","mk.side.2":"Клієнти","mk.side.3":"Рахунки","mk.side.4":"Каса","mk.side.5":"Календар платежів","mk.side.6":"Задачі","mk.side.7":"Склад","mk.side.8":"Команда","mk.biz":"Студія «Лінія»","mk.h":"Огляд","mk.month":"Грудень","mk.k1":"Дохід за місяць","mk.k2":"Чекає оплати","mk.k3":"Клієнтів","mk.k1d":"+18% до листопада","mk.k2d":"3 рахунки","mk.k3d":"+9 нових","mk.r1":"Рахунок #0142 · ТОВ «Вектор»","mk.r2":"Рахунок #0141 · Олена Коваль","mk.r3":"Рахунок #0139 · ФОП Мельник","mk.r1d":"сьогодні","mk.r2d":"до 22.12","mk.r3d":"прострочено 4 дні","mk.paid":"Оплачено","mk.late":"Борг","mk.part":"Частково","mk.f1":"Оплату отримано","mk.f1s":"#0142 · ₴12 400 · Monobank","mk.f2":"ЄСВ через 3 дні","mk.f2s":"Податковий календар","mk.f3":"Новий онлайн-запис","mk.f3s":"Олена · пт, 14:30","mk.inv":"Рахунок","mk.inv.n":"№ 0142 від 18.12.2026","mk.inv.from":"Від","mk.inv.to":"Кому","mk.inv.fromv":"ФОП Ткаченко О.","mk.inv.tov":"ТОВ «Вектор»","mk.inv.l1":"Дизайн лендингу","mk.inv.l2":"Адаптив під мобільні","mk.inv.l3":"Супровід, грудень","mk.inv.total":"До сплати","mk.inv.pay":"Оплатити через Monobank","mk.stamp":"ОПЛАЧЕНО","mk.rem":"Нагадування надіслано","mk.rem.s":"ФОП Мельник · #0139","mk.cal":"Календар платежів","mk.cal.s":"наступні 30 днів","mk.c1":"Оплата від ТОВ «Вектор»","mk.c1s":"рахунок #0141","mk.c2":"ЄСВ за IV квартал","mk.c2s":"податок","mk.c3":"Зарплата команді","mk.c3s":"3 співробітники","mk.c4":"Оренда офісу","mk.c4s":"регулярний платіж","mk.soon":"через 3 дні","mk.today":"сьогодні","mk.ok":"заплановано","mk.dec":"гру","mk.jan":"січ","mk.book.n":"Студія краси «Лінія»","mk.book.s":"Манікюр + покриття · 90 хв","mk.book.btn":"Записатися на пт, 14:30","mk.d1":"Пн","mk.d2":"Вт","mk.d3":"Ср","mk.d4":"Чт","mk.d5":"Пт","page.title":"Fimaro — весь бізнес в одному вікні: клієнти, рахунки, каса, податки","page.desc":"Fimaro замінює Excel, блокнот і десяток сервісів: клієнти, рахунки з PDF і оплатою, каса, банк, податки ФОП, зарплата, онлайн-запис і команда. 37 модулів, 27 ніш, Free назавжди.","hero.eyebrow":"37 модулів · 27 готових ніш · Windows","hero.title":"Весь бізнес.<br><span class=\"grad\">Одне вікно.</span>","hero.sub":"Клієнти, рахунки, каса, податки, зарплата, онлайн-запис і команда — в одному швидкому застосунку. Замість Excel, блокнота і десятка вкладок.","m.title":"Готові налаштування для 27 ніш — оберіть свою, і потрібні модулі ввімкнуться самі","st.1":"модулів в одному застосунку","st.2":"готових ніш з коробки","st.3":"від встановлення до першого рахунку","st.3n":"2 хв","st.4":"щоб почати","swap.tag":"Замість зоопарку сервісів","swap.title":"Одна підписка замість <span class=\"grad\">десяти вкладок</span>","swap.sub":"Кожен окремий інструмент — це ще один пароль, ще одна оплата і ще одне місце, де губляться дані.","swap.t1":"Excel з клієнтами","swap.t2":"Блокнот із записами","swap.t3":"Trello","swap.t4":"Калькулятор податків","swap.t5":"Шаблон рахунку в Word","swap.t6":"Паролі в нотатках","swap.t7":"Нагадування в Telegram","swap.t8":"Касова книга на папері","swap.f1":"Клієнти, угоди й історія — в одній картці","swap.f2":"Рахунок з PDF і посиланням на оплату за 30 секунд","swap.f3":"Каса, банк і календар платежів поруч","swap.f4":"Податки ФОП і зарплата рахуються самі","swap.f5":"Команда бачить лише те, що їй дозволено","cmp.bad":"Як зараз","cmp.good":"З Fimaro","cmp.b1":"Рахунок клієнту — 20 хвилин копіювання шаблону","cmp.b2":"Хто оплатив, а хто ні — з’ясовуєте в кінці місяця","cmp.b3":"Про податковий дедлайн дізнаєтесь в останній день","cmp.b4":"Файл лежить в одного — команда нічого не бачить","cmp.g1":"PDF-рахунок з логотипом і кнопкою оплати — 30 секунд","cmp.g2":"Оплата підтягується сама, борги видно одразу","cmp.g3":"Календар нагадає про ЄСВ, ЄП і зарплату заздалегідь","cmp.g4":"Дані в хмарі — команда працює з будь-якого комп’ютера","f1.tag":"Рахунки","f1.title":"Рахунки, які <span class=\"grad\">оплачують вчасно</span>","f1.sub":"Виставили — надіслали — отримали гроші. Fimaro сам відстежує оплату й нагадує тим, хто забув.","f1.b1":"<b>PDF рахунку, акта і накладної</b> з вашими реквізитами й логотипом","f1.b2":"<b>Посилання на оплату через Monobank</b> — статус оновлюється сам","f1.b3":"<b>Часткові оплати</b> й переплати видно в рахунку","f1.b4":"<b>Нагадування боржникам</b> і повторювані рахунки для постійних клієнтів","f2.tag":"Гроші й податки","f2.title":"Знаєте, скільки грошей буде <span class=\"grad\">через місяць</span>","f2.sub":"Каса, банк, зарплата й податки в одному місці — і календар, який показує все, що треба оплатити або отримати.","f2.b1":"<b>Каса ПКО/РКО</b> з автонумерацією, банк і звірка виписок","f2.b2":"<b>Календар платежів</b>: надходження, витрати, податки й зарплати з дедлайнами","f2.b3":"<b>Податки ФОП</b> — ЄП, ЄСВ, ВЗ — і нагадування заздалегідь","f2.b4":"<b>Зарплата</b> з ПДФО, ВЗ і ЄСВ, оклад або погодинна, ₴ / $ / €; <b>ПРРО</b> через Checkbox","f3.tag":"Клієнти й запис","f3.title":"Клієнти записуються <span class=\"grad\">самі</span>","f3.sub":"Даєте посилання — клієнт обирає майстра, послугу й вільний час. Запис одразу у вашому розкладі.","f3.b1":"<b>Онлайн-запис</b> з урахуванням робочих днів і відпусток кожного майстра","f3.b2":"<b>Картка клієнта</b>: контакти, історія, рахунки, документи","f3.b3":"<b>Воронка продажів</b> від заявки до оплати","f3.b4":"<b>Клієнтський портал</b> — клієнт бачить свої рахунки онлайн","b.tag":"А ще","b.title":"Усе, що зазвичай <span class=\"grad\">розкидано по сервісах</span>","b.1.t":"Задачі, проєкти й таймер","b.1.d":"Kanban-дошка, дедлайни, бюджети й облік часу по кожному проєкту.","b.2.t":"Склад і продажі","b.2.d":"Залишки, повернення, замовлення й інтернет-магазин — без продажу «в мінус».","b.3.t":"Команда і права","b.3.d":"Запрошуйте людей і обирайте, кому які модулі видно. Накази й особові картки.","b.4.t":"Договори й документи","b.4.d":"Шаблони договорів, акти, файли клієнтів — усе в картці, а не в папці на диску.","b.5.t":"Доставка й Нова Пошта","b.5.d":"Замовлення з Glovo, Bolt Food і Uklon у касі, ТТН Нової Пошти прямо із застосунку.","b.6.t":"Аналітика","b.6.d":"Дохід, витрати, борги й найприбутковіші клієнти — без зведених таблиць.","n.tag":"Під вашу справу","n.title":"Fimaro налаштовується <span class=\"grad\">під вашу нішу</span>","n.sub":"Оберіть сферу при першому запуску — і потрібні модулі ввімкнуться самі. Зайве ховається в один клік.","n.salon":"Онлайн-запис, каса зміни, послуги й склад матеріалів.","n.fop":"Каса, ПРРО, податковий календар, зарплата й кадри.","n.freelance":"Рахунки за 30 секунд, проєкти, таймер і паролі.","n.it":"Проєкти, команда з правами, таймер і клієнтський портал.","n.smm":"Контент-план, доступи клієнтів, портфоліо й рахунки.","n.go":"Детальніше","n.more":"+ ще 22 ніші: СТО, стоматологія, фітнес, ресторан, нерухомість, ательє…","s.tag":"Безпека","s.title":"Дані бізнесу під <span class=\"grad\">кількома замками</span>","s.sub":"Клієнтська база й фінанси — найцінніше, що у вас є. Тому захист не обмежується одним паролем.","s.1.t":"Двофакторний вхід","s.1.d":"Код з Google Authenticator на додачу до пароля.","s.2.t":"Шифроване сховище паролів","s.2.d":"Доступи клієнтів зашифровані AES ще до відправки в хмару.","s.3.t":"Активні сесії","s.3.d":"Видно всі пристрої, з яких заходили, і можна вийти з усіх інших одним кліком.","s.4.t":"Права для кожного","s.4.d":"Працівник бачить лише модулі, які ви йому відкрили. Це перевіряє сервер, а не лише інтерфейс.","h.tag":"Як почати","h.title":"Від завантаження до першого рахунку — <span class=\"grad\">2 хвилини</span>","h.1.t":"Скачайте й встановіть","h.1.d":"Один файл для Windows. Без адмін-прав і складних налаштувань.","h.2.t":"Оберіть свою нішу","h.2.d":"Салон, ФОП, агенція чи ще 24 сфери — модулі підлаштуються самі.","h.3.t":"Працюйте","h.3.d":"Додайте клієнта, виставте рахунок, прийміть оплату. Дані синхронізуються в хмарі.","q.1":"Чим Fimaro відрізняється від звичайної CRM?","a.1":"CRM веде клієнтів. Fimaro веде весь бізнес: клієнтів, рахунки, касу, банк, податки, зарплату, склад, онлайн-запис, документи й команду. Замість 8–10 окремих сервісів — один застосунок під вашу нішу.","q.2":"Чи потрібен ФОП?","a.2":"Ні. Fimaro можна використовувати і як фізособа. Реквізити для рахунків додаєте, коли вони з’являться.","q.3":"Можна працювати командою?","a.3":"Так. На BUSINESS — до 5 людей, на HOLDING — до 15. Кожному відкриваєте лише потрібні модулі.","q.4":"Чи є ПРРО і податки для ФОП?","a.4":"Так. Модуль ПРРО (Checkbox) для фіскальних чеків, змін і Z-звітів, податковий календар з ЄП, ЄСВ і ВЗ та зарплата з автоматичними ПДФО, ВЗ і ЄСВ.","q.5":"Чи є версія для Mac чи телефона?","a.5":"Зараз Fimaro — застосунок для Windows. Мобільна версія в розробці.","cta.title":"Наведіть лад у бізнесі <span class=\"grad\">вже сьогодні</span>","nn.freelancer":"Фрілансер","nn.accountant":"Бухгалтер / ФОП","nn.smm":"SMM / Маркетолог","nn.beauty":"Салон краси","nn.it_agency":"IT-агенція","nn.photographer":"Фотограф / Відеограф","nn.ad_agency":"Рекламне агентство","nn.atelier":"Ательє","nn.sto":"СТО / Автосервіс","nn.car_wash":"Автомийка","nn.real_estate":"Агентство нерухомості","nn.fitness":"Фітнес-клуб","nn.dental":"Стоматологія","nn.lawyer":"Юрист / Нотаріус","nn.clinic":"Лікар / Клініка","nn.restaurant":"Ресторан / Кафе","nn.construction":"Будівництво / Ремонт","nn.tutor":"Репетитор / Освіта","nn.dropshipping":"Дропшипінг","nn.ecommerce":"Інтернет-магазин","nn.sushi":"Суші / Ресторан","nn.recruiting":"Рекрутингова агенція","nn.insurance":"Страховий агент/брокер","nn.translator":"Перекладацьке бюро","nn.consulting":"Консалтинг / Коучинг","nn.architecture":"Архітектурне бюро","nn.design_studio":"Веб / Дизайн-студія"},"ru":{"nav.features":"Возможности","nav.niches":"Ниши","nav.pricing":"Тарифы","nav.faq":"Вопросы","nav.download":"Скачать бесплатно","btn.download":"Скачать для Windows","btn.pricing":"Смотреть тарифы","btn.start":"Начать бесплатно","dl.meta":"v{v} · {mb} МБ · Windows 10/11 · бесплатно","check.free":"Free навсегда","check.nocard":"Без карты","check.ua":"На украинском, русском и английском","pricing.tag":"Тарифы","pricing.title":"Начните бесплатно.<br>Платите, когда <span class=\"grad\">зарабатываете больше</span>.","pricing.sub":"Free — навсегда и без карты. PRO снимает лимиты и добавляет то, что возвращает деньги: PDF-счета, напоминания должникам и клиентский портал.","pricing.month":"Ежемесячно","pricing.year":"За год","pricing.per":"/мес","pricing.popular":"Выбирают чаще всего","pricing.day_note":"Это ≈ {day} в день","pricing.year_note":"{total} за год · экономия {saved}","pricing.free_note":"Навсегда, без карты","pricing.free.desc":"Чтобы попробовать на реальных клиентах","pricing.free.1":"До 50 клиентов и 10 проектов","pricing.free.2":"20 счетов в месяц","pricing.free.3":"Модули под вашу нишу","pricing.free.4":"1 пользователь · 500 МБ файлов","pricing.pro.desc":"Для тех, кто работает каждый день","pricing.pro.1":"<b>Без лимитов</b> на клиентов, счета и проекты","pricing.pro.2":"PDF счетов, актов и накладных","pricing.pro.3":"Автонапоминания должникам","pricing.pro.4":"Клиентский портал","pricing.pro.5":"Зашифрованное хранилище паролей","pricing.pro.6":"5 ГБ файлов","pricing.biz.desc":"Для команды и нескольких направлений","pricing.biz.1":"<b>Всё из PRO</b>","pricing.biz.2":"Команда до 5 человек с правами доступа","pricing.biz.3":"2 отдельных бизнеса в одном аккаунте","pricing.biz.4":"20 ГБ файлов","pricing.biz.5":"Приоритетная поддержка","pricing.btn.free":"Скачать бесплатно","pricing.btn.pro":"Начать с PRO","pricing.btn.biz":"Выбрать BUSINESS","pricing.hold.desc":"До 10 бизнесов · команда до 15 человек · 50 ГБ","pricing.ent.desc":"До 25 бизнесов · команда до 30 человек · 100 ГБ","pricing.how":"Тариф оформляется в самом приложении: Профиль → Подписка.","guar.1":"Отмена в один клик","guar.2":"Данные не удаляются, если вернётесь на Free","guar.3":"Скидка до 20% при оплате вперёд","pay.card":"Карта","pay.mono":"Monobank","pay.crypto":"USDT · BTC · ETH","pay.invoice":"Счёт для ФЛП / ООО","value.big":"₴10","value.small":"/день","value.text":"Столько стоит PRO. Меньше, чем кофе, — и <b>один вовремя оплаченный счёт</b> окупает год подписки.","faq.tag":"Вопросы","faq.title":"Частые вопросы","faq.data.q":"Где хранятся мои данные?","faq.data.a":"В защищённом облаке Google (Firebase), а не только на вашем диске: сломается компьютер — данные останутся. Доступ к базе проверяют правила на сервере, а вход можно защитить двухфакторной аутентификацией.","faq.cancel.q":"Как отменить подписку?","faq.cancel.a":"В любой момент в приложении: Профиль → Подписка. Аккаунт возвращается на Free, все данные остаются на месте.","faq.pay.q":"Как можно оплатить?","faq.pay.a":"Картой, через Monobank, криптовалютой (USDT, BTC, ETH) или по счёту для ФЛП или ООО. За 3 месяца вперёд — скидка 5%, за 6 — 10%, за год — 20%.","cta.sub":"Установка занимает минуту. Free — навсегда и без карты, на PRO можно перейти в любой момент.","foot.about":"Рабочее пространство для малого бизнеса: клиенты, деньги, документы и команда в одном приложении.","foot.product":"Продукт","foot.niches":"Ниши","foot.community":"Сообщество","foot.f1":"Возможности","foot.f2":"Тарифы","foot.f3":"Вопросы","foot.f4":"Скачать","foot.copy":"© 2025–2026 Pavlo Turanskyi. Все права защищены.","foot.made":"Сделано в Украине 🇺🇦","niche.salon":"Салоны красоты","niche.fop":"Бухгалтеры и ФЛП","niche.freelance":"Фрилансеры","niche.it":"IT-агентства","niche.smm":"SMM-агентства","mk.side.1":"Дашборд","mk.side.2":"Клиенты","mk.side.3":"Счета","mk.side.4":"Касса","mk.side.5":"Календарь платежей","mk.side.6":"Задачи","mk.side.7":"Склад","mk.side.8":"Команда","mk.biz":"Студия «Линия»","mk.h":"Обзор","mk.month":"Декабрь","mk.k1":"Доход за месяц","mk.k2":"Ждёт оплаты","mk.k3":"Клиентов","mk.k1d":"+18% к ноябрю","mk.k2d":"3 счёта","mk.k3d":"+9 новых","mk.r1":"Счёт #0142 · ООО «Вектор»","mk.r2":"Счёт #0141 · Елена Коваль","mk.r3":"Счёт #0139 · ФЛП Мельник","mk.r1d":"сегодня","mk.r2d":"до 22.12","mk.r3d":"просрочен 4 дня","mk.paid":"Оплачен","mk.late":"Долг","mk.part":"Частично","mk.f1":"Оплата получена","mk.f1s":"#0142 · ₴12 400 · Monobank","mk.f2":"ЕСВ через 3 дня","mk.f2s":"Налоговый календарь","mk.f3":"Новая онлайн-запись","mk.f3s":"Елена · пт, 14:30","mk.inv":"Счёт","mk.inv.n":"№ 0142 от 18.12.2026","mk.inv.from":"От","mk.inv.to":"Кому","mk.inv.fromv":"ФЛП Ткаченко А.","mk.inv.tov":"ООО «Вектор»","mk.inv.l1":"Дизайн лендинга","mk.inv.l2":"Адаптив под мобильные","mk.inv.l3":"Сопровождение, декабрь","mk.inv.total":"К оплате","mk.inv.pay":"Оплатить через Monobank","mk.stamp":"ОПЛАЧЕН","mk.rem":"Напоминание отправлено","mk.rem.s":"ФЛП Мельник · #0139","mk.cal":"Календарь платежей","mk.cal.s":"следующие 30 дней","mk.c1":"Оплата от ООО «Вектор»","mk.c1s":"счёт #0141","mk.c2":"ЕСВ за IV квартал","mk.c2s":"налог","mk.c3":"Зарплата команде","mk.c3s":"3 сотрудника","mk.c4":"Аренда офиса","mk.c4s":"регулярный платёж","mk.soon":"через 3 дня","mk.today":"сегодня","mk.ok":"запланировано","mk.dec":"дек","mk.jan":"янв","mk.book.n":"Студия красоты «Линия»","mk.book.s":"Маникюр + покрытие · 90 мин","mk.book.btn":"Записаться на пт, 14:30","mk.d1":"Пн","mk.d2":"Вт","mk.d3":"Ср","mk.d4":"Чт","mk.d5":"Пт","page.title":"Fimaro — весь бизнес в одном окне: клиенты, счета, касса, налоги","page.desc":"Fimaro заменяет Excel, блокнот и десяток сервисов: клиенты, счета с PDF и оплатой, касса, банк, налоги ФЛП, зарплата, онлайн-запись и команда. 37 модулей, 27 ниш, Free навсегда.","hero.eyebrow":"37 модулей · 27 готовых ниш · Windows","hero.title":"Весь бизнес.<br><span class=\"grad\">Одно окно.</span>","hero.sub":"Клиенты, счета, касса, налоги, зарплата, онлайн-запись и команда — в одном быстром приложении. Вместо Excel, блокнота и десятка вкладок.","m.title":"Готовые настройки для 27 ниш — выберите свою, и нужные модули включатся сами","st.1":"модулей в одном приложении","st.2":"готовых ниш из коробки","st.3":"от установки до первого счёта","st.3n":"2 мин","st.4":"чтобы начать","swap.tag":"Вместо зоопарка сервисов","swap.title":"Одна подписка вместо <span class=\"grad\">десяти вкладок</span>","swap.sub":"Каждый отдельный инструмент — это ещё один пароль, ещё одна оплата и ещё одно место, где теряются данные.","swap.t1":"Excel с клиентами","swap.t2":"Блокнот с записями","swap.t3":"Trello","swap.t4":"Калькулятор налогов","swap.t5":"Шаблон счёта в Word","swap.t6":"Пароли в заметках","swap.t7":"Напоминания в Telegram","swap.t8":"Кассовая книга на бумаге","swap.f1":"Клиенты, сделки и история — в одной карточке","swap.f2":"Счёт с PDF и ссылкой на оплату за 30 секунд","swap.f3":"Касса, банк и календарь платежей рядом","swap.f4":"Налоги ФЛП и зарплата считаются сами","swap.f5":"Команда видит только то, что ей разрешено","cmp.bad":"Как сейчас","cmp.good":"С Fimaro","cmp.b1":"Счёт клиенту — 20 минут копирования шаблона","cmp.b2":"Кто оплатил, а кто нет — выясняете в конце месяца","cmp.b3":"О налоговом дедлайне узнаёте в последний день","cmp.b4":"Файл лежит у одного — команда ничего не видит","cmp.g1":"PDF-счёт с логотипом и кнопкой оплаты — 30 секунд","cmp.g2":"Оплата подтягивается сама, долги видны сразу","cmp.g3":"Календарь напомнит о ЕСВ, ЕН и зарплате заранее","cmp.g4":"Данные в облаке — команда работает с любого компьютера","f1.tag":"Счета","f1.title":"Счета, которые <span class=\"grad\">оплачивают вовремя</span>","f1.sub":"Выставили — отправили — получили деньги. Fimaro сам отслеживает оплату и напоминает тем, кто забыл.","f1.b1":"<b>PDF счёта, акта и накладной</b> с вашими реквизитами и логотипом","f1.b2":"<b>Ссылка на оплату через Monobank</b> — статус обновляется сам","f1.b3":"<b>Частичные оплаты</b> и переплаты видны в счёте","f1.b4":"<b>Напоминания должникам</b> и повторяющиеся счета для постоянных клиентов","f2.tag":"Деньги и налоги","f2.title":"Знаете, сколько денег будет <span class=\"grad\">через месяц</span>","f2.sub":"Касса, банк, зарплата и налоги в одном месте — и календарь, который показывает всё, что нужно оплатить или получить.","f2.b1":"<b>Касса ПКО/РКО</b> с автонумерацией, банк и сверка выписок","f2.b2":"<b>Календарь платежей</b>: поступления, расходы, налоги и зарплаты с дедлайнами","f2.b3":"<b>Налоги ФЛП</b> — ЕН, ЕСВ, ВС — и напоминания заранее","f2.b4":"<b>Зарплата</b> с НДФЛ, ВС и ЕСВ, оклад или почасовая, ₴ / $ / €; <b>ПРРО</b> через Checkbox","f3.tag":"Клиенты и запись","f3.title":"Клиенты записываются <span class=\"grad\">сами</span>","f3.sub":"Даёте ссылку — клиент выбирает мастера, услугу и свободное время. Запись сразу в вашем расписании.","f3.b1":"<b>Онлайн-запись</b> с учётом рабочих дней и отпусков каждого мастера","f3.b2":"<b>Карточка клиента</b>: контакты, история, счета, документы","f3.b3":"<b>Воронка продаж</b> от заявки до оплаты","f3.b4":"<b>Клиентский портал</b> — клиент видит свои счета онлайн","b.tag":"А ещё","b.title":"Всё, что обычно <span class=\"grad\">разбросано по сервисам</span>","b.1.t":"Задачи, проекты и таймер","b.1.d":"Kanban-доска, дедлайны, бюджеты и учёт времени по каждому проекту.","b.2.t":"Склад и продажи","b.2.d":"Остатки, возвраты, заказы и интернет-магазин — без продаж «в минус».","b.3.t":"Команда и права","b.3.d":"Приглашайте людей и выбирайте, кому какие модули видны. Приказы и личные карточки.","b.4.t":"Договоры и документы","b.4.d":"Шаблоны договоров, акты, файлы клиентов — всё в карточке, а не в папке на диске.","b.5.t":"Доставка и Новая Почта","b.5.d":"Заказы из Glovo, Bolt Food и Uklon в кассе, ТТН Новой Почты прямо из приложения.","b.6.t":"Аналитика","b.6.d":"Доход, расходы, долги и самые прибыльные клиенты — без сводных таблиц.","n.tag":"Под ваше дело","n.title":"Fimaro настраивается <span class=\"grad\">под вашу нишу</span>","n.sub":"Выберите сферу при первом запуске — и нужные модули включатся сами. Лишнее прячется в один клик.","n.salon":"Онлайн-запись, касса смены, услуги и склад материалов.","n.fop":"Касса, ПРРО, налоговый календарь, зарплата и кадры.","n.freelance":"Счета за 30 секунд, проекты, таймер и пароли.","n.it":"Проекты, команда с правами, таймер и клиентский портал.","n.smm":"Контент-план, доступы клиентов, портфолио и счета.","n.go":"Подробнее","n.more":"+ ещё 22 ниши: СТО, стоматология, фитнес, ресторан, недвижимость, ателье…","s.tag":"Безопасность","s.title":"Данные бизнеса под <span class=\"grad\">несколькими замками</span>","s.sub":"Клиентская база и финансы — самое ценное, что у вас есть. Поэтому защита не ограничивается одним паролем.","s.1.t":"Двухфакторный вход","s.1.d":"Код из Google Authenticator в дополнение к паролю.","s.2.t":"Зашифрованное хранилище паролей","s.2.d":"Доступы клиентов шифруются AES ещё до отправки в облако.","s.3.t":"Активные сессии","s.3.d":"Видны все устройства, с которых входили, и можно выйти со всех остальных одним кликом.","s.4.t":"Права для каждого","s.4.d":"Сотрудник видит только модули, которые вы ему открыли. Это проверяет сервер, а не только интерфейс.","h.tag":"Как начать","h.title":"От загрузки до первого счёта — <span class=\"grad\">2 минуты</span>","h.1.t":"Скачайте и установите","h.1.d":"Один файл для Windows. Без прав администратора и сложных настроек.","h.2.t":"Выберите свою нишу","h.2.d":"Салон, ФЛП, агентство или ещё 24 сферы — модули подстроятся сами.","h.3.t":"Работайте","h.3.d":"Добавьте клиента, выставьте счёт, примите оплату. Данные синхронизируются в облаке.","q.1":"Чем Fimaro отличается от обычной CRM?","a.1":"CRM ведёт клиентов. Fimaro ведёт весь бизнес: клиентов, счета, кассу, банк, налоги, зарплату, склад, онлайн-запись, документы и команду. Вместо 8–10 отдельных сервисов — одно приложение под вашу нишу.","q.2":"Нужен ли ФЛП?","a.2":"Нет. Fimaro можно использовать и как физлицо. Реквизиты для счетов добавите, когда они появятся.","q.3":"Можно работать командой?","a.3":"Да. На BUSINESS — до 5 человек, на HOLDING — до 15. Каждому открываете только нужные модули.","q.4":"Есть ли ПРРО и налоги для ФЛП?","a.4":"Да. Модуль ПРРО (Checkbox) для фискальных чеков, смен и Z-отчётов, налоговый календарь с ЕН, ЕСВ и ВС и зарплата с автоматическими НДФЛ, ВС и ЕСВ.","q.5":"Есть ли версия для Mac или телефона?","a.5":"Сейчас Fimaro — приложение для Windows. Мобильная версия в разработке.","cta.title":"Наведите порядок в бизнесе <span class=\"grad\">уже сегодня</span>","nn.freelancer":"Фрилансер","nn.accountant":"Бухгалтер / ФЛП","nn.smm":"SMM / Маркетолог","nn.beauty":"Салон красоты","nn.it_agency":"IT-агентство","nn.photographer":"Фотограф / Видеограф","nn.ad_agency":"Рекламное агентство","nn.atelier":"Ателье","nn.sto":"СТО / Автосервис","nn.car_wash":"Автомойка","nn.real_estate":"Агентство недвижимости","nn.fitness":"Фитнес-клуб","nn.dental":"Стоматология","nn.lawyer":"Юрист / Нотариус","nn.clinic":"Врач / Клиника","nn.restaurant":"Ресторан / Кафе","nn.construction":"Строительство / Ремонт","nn.tutor":"Репетитор / Образование","nn.dropshipping":"Дропшиппинг","nn.ecommerce":"Интернет-магазин","nn.sushi":"Суши / Ресторан","nn.recruiting":"Рекрутинговое агентство","nn.insurance":"Страховой агент/брокер","nn.translator":"Бюро переводов","nn.consulting":"Консалтинг / Коучинг","nn.architecture":"Архитектурное бюро","nn.design_studio":"Веб / Дизайн-студия"},"en":{"nav.features":"Features","nav.niches":"Industries","nav.pricing":"Pricing","nav.faq":"FAQ","nav.download":"Download free","btn.download":"Download for Windows","btn.pricing":"See pricing","btn.start":"Start free","dl.meta":"v{v} · {mb} MB · Windows 10/11 · free","check.free":"Free forever","check.nocard":"No card needed","check.ua":"English, Ukrainian, Russian","pricing.tag":"Pricing","pricing.title":"Start free.<br>Pay when you <span class=\"grad\">earn more</span>.","pricing.sub":"Free is forever, no card. PRO removes the limits and adds what brings money back: PDF invoices, automatic payment reminders and a client portal.","pricing.month":"Monthly","pricing.year":"Yearly","pricing.per":"/mo","pricing.popular":"Most popular","pricing.day_note":"That’s ≈ {day} a day","pricing.year_note":"{total} a year · you save {saved}","pricing.free_note":"Forever, no card","pricing.free.desc":"Try it with real clients","pricing.free.1":"Up to 50 clients and 10 projects","pricing.free.2":"20 invoices a month","pricing.free.3":"Modules for your industry","pricing.free.4":"1 user · 500 MB of files","pricing.pro.desc":"For people who work in it every day","pricing.pro.1":"<b>No limits</b> on clients, invoices and projects","pricing.pro.2":"PDF invoices, acts and waybills","pricing.pro.3":"Automatic reminders to late payers","pricing.pro.4":"Client portal","pricing.pro.5":"Encrypted password vault","pricing.pro.6":"5 GB of files","pricing.biz.desc":"For a team and several lines of business","pricing.biz.1":"<b>Everything in PRO</b>","pricing.biz.2":"Team of up to 5 with access rights","pricing.biz.3":"2 separate businesses in one account","pricing.biz.4":"20 GB of files","pricing.biz.5":"Priority support","pricing.btn.free":"Download free","pricing.btn.pro":"Start with PRO","pricing.btn.biz":"Choose BUSINESS","pricing.hold.desc":"Up to 10 businesses · team of 15 · 50 GB","pricing.ent.desc":"Up to 25 businesses · team of 30 · 100 GB","pricing.how":"You subscribe inside the app: Profile → Subscription.","guar.1":"Cancel in one click","guar.2":"Your data stays if you go back to Free","guar.3":"Up to 20% off when you pay ahead","pay.card":"Card","pay.mono":"Monobank","pay.crypto":"USDT · BTC · ETH","pay.invoice":"Invoice for companies","value.big":"₴10","value.small":"/day","value.text":"That’s what PRO costs. Less than a coffee — and <b>one invoice paid on time</b> covers a year of it.","faq.tag":"FAQ","faq.title":"Questions, answered","faq.data.q":"Where is my data stored?","faq.data.a":"In Google’s secure cloud (Firebase), not only on your disk: if your computer dies, your data doesn’t. Server-side rules check every access, and you can protect sign-in with two-factor authentication.","faq.cancel.q":"How do I cancel?","faq.cancel.a":"Anytime in the app: Profile → Subscription. Your account goes back to Free and all your data stays where it is.","faq.pay.q":"How can I pay?","faq.pay.a":"By card, via Monobank, in crypto (USDT, BTC, ETH) or by invoice for a company. 3 months ahead — 5% off, 6 — 10%, a year — 20%.","cta.sub":"Installing takes a minute. Free is forever with no card — switch to PRO whenever you like.","foot.about":"A workspace for small business: clients, money, documents and your team in one app.","foot.product":"Product","foot.niches":"Industries","foot.community":"Community","foot.f1":"Features","foot.f2":"Pricing","foot.f3":"FAQ","foot.f4":"Download","foot.copy":"© 2025–2026 Pavlo Turanskyi. All rights reserved.","foot.made":"Made in Ukraine 🇺🇦","niche.salon":"Beauty salons","niche.fop":"Accountants & sole proprietors","niche.freelance":"Freelancers","niche.it":"IT agencies","niche.smm":"SMM agencies","mk.side.1":"Dashboard","mk.side.2":"Clients","mk.side.3":"Invoices","mk.side.4":"Cash book","mk.side.5":"Payment calendar","mk.side.6":"Tasks","mk.side.7":"Inventory","mk.side.8":"Team","mk.biz":"Linia Studio","mk.h":"Overview","mk.month":"December","mk.k1":"Revenue this month","mk.k2":"Awaiting payment","mk.k3":"Clients","mk.k1d":"+18% vs November","mk.k2d":"3 invoices","mk.k3d":"+9 new","mk.r1":"Invoice #0142 · Vector LLC","mk.r2":"Invoice #0141 · Olena Koval","mk.r3":"Invoice #0139 · Melnyk Co.","mk.r1d":"today","mk.r2d":"due 22 Dec","mk.r3d":"4 days overdue","mk.paid":"Paid","mk.late":"Overdue","mk.part":"Partial","mk.f1":"Payment received","mk.f1s":"#0142 · ₴12,400 · Monobank","mk.f2":"Tax due in 3 days","mk.f2s":"Tax calendar","mk.f3":"New online booking","mk.f3s":"Olena · Fri, 2:30 pm","mk.inv":"Invoice","mk.inv.n":"No. 0142 · 18 Dec 2026","mk.inv.from":"From","mk.inv.to":"Bill to","mk.inv.fromv":"O. Tkachenko","mk.inv.tov":"Vector LLC","mk.inv.l1":"Landing page design","mk.inv.l2":"Mobile layouts","mk.inv.l3":"Support, December","mk.inv.total":"Amount due","mk.inv.pay":"Pay with Monobank","mk.stamp":"PAID","mk.rem":"Reminder sent","mk.rem.s":"Melnyk Co. · #0139","mk.cal":"Payment calendar","mk.cal.s":"next 30 days","mk.c1":"Payment from Vector LLC","mk.c1s":"invoice #0141","mk.c2":"Social tax, Q4","mk.c2s":"tax","mk.c3":"Team payroll","mk.c3s":"3 employees","mk.c4":"Office rent","mk.c4s":"recurring","mk.soon":"in 3 days","mk.today":"today","mk.ok":"scheduled","mk.dec":"dec","mk.jan":"jan","mk.book.n":"Linia Beauty Studio","mk.book.s":"Manicure + gel · 90 min","mk.book.btn":"Book Fri, 2:30 pm","mk.d1":"Mon","mk.d2":"Tue","mk.d3":"Wed","mk.d4":"Thu","mk.d5":"Fri","page.title":"Fimaro — your whole business in one window: clients, invoices, cash, taxes","page.desc":"Fimaro replaces Excel, a notebook and a dozen tools: clients, invoices with PDF and payment links, cash book, bank, taxes, payroll, online booking and your team. 37 modules, 27 industries, free forever.","hero.eyebrow":"37 modules · 27 ready-made industries · Windows","hero.title":"Your whole business.<br><span class=\"grad\">One window.</span>","hero.sub":"Clients, invoices, cash book, taxes, payroll, online booking and your team — in one fast app. Instead of Excel, a notebook and a dozen tabs.","m.title":"Ready-made setups for 27 industries — pick yours and the right modules switch on","st.1":"modules in one app","st.2":"industries out of the box","st.3":"from install to first invoice","st.3n":"2 min","st.4":"to get started","swap.tag":"Instead of a tool zoo","swap.title":"One subscription instead of <span class=\"grad\">ten tabs</span>","swap.sub":"Every separate tool is one more password, one more bill and one more place where data gets lost.","swap.t1":"Excel client list","swap.t2":"Booking notebook","swap.t3":"Trello","swap.t4":"Tax calculator","swap.t5":"Invoice template in Word","swap.t6":"Passwords in notes","swap.t7":"Reminders in Telegram","swap.t8":"Paper cash book","swap.f1":"Clients, deals and history on one card","swap.f2":"An invoice with PDF and a payment link in 30 seconds","swap.f3":"Cash book, bank and payment calendar side by side","swap.f4":"Taxes and payroll calculated for you","swap.f5":"Your team sees only what you allow","cmp.bad":"Today","cmp.good":"With Fimaro","cmp.b1":"An invoice takes 20 minutes of copying a template","cmp.b2":"Who paid and who didn’t — you find out at month end","cmp.b3":"You hear about a tax deadline on the last day","cmp.b4":"The file lives on one laptop — the team sees nothing","cmp.g1":"A PDF invoice with your logo and a pay button — 30 seconds","cmp.g2":"Payments come in by themselves, debts are visible at once","cmp.g3":"The calendar reminds you of taxes and payroll ahead of time","cmp.g4":"Data in the cloud — your team works from any computer","f1.tag":"Invoices","f1.title":"Invoices that <span class=\"grad\">get paid on time</span>","f1.sub":"Issue it, send it, get paid. Fimaro tracks the payment and nudges whoever forgot.","f1.b1":"<b>PDF invoices, acts and waybills</b> with your details and logo","f1.b2":"<b>Monobank payment links</b> — the status updates by itself","f1.b3":"<b>Partial payments</b> and overpayments shown on the invoice","f1.b4":"<b>Reminders to late payers</b> and recurring invoices for regulars","f2.tag":"Money & taxes","f2.title":"Know how much money you’ll have <span class=\"grad\">next month</span>","f2.sub":"Cash book, bank, payroll and taxes in one place — and a calendar showing everything to pay or collect.","f2.b1":"<b>Cash book</b> with auto-numbered receipts, bank and statement matching","f2.b2":"<b>Payment calendar</b>: income, expenses, taxes and payroll with due dates","f2.b3":"<b>Sole-proprietor taxes</b> calculated, with reminders ahead of time","f2.b4":"<b>Payroll</b> with taxes, monthly or hourly, in ₴ / $ / €; <b>fiscal receipts</b> via Checkbox","f3.tag":"Clients & booking","f3.title":"Clients book <span class=\"grad\">themselves</span>","f3.sub":"Share a link — the client picks a specialist, a service and a free slot. It lands straight in your schedule.","f3.b1":"<b>Online booking</b> that respects each specialist’s working days and vacations","f3.b2":"<b>Client card</b>: contacts, history, invoices, documents","f3.b3":"<b>Sales pipeline</b> from lead to payment","f3.b4":"<b>Client portal</b> — clients see their invoices online","b.tag":"And more","b.title":"Everything that’s usually <span class=\"grad\">scattered across tools</span>","b.1.t":"Tasks, projects and timer","b.1.d":"Kanban board, deadlines, budgets and time tracking per project.","b.2.t":"Inventory and sales","b.2.d":"Stock, returns, orders and your online store — no selling below zero.","b.3.t":"Team and permissions","b.3.d":"Invite people and choose which modules each one sees. HR orders and staff files.","b.4.t":"Contracts and documents","b.4.d":"Contract templates, acts, client files — on the client card, not in a folder.","b.5.t":"Delivery and Nova Poshta","b.5.d":"Glovo, Bolt Food and Uklon orders in your cash book, Nova Poshta waybills from the app.","b.6.t":"Analytics","b.6.d":"Revenue, expenses, debts and your most profitable clients — no pivot tables.","n.tag":"Built for your trade","n.title":"Fimaro adapts <span class=\"grad\">to your industry</span>","n.sub":"Pick your field on first launch and the right modules switch on. Anything extra hides in one click.","n.salon":"Online booking, shift cash book, services and supplies.","n.fop":"Cash book, fiscal receipts, tax calendar, payroll and HR.","n.freelance":"Invoices in 30 seconds, projects, timer and passwords.","n.it":"Projects, team permissions, timer and client portal.","n.smm":"Content plan, client logins, portfolio and invoices.","n.go":"Learn more","n.more":"+ 22 more: auto repair, dental, fitness, restaurants, real estate, ateliers…","s.tag":"Security","s.title":"Your business data behind <span class=\"grad\">several locks</span>","s.sub":"Your client base and finances are the most valuable things you have — so protection goes beyond a password.","s.1.t":"Two-factor sign-in","s.1.d":"A Google Authenticator code on top of your password.","s.2.t":"Encrypted password vault","s.2.d":"Client logins are AES-encrypted before they reach the cloud.","s.3.t":"Active sessions","s.3.d":"See every device that signed in and sign out all the others in one click.","s.4.t":"Permissions per person","s.4.d":"Staff see only the modules you open to them — enforced by the server, not just the UI.","h.tag":"Get started","h.title":"From download to first invoice — <span class=\"grad\">2 minutes</span>","h.1.t":"Download and install","h.1.d":"One file for Windows. No admin rights, no setup wizard maze.","h.2.t":"Pick your industry","h.2.d":"Salon, sole proprietor, agency or 24 other fields — modules adapt.","h.3.t":"Get to work","h.3.d":"Add a client, send an invoice, get paid. Data syncs to the cloud.","q.1":"How is Fimaro different from a regular CRM?","a.1":"A CRM tracks clients. Fimaro runs the whole business: clients, invoices, cash book, bank, taxes, payroll, inventory, online booking, documents and your team. One app for your industry instead of 8–10 separate tools.","q.2":"Do I need a registered business?","a.2":"No. You can use Fimaro as an individual and add business details for invoices later.","q.3":"Can I work with a team?","a.3":"Yes. Up to 5 people on BUSINESS, up to 15 on HOLDING. Each person sees only the modules you open.","q.4":"Does it handle Ukrainian fiscal receipts and taxes?","a.4":"Yes. A PRRO module (Checkbox) for fiscal receipts, shifts and Z-reports, a tax calendar, and payroll with taxes calculated automatically.","q.5":"Is there a Mac or mobile version?","a.5":"Right now Fimaro is a Windows app. A mobile version is in development.","cta.title":"Get your business in order <span class=\"grad\">today</span>","nn.freelancer":"Freelancer","nn.accountant":"Accountant / Sole Proprietor","nn.smm":"SMM / Marketer","nn.beauty":"Beauty Salon","nn.it_agency":"IT Agency","nn.photographer":"Photographer / Videographer","nn.ad_agency":"Advertising Agency","nn.atelier":"Atelier","nn.sto":"Auto Repair Shop","nn.car_wash":"Car Wash","nn.real_estate":"Real Estate Agency","nn.fitness":"Fitness Club","nn.dental":"Dental Clinic","nn.lawyer":"Lawyer / Notary","nn.clinic":"Doctor / Clinic","nn.restaurant":"Restaurant / Café","nn.construction":"Construction / Renovation","nn.tutor":"Tutor / Education","nn.dropshipping":"Dropshipping","nn.ecommerce":"Online Store","nn.sushi":"Sushi / Restaurant","nn.recruiting":"Recruiting Agency","nn.insurance":"Insurance Agent/Broker","nn.translator":"Translation Bureau","nn.consulting":"Consulting / Coaching","nn.architecture":"Architecture Firm","nn.design_studio":"Web / Design Studio"}}</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
