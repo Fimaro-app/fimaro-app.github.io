@@ -15,6 +15,26 @@
     return nav === 'uk' || nav === 'ru' ? 'uk' : 'en'
   }
 
+  // ── Theme: light / dark. The <head> script already set data-theme before paint.
+  const THEME_KEY = 'fm-theme'
+  const root = document.documentElement
+  const themeMeta = document.querySelector('meta[name="theme-color"]')
+  function setTheme(t, save) {
+    root.dataset.theme = t
+    if (themeMeta) themeMeta.content = t === 'dark' ? '#0B0B10' : '#FBFAF7'
+    if (save) try { localStorage.setItem(THEME_KEY, t) } catch (e) {}
+  }
+  setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false)
+  document.querySelectorAll('[data-theme-toggle]').forEach(b => b.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true)
+  }))
+  const mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)')
+  if (mq && mq.addEventListener) mq.addEventListener('change', e => {
+    let saved = null
+    try { saved = localStorage.getItem(THEME_KEY) } catch (err) {}
+    if (!saved) setTheme(e.matches ? 'dark' : 'light', false)
+  })
+
   let lang = pickLang()
   let period = 'm'
 

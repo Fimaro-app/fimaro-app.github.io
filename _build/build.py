@@ -172,6 +172,10 @@ class Page:
 
 # ── Shared blocks ─────────────────────────────────────────────────────────
 
+# Runs before paint so a dark page never flashes white.
+THEME_JS = ("<script>(function(){var t;try{t=localStorage.getItem('fm-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>")
+
+
 def head(p, path):
     title = html.escape(p.raw('page.title'))
     desc = html.escape(p.raw('page.desc'))
@@ -190,6 +194,7 @@ def head(p, path):
 <meta property="og:description" content="{desc}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBFAF7">
+{THEME_JS}
 <link rel="icon" href="{p.url('assets/favicon.ico')}" sizes="32x32">
 <link rel="icon" type="image/png" href="{p.url('assets/favicon-48.png')}" sizes="48x48">
 <link rel="apple-touch-icon" href="{p.url('assets/apple-touch-icon.png')}">
@@ -216,6 +221,7 @@ def nav(p, home):
     <a class="brand" href="{p.url('') or './'}" aria-label="Fimaro"><img class="brand-mark" src="{p.url('assets/logo-mark.png')}" alt="" width="34" height="34">Fimaro</a>
     <nav class="nav-links">{items}</nav>
     <div class="nav-right">
+      <button class="theme-t" type="button" data-theme-toggle aria-label="Light / dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <div class="lang" role="group" aria-label="Language"><button data-lang="uk" class="on">UA</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
       <a class="btn btn-primary btn-sm" href="{RELEASES}" data-dl>{p.t('nav.download')}</a>
       <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
