@@ -145,6 +145,7 @@ class Page:
                 self.T[l]['nn.' + nid] = name
         self.depth = depth
         self.used = set()
+        self.solo = False  # page without its own #features/#pricing/#faq
 
     def has(self, key):
         return key in self.T['uk']
@@ -213,8 +214,9 @@ def head(p, path):
 
 def nav(p, home):
     a = '' if home else p.url('')
-    links = [('#features', 'nav.features'), ('#niches' if home else a + '#niches', 'nav.niches'),
-             ('#pricing', 'nav.pricing'), ('#faq', 'nav.faq')]
+    far = a if p.solo else ''
+    links = [(far + '#features', 'nav.features'), ('#niches' if home else a + '#niches', 'nav.niches'),
+             (far + '#pricing', 'nav.pricing'), (far + '#faq', 'nav.faq')]
     items = ''.join(f'<a href="{h}">{p.t(k)}</a>' for h, k in links)
     return f'''<header class="nav">
   <div class="wrap nav-in">
@@ -331,6 +333,7 @@ NICHE_PAGES = [  # folder, niche-name key, icon, color
 
 def footer(p):
     home = p.url('') or './'
+    far = home if p.solo else ''
     niches = ''.join(f'<li><a href="{p.url(f + "/")}">{p.t(k)}</a></li>' for f, k, _, _ in NICHE_PAGES)
     soc = [('https://t.me/fimaroapp_official', 'telegram', 'Telegram'), ('https://www.instagram.com/fimaro.app/', 'instagram', 'Instagram'),
            ('https://x.com/fimaroapp', 'xlogo', 'X'), ('https://www.threads.com/@fimaro.app', 'threads', 'Threads'),
@@ -341,8 +344,8 @@ def footer(p):
     <div class="foot-grid">
       <div><a class="brand" href="{home}"><img class="brand-mark" src="{p.url('assets/logo-mark.png')}" alt="" width="34" height="34">Fimaro</a>{p.t('foot.about', 'p')}<div class="socials">{socials}</div></div>
       <div><h4>{p.t('foot.product')}</h4><ul>
-        <li><a href="{home}#features">{p.t('foot.f1')}</a></li><li><a href="#pricing">{p.t('foot.f2')}</a></li>
-        <li><a href="#faq">{p.t('foot.f3')}</a></li><li><a href="{RELEASES}" data-dl>{p.t('foot.f4')}</a></li></ul></div>
+        <li><a href="{home}#features">{p.t('foot.f1')}</a></li><li><a href="{far}#pricing">{p.t('foot.f2')}</a></li>
+        <li><a href="{far}#faq">{p.t('foot.f3')}</a></li><li><a href="{RELEASES}" data-dl>{p.t('foot.f4')}</a></li></ul></div>
       <div><h4>{p.t('foot.niches')}</h4><ul>{niches}</ul></div>
       <div><h4>{p.t('foot.community')}</h4><ul>
         <li><a href="https://t.me/fimaroapp_official" target="_blank" rel="noopener">Telegram</a></li>
@@ -350,7 +353,7 @@ def footer(p):
         <li><a href="https://x.com/fimaroapp" target="_blank" rel="noopener">X</a></li>
         <li><a href="https://www.threads.com/@fimaro.app" target="_blank" rel="noopener">Threads</a></li></ul></div>
     </div>
-    <div class="foot-bottom">{p.t('foot.copy')}{p.t('foot.made')}</div>
+    <div class="foot-bottom">{p.t('foot.copy')}<nav class="foot-legal"><a href="{p.url('agreement/')}">{p.t('lg.agreement')}</a><a href="{p.url('terms/')}">{p.t('lg.terms')}</a><a href="{p.url('privacy/')}">{p.t('lg.privacy')}</a></nav>{p.t('foot.made')}</div>
   </div>
 </footer>
 '''
@@ -662,6 +665,39 @@ def build_niche(folder, name_key, icon, color):
     return ''.join(o)
 
 
+def build_legal(doc):
+    from legal import DOCS, EDITION
+    slug, title, sections = doc
+    key = {'agreement': 'lg.agreement', 'terms': 'lg.terms', 'privacy': 'lg.privacy.full'}[slug]
+    own = {l: {'page.title': f"{SHARED[l][key]} — Fimaro", 'page.desc': f"{SHARED[l][key]} Fimaro.",
+               'lg.note': SHARED[l]['lg.note'].format(d=EDITION)} for l in LANGS}
+    p = Page(own, 1)
+    p.solo = True
+    names = {'agreement': 'lg.agreement', 'terms': 'lg.terms', 'privacy': 'lg.privacy.full'}
+    docs = ''.join(f'<a class="ld{" on" if s == slug else ""}" href="../{s}/">{p.t(names[s])}</a>' for s, _, _ in DOCS)
+    toc = ''.join(f'<a href="#{sid}" data-sec="{sid}"{" class=\"on\"" if i == 0 else ""}>{st}</a>' for i, (sid, st, _) in enumerate(sections))
+    body = ''.join(f'<section class="lsec{" on" if i == 0 else ""}" id="{sid}"><h2>{st}</h2>{html_}</section>' for i, (sid, st, html_) in enumerate(sections))
+    o = [head(p, slug + '/'), nav(p, False)]
+    o.append(f'''<main class="legal-page">
+<div class="wrap">
+  <a class="crumb" href="../">{ic('back')}{p.t('lg.back')}</a>
+  <h1 class="legal-h">{p.t(key, 'span')}</h1>
+  {p.t('lg.note', 'p', 'legal-note')}
+  <div class="legal">
+    <aside class="legal-side">
+      <nav class="legal-docs" aria-label="{p.raw('lg.docs')}">{docs}</nav>
+      <nav class="legal-toc">{toc}</nav>
+    </aside>
+    <article class="legal-body" lang="uk">{body}</article>
+  </div>
+</div>
+</main>
+''')
+    o.append(footer(p))
+    o.append(tail(p))
+    return ''.join(o)
+
+
 def write(rel, text):
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -674,7 +710,10 @@ def main():
     write('index.html', build_home())
     for folder, key, icon, color in NICHE_PAGES:
         write(f'{folder}/index.html', build_niche(folder, key, icon, color))
-    urls = [''] + [f + '/' for f, _, _, _ in NICHE_PAGES]
+    from legal import DOCS
+    for d in DOCS:
+        write(f'{d[0]}/index.html', build_legal(d))
+    urls = [''] + [f + '/' for f, _, _, _ in NICHE_PAGES] + [d[0] + '/' for d in DOCS]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join(f'  <url><loc>{SITE_URL}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')

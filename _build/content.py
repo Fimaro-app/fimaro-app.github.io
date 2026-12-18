@@ -64,7 +64,7 @@ SHARED = {
   'foot.about': 'Робоча область для малого бізнесу: клієнти, гроші, документи й команда в одному застосунку.',
   'foot.product': 'Продукт', 'foot.niches': 'Ніші', 'foot.community': 'Спільнота',
   'foot.f1': 'Можливості', 'foot.f2': 'Тарифи', 'foot.f3': 'Питання', 'foot.f4': 'Завантажити',
-  'foot.copy': '© 2025–2026 Pavlo Turanskyi. Усі права захищені.', 'foot.made': 'Зроблено в Україні 🇺🇦',
+  'foot.copy': '© 2025–2026 Pavlo Turanskyi. Усі права захищені.', 'foot.made': 'Зроблено в Україні 🇺🇦', 'lg.agreement': 'Угода користувача', 'lg.terms': 'Умови використання', 'lg.privacy': 'Конфіденційність', 'lg.privacy.full': 'Політика обробки персональних даних', 'lg.docs': 'Документи', 'lg.note': 'Чинна редакція від {d}.', 'lg.back': 'На головну',
   'niche.salon': 'Салони краси', 'niche.fop': 'Бухгалтери і ФОП', 'niche.freelance': 'Фрілансери', 'niche.it': 'IT-агенції', 'niche.smm': 'SMM-агенції',
  },
  'ru': {
@@ -103,7 +103,7 @@ SHARED = {
   'foot.about': 'Рабочее пространство для малого бизнеса: клиенты, деньги, документы и команда в одном приложении.',
   'foot.product': 'Продукт', 'foot.niches': 'Ниши', 'foot.community': 'Сообщество',
   'foot.f1': 'Возможности', 'foot.f2': 'Тарифы', 'foot.f3': 'Вопросы', 'foot.f4': 'Скачать',
-  'foot.copy': '© 2025–2026 Pavlo Turanskyi. Все права защищены.', 'foot.made': 'Сделано в Украине 🇺🇦',
+  'foot.copy': '© 2025–2026 Pavlo Turanskyi. Все права защищены.', 'foot.made': 'Сделано в Украине 🇺🇦', 'lg.agreement': 'Пользовательское соглашение', 'lg.terms': 'Условия использования', 'lg.privacy': 'Конфиденциальность', 'lg.privacy.full': 'Политика обработки персональных данных', 'lg.docs': 'Документы', 'lg.note': 'Документ действует в украинской редакции от {d}.', 'lg.back': 'На главную',
   'niche.salon': 'Салоны красоты', 'niche.fop': 'Бухгалтеры и ФЛП', 'niche.freelance': 'Фрилансеры', 'niche.it': 'IT-агентства', 'niche.smm': 'SMM-агентства',
  },
  'en': {
@@ -142,7 +142,7 @@ SHARED = {
   'foot.about': 'A workspace for small business: clients, money, documents and your team in one app.',
   'foot.product': 'Product', 'foot.niches': 'Industries', 'foot.community': 'Community',
   'foot.f1': 'Features', 'foot.f2': 'Pricing', 'foot.f3': 'FAQ', 'foot.f4': 'Download',
-  'foot.copy': '© 2025–2026 Pavlo Turanskyi. All rights reserved.', 'foot.made': 'Made in Ukraine 🇺🇦',
+  'foot.copy': '© 2025–2026 Pavlo Turanskyi. All rights reserved.', 'foot.made': 'Made in Ukraine 🇺🇦', 'lg.agreement': 'User agreement', 'lg.terms': 'Terms of use', 'lg.privacy': 'Privacy', 'lg.privacy.full': 'Privacy policy', 'lg.docs': 'Documents', 'lg.note': 'The binding version is in Ukrainian, edition of {d}.', 'lg.back': 'Home',
   'niche.salon': 'Beauty salons', 'niche.fop': 'Accountants & sole proprietors', 'niche.freelance': 'Freelancers', 'niche.it': 'IT agencies', 'niche.smm': 'SMM agencies',
  },
 }

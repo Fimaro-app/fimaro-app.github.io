@@ -35,6 +35,27 @@
     if (!saved) setTheme(e.matches ? 'dark' : 'light', false)
   })
 
+  // ── Legal pages: the sidebar shows one section at a time (deep links via #id).
+  const legal = document.querySelector('.legal')
+  if (legal) {
+    legal.classList.add('js-legal')
+    const links = [...legal.querySelectorAll('[data-sec]')]
+    const secs = [...legal.querySelectorAll('.lsec')]
+    const show = (id, scroll) => {
+      if (!secs.some(s => s.id === id)) id = secs[0] && secs[0].id
+      secs.forEach(s => s.classList.toggle('on', s.id === id))
+      links.forEach(l => l.classList.toggle('on', l.dataset.sec === id))
+      if (scroll && window.innerWidth <= 960) legal.querySelector('.legal-body').scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    links.forEach(l => l.addEventListener('click', e => {
+      e.preventDefault()
+      history.replaceState(null, '', '#' + l.dataset.sec)
+      show(l.dataset.sec, true)
+    }))
+    show(location.hash.slice(1), false)
+    window.addEventListener('hashchange', () => show(location.hash.slice(1), false))
+  }
+
   let lang = pickLang()
   let period = 'm'
 

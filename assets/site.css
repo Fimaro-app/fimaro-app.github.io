@@ -595,3 +595,37 @@ p { margin: 0; }
   .foot-bottom { flex-direction: column; }
   .lang button { padding: 6px 7px; }
 }
+
+/* ── Legal pages (agreement / terms / privacy) ───────── */
+.legal-page { padding: 40px 0 40px; }
+.legal-h { display: block; margin: 18px 0 6px; font: 700 clamp(30px, 4vw, 46px)/1.1 var(--display); letter-spacing: -.03em; }
+.legal-note { color: var(--muted); font-size: 14px; margin: 0 0 30px; }
+.legal { display: grid; grid-template-columns: 290px 1fr; gap: 28px; align-items: start; }
+.legal-side { position: sticky; top: 96px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; }
+.legal-side a { display: block; padding: 11px 12px; border-radius: 10px; font-weight: 700; font-size: 14px; line-height: 1.35; color: var(--ink-2); transition: background .15s, color .15s; }
+.legal-side a:hover { background: var(--bg-2); color: var(--ink); }
+.legal-side a.on { background: var(--bg-2); color: var(--ink); }
+.legal-docs { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.legal-docs a.on { background: var(--accent-soft); color: var(--accent); }
+.legal-toc a { font-weight: 600; }
+.legal-body { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 30px 34px; min-height: 420px; }
+.lsec + .lsec { margin-top: 34px; }
+.legal-body h2 { margin: 0 0 14px; font: 700 22px/1.25 var(--body); letter-spacing: -.01em; }
+.legal-body p, .legal-body li { color: var(--ink-2); font-size: 16px; line-height: 1.7; }
+.legal-body p { margin: 0 0 14px; }
+.legal-body ul { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 6px; }
+.legal-body b { color: var(--ink); }
+.legal-body a { color: var(--accent); font-weight: 700; }
+.legal-body a:hover { text-decoration: underline; }
+/* with JS: one section at a time, like tabs */
+.js-legal .lsec { display: none; margin: 0; }
+.js-legal .lsec.on { display: block; animation: lfade .25s ease; }
+@keyframes lfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.foot-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot-legal a { color: var(--muted); }
+.foot-legal a:hover { color: var(--accent); }
+@media (max-width: 960px) {
+  .legal { grid-template-columns: 1fr; }
+  .legal-side { position: static; }
+  .legal-body { padding: 22px 20px; min-height: 0; }
+}
