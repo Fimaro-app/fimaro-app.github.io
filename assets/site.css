@@ -108,9 +108,8 @@ p { margin: 0; }
 .nav-in { display: flex; align-items: center; gap: 28px; height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 20px/1 var(--display); letter-spacing: -.02em; }
 .brand-mark {
-  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--accent) 0%, #B04CFF 100%); color: #fff;
-  font: 800 17px/1 var(--display); box-shadow: 0 6px 16px -6px rgba(109, 74, 255, .7);
+  width: 34px; height: 34px; border-radius: 9px; display: block; flex: none;
+  box-shadow: 0 6px 16px -6px rgba(10, 60, 255, .55);
 }
 .nav-links { display: flex; gap: 4px; margin-left: 8px; }
 .nav-links a { padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; color: var(--ink-2); transition: background .15s, color .15s; }

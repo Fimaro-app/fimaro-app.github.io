@@ -171,11 +171,6 @@ class Page:
 
 
 # ── Shared blocks ─────────────────────────────────────────────────────────
-FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
-           "<defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%236D4AFF%22/>"
-           "<stop offset=%221%22 stop-color=%22%23B04CFF%22/></linearGradient></defs><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22url(%23g)%22/>"
-           "<text x=%2250%22 y=%2269%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22>F</text></svg>")
-
 
 def head(p, path):
     title = html.escape(p.raw('page.title'))
@@ -195,7 +190,13 @@ def head(p, path):
 <meta property="og:description" content="{desc}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBFAF7">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="{p.url('assets/favicon.ico')}" sizes="32x32">
+<link rel="icon" type="image/png" href="{p.url('assets/favicon-48.png')}" sizes="48x48">
+<link rel="apple-touch-icon" href="{p.url('assets/apple-touch-icon.png')}">
+<meta property="og:image" content="{SITE_URL}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="{SITE_URL}assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -212,7 +213,7 @@ def nav(p, home):
     items = ''.join(f'<a href="{h}">{p.t(k)}</a>' for h, k in links)
     return f'''<header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="{p.url('') or './'}" aria-label="Fimaro"><span class="brand-mark">F</span>Fimaro</a>
+    <a class="brand" href="{p.url('') or './'}" aria-label="Fimaro"><img class="brand-mark" src="{p.url('assets/logo-mark.png')}" alt="" width="34" height="34">Fimaro</a>
     <nav class="nav-links">{items}</nav>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Language"><button data-lang="uk" class="on">UA</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
@@ -332,7 +333,7 @@ def footer(p):
     return f'''<footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="brand" href="{home}"><span class="brand-mark">F</span>Fimaro</a>{p.t('foot.about', 'p')}<div class="socials">{socials}</div></div>
+      <div><a class="brand" href="{home}"><img class="brand-mark" src="{p.url('assets/logo-mark.png')}" alt="" width="34" height="34">Fimaro</a>{p.t('foot.about', 'p')}<div class="socials">{socials}</div></div>
       <div><h4>{p.t('foot.product')}</h4><ul>
         <li><a href="{home}#features">{p.t('foot.f1')}</a></li><li><a href="#pricing">{p.t('foot.f2')}</a></li>
         <li><a href="#faq">{p.t('foot.f3')}</a></li><li><a href="{RELEASES}" data-dl>{p.t('foot.f4')}</a></li></ul></div>
@@ -477,7 +478,7 @@ def build_home():
     <div class="swap">
       <div class="tools rv">{tools}</div>
       <div class="swap-arrow rv">{ic('arrow')}</div>
-      <div class="one rv"><span class="brand"><span class="brand-mark">F</span>Fimaro</span>{li_checks(p, [f'swap.f{i}' for i in range(1, 6)], 'plain')}</div>
+      <div class="one rv"><span class="brand"><img class="brand-mark" src="{p.url('assets/logo-mark.png')}" alt="" width="34" height="34">Fimaro</span>{li_checks(p, [f'swap.f{i}' for i in range(1, 6)], 'plain')}</div>
     </div>
   </div>
 </section>
@@ -486,7 +487,7 @@ def build_home():
   <div class="wrap">
     <div class="compare">
       <div class="cmp bad rv"><h3>{ic('x')}{p.t('cmp.bad')}</h3><ul>{''.join(f'<li>{ic("x")}{p.t(f"cmp.b{i}")}</li>' for i in range(1, 5))}</ul></div>
-      <div class="cmp good rv"><h3><span class="brand-mark" style="width:28px;height:28px;font-size:14px">F</span>{p.t('cmp.good')}</h3><ul>{''.join(f'<li>{ic("check")}{p.t(f"cmp.g{i}")}</li>' for i in range(1, 5))}</ul></div>
+      <div class="cmp good rv"><h3><img class="brand-mark" style="width:28px;height:28px" src="{p.url('assets/logo-mark.png')}" alt="" width="34" height="34">{p.t('cmp.good')}</h3><ul>{''.join(f'<li>{ic("check")}{p.t(f"cmp.g{i}")}</li>' for i in range(1, 5))}</ul></div>
     </div>
 
     <div class="feat" style="margin-top:140px">
