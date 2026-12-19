@@ -177,7 +177,7 @@ def build_download(B):
       <div class="box rv">{p.t('dlp.how', 'h3')}<ol class="nums">{steps}</ol></div>
     </div>
     <div class="two">
-      <div class="box rv">{p.t('dlp.why', 'h3')}{p.t('dlp.why.a', 'p')}</div>
+      <div class="box rv" id="why">{p.t('dlp.why', 'h3')}{p.t('dlp.why.a', 'p')}</div>
       <div class="box rv">{p.t('dlp.upd', 'h3')}{p.t('dlp.upd.a', 'p')}</div>
     </div>
     <div class="box rv">{p.t('dlp.other', 'h3')}{p.t('dlp.other.s', 'p')}<div class="plats">{plats}</div>

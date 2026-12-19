@@ -262,7 +262,8 @@ def dl_buttons(p, second=('#pricing', 'btn.pricing')):
         <a class="btn btn-primary" href="{RELEASES}" data-dl>{ic('windows')}{p.t('btn.download')}</a>
         <a class="btn btn-ghost" href="{href}">{p.t(second[1])}</a>
       </div>
-      <div class="dl-meta"></div>'''
+      <div class="dl-meta"></div>
+      <div class="dl-ss">{p.t('dl.ss')} <a href="{p.url('download/')}#why">{p.t('dl.ss.why')}</a></div>'''
 
 
 def li_checks(p, keys, cls='bul'):

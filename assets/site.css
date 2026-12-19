@@ -910,3 +910,6 @@ p { margin: 0; }
 .season-chip button:hover { color: var(--ink); }
 @keyframes chip-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 760px) { .season-chip { left: 10px; bottom: 76px; font-size: 13px; } }
+.dl-ss { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 520px; }
+.dl-ss b { color: var(--ink); font-weight: 600; }
+.dl-ss a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
