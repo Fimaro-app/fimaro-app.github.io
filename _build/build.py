@@ -11,6 +11,7 @@ import html
 import io
 import json
 import os
+import sys
 
 from content import HOME, NICHE_LIST, NICHE_NAMES, PLANS, SHARED
 
@@ -163,6 +164,8 @@ class Page:
         return self.T['uk'][key]
 
     def url(self, path):
+        if getattr(self, 'abs', False):  # 404 page: served at any depth
+            return '/' + path
         return '../' * self.depth + path
 
     def script(self):
@@ -239,9 +242,10 @@ def checks(p, keys):
 
 
 def dl_buttons(p, second=('#pricing', 'btn.pricing')):
+    href = (p.url('') if p.solo and second[0].startswith('#') else '') + second[0]
     return f'''<div class="hero-cta">
         <a class="btn btn-primary" href="{RELEASES}" data-dl>{ic('windows')}{p.t('btn.download')}</a>
-        <a class="btn btn-ghost" href="{second[0]}">{p.t(second[1])}</a>
+        <a class="btn btn-ghost" href="{href}">{p.t(second[1])}</a>
       </div>
       <div class="dl-meta"></div>'''
 
@@ -334,7 +338,6 @@ NICHE_PAGES = [  # folder, niche-name key, icon, color
 def footer(p):
     home = p.url('') or './'
     far = home if p.solo else ''
-    niches = ''.join(f'<li><a href="{p.url(f + "/")}">{p.t(k)}</a></li>' for f, k, _, _ in NICHE_PAGES)
     soc = [('https://t.me/fimaroapp_official', 'telegram', 'Telegram'), ('https://www.instagram.com/fimaro.app/', 'instagram', 'Instagram'),
            ('https://x.com/fimaroapp', 'xlogo', 'X'), ('https://www.threads.com/@fimaro.app', 'threads', 'Threads'),
            ('https://github.com/Fimaro-App', 'github', 'GitHub')]
@@ -343,15 +346,7 @@ def footer(p):
   <div class="wrap">
     <div class="foot-grid">
       <div><a class="brand" href="{home}"><img class="brand-mark" src="{p.url('assets/logo-mark.png')}" alt="" width="34" height="34">Fimaro</a>{p.t('foot.about', 'p')}<div class="socials">{socials}</div></div>
-      <div><h4>{p.t('foot.product')}</h4><ul>
-        <li><a href="{home}#features">{p.t('foot.f1')}</a></li><li><a href="{far}#pricing">{p.t('foot.f2')}</a></li>
-        <li><a href="{far}#faq">{p.t('foot.f3')}</a></li><li><a href="{RELEASES}" data-dl>{p.t('foot.f4')}</a></li></ul></div>
-      <div><h4>{p.t('foot.niches')}</h4><ul>{niches}</ul></div>
-      <div><h4>{p.t('foot.community')}</h4><ul>
-        <li><a href="https://t.me/fimaroapp_official" target="_blank" rel="noopener">Telegram</a></li>
-        <li><a href="https://www.instagram.com/fimaro.app/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://x.com/fimaroapp" target="_blank" rel="noopener">X</a></li>
-        <li><a href="https://www.threads.com/@fimaro.app" target="_blank" rel="noopener">Threads</a></li></ul></div>
+      {PM.footer_cols(sys.modules[__name__], p)}
     </div>
     <div class="foot-bottom">{p.t('foot.copy')}<nav class="foot-legal"><a href="{p.url('agreement/')}">{p.t('lg.agreement')}</a><a href="{p.url('terms/')}">{p.t('lg.terms')}</a><a href="{p.url('privacy/')}">{p.t('lg.privacy')}</a></nav>{p.t('foot.made')}</div>
   </div>
@@ -360,7 +355,8 @@ def footer(p):
 
 
 def tail(p):
-    return f'''{p.script()}
+    extra = PM.tail_extra(sys.modules[__name__], p)
+    return f'''{extra}{p.script()}
 <script src="{p.url('assets/site.js')}" defer></script>
 </body>
 </html>
@@ -534,6 +530,7 @@ def build_home():
   <div class="wrap">
     <div class="head rv">{p.t('n.tag', 'span', 'eyebrow')}{p.t('n.title', 'h2')}{p.t('n.sub', 'p', 'lead')}</div>
     <div class="niches">{ncards}</div>
+    {PM.niche_chips(sys.modules[__name__], p)}
     {p.t('n.more', 'p', 'muted', 'style="text-align:center;margin-top:24px;font-weight:600"')}
   </div>
 </section>
@@ -552,7 +549,11 @@ def build_home():
   </div>
 </section>
 ''')
+    B = sys.modules[__name__]
+    o.append(PM.savings_block(B, p))
     o.append(pricing(p))
+    o.append(PM.quiz_block(B, p))
+    o.append(PM.reviews_block(B, p))
     o.append(faq(p, [('q.1', 'a.1'), ('q.2', 'a.2'), ('faq.data.q', 'faq.data.a'), ('q.3', 'a.3'), ('q.4', 'a.4'),
                      ('faq.pay.q', 'faq.pay.a'), ('faq.cancel.q', 'faq.cancel.a'), ('q.5', 'a.5')]))
     o.append(cta(p, 'cta.title'))
@@ -656,8 +657,7 @@ def build_niche(folder, name_key, icon, color):
     pairs = [(f'faq.q{n}', f'faq.a{n}') for n in range(1, 5) if f'faq.q{n}' in uk]
     pairs += [('faq.data.q', 'faq.data.a'), ('faq.pay.q', 'faq.pay.a'), ('faq.cancel.q', 'faq.cancel.a')]
     o.append(faq(p, pairs))
-    others = ''.join(f'<a href="../{f}/" style="--c:{c}"><i></i>{p.t(k)}</a>' for f, k, _, c in NICHE_PAGES if f != folder)
-    o.append(f'<section class="sec-tight"><div class="wrap"><div class="others">{others}</div></div></section>\n')
+    o.append(PM.others_row(sys.modules[__name__], p, 'niche', folder))
     o.append(cta(p, 'cta.title'))
     o.append('</main>\n')
     o.append(footer(p))
@@ -706,6 +706,10 @@ def write(rel, text):
     print('wrote', rel, len(text))
 
 
+import pages_more as PM  # noqa: E402 — needs the helpers above
+PM.setup(sys.modules[__name__])
+
+
 def main():
     write('index.html', build_home())
     for folder, key, icon, color in NICHE_PAGES:
@@ -714,6 +718,7 @@ def main():
     for d in DOCS:
         write(f'{d[0]}/index.html', build_legal(d))
     urls = [''] + [f + '/' for f, _, _, _ in NICHE_PAGES] + [d[0] + '/' for d in DOCS]
+    urls += PM.build_all(sys.modules[__name__])
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join(f'  <url><loc>{SITE_URL}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')

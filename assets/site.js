@@ -121,6 +121,11 @@
       if (!exe) return
       release = { v: (data.tag_name || '').replace(/^v/, ''), mb: Math.round(exe.size / 1048576) }
       document.querySelectorAll('[data-dl]').forEach(a => { a.href = exe.browser_download_url })
+      // other platforms on /download/: match by file-name ending, skip names containing data-not
+      document.querySelectorAll('[data-asset]').forEach(a => {
+        const hit = (data.assets || []).find(x => x.name.endsWith(a.dataset.asset) && !(a.dataset.not && x.name.includes(a.dataset.not)))
+        if (hit) a.href = hit.browser_download_url
+      })
       updateDlMeta()
     } catch { /* keep the releases page link */ }
   }
@@ -156,5 +161,89 @@
   } else els.forEach(el => el.classList.add('in'))
 
   applyLang(lang)
+  // ── Download clicks → privacy-friendly analytics event (only if GoatCounter is enabled)
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('[data-dl]')
+    if (a && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'download-click', title: location.pathname, event: true })
+  })
+
+  // ── Savings calculator (home)
+  const calc = document.querySelector('[data-calc]')
+  if (calc) {
+    const prices = JSON.parse(calc.dataset.prices), names = JSON.parse(calc.dataset.names)
+    const fmt = n => '₴' + Math.round(n).toLocaleString('uk-UA').replace(/,/g, ' ')
+    const run = () => {
+      let now = 0
+      calc.querySelectorAll('.calc-row').forEach(r => {
+        const cb = r.querySelector('[data-tool]'), inp = r.querySelector('input[type=number]')
+        if (cb && cb.checked && inp) now += Math.max(0, parseFloat(inp.value) || 0)
+      })
+      const team = calc.querySelector('[data-team]').value
+      const fim = prices[team]
+      calc.querySelector('[data-now]').textContent = fmt(now)
+      calc.querySelector('[data-fim]').textContent = fmt(fim)
+      calc.querySelector('[data-plan]').textContent = names[team]
+      calc.querySelector('[data-save]').textContent = fmt(Math.max(0, now - fim) * 12)
+    }
+    calc.addEventListener('input', run)
+    calc.addEventListener('change', run)
+    run()
+  }
+
+  // ── Plan quiz (home)
+  const quiz = document.querySelector('[data-quiz]')
+  if (quiz) {
+    const prices = JSON.parse(quiz.dataset.prices)
+    const ans = {}
+    const res = quiz.querySelector('.qz-res')
+    const show = () => {
+      if (!(1 in ans && 2 in ans && 3 in ans)) { res.hidden = true; return }
+      const team = ans[1], biz = ans[2], need = ans[3]
+      const plan = team > 15 || biz > 10 ? 'enterprise' : team > 5 || biz > 2 ? 'holding' : team > 1 || biz === 2 ? 'business' : need ? 'pro' : 'free'
+      res.querySelector('[data-plan]').textContent = plan.toUpperCase()
+      res.querySelector('[data-price]').textContent = '₴' + prices[plan].toLocaleString('uk-UA') + (tr('pricing.per') || '')
+      res.querySelector('[data-why]').innerHTML = tr('qz.why.' + plan) || ''
+      res.hidden = false
+    }
+    quiz.querySelectorAll('.qz-q').forEach(q => q.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      q.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b))
+      ans[q.dataset.q] = +b.dataset.v
+      show()
+    })))
+    quiz.querySelector('[data-reset]').addEventListener('click', () => {
+      for (const k in ans) delete ans[k]
+      quiz.querySelectorAll('.qz-opts button').forEach(x => x.classList.remove('on'))
+      show()
+    })
+    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(show)))
+  }
+
+  // ── Changelog: list of releases from GitHub
+  const cl = document.querySelector('[data-changelog]')
+  if (cl) {
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+    const md = body => {
+      const items = []
+      const out = []
+      ;(body || '').split(/\r?\n/).forEach(line => {
+        const m = line.match(/^\s*[-*]\s+(.*)/)
+        if (m) items.push('<li>' + esc(m[1]) + '</li>')
+        else if (line.trim() && !/^#+\s/.test(line)) out.push('<p>' + esc(line.trim()) + '</p>')
+      })
+      return (items.length ? '<ul>' + items.join('') + '</ul>' : '') + out.join('')
+    }
+    fetch('https://api.github.com/repos/Fimaro-App/fimaro-releases/releases?per_page=15')
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(list => {
+        const loc = lang === 'en' ? 'en-GB' : lang === 'ru' ? 'ru-UA' : 'uk-UA'
+        cl.innerHTML = list.filter(r => !r.draft).map((r, i) => {
+          const d = new Date(r.published_at).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })
+          const body = md(r.body) || '<p>' + esc(tr('cl.empty') || '') + '</p>'
+          return `<article class="rel"><div class="rel-h"><b>${esc(r.tag_name || r.name)}</b><span>${d}</span>${i === 0 ? '<span class="new">latest</span>' : ''}</div>${body}</article>`
+        }).join('')
+      })
+      .catch(() => { cl.innerHTML = '<p class="muted">' + esc(tr('cl.err') || '') + '</p>' })
+  }
+
   loadRelease()
 })()
