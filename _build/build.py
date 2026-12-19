@@ -180,7 +180,7 @@ class Page:
 
 # Runs before paint so a dark page never flashes white.
 # Theme: the visitor's own choice, otherwise by the clock (light 07:00–18:59).
-# Season: New Year (21 Dec – 10 Jan), Halloween (24 Oct – 1 Nov), Easter
+# Season: New Year (19 Dec – 10 Jan), Halloween (24 Oct – 1 Nov), Easter
 # (Orthodox, a week before to the day after). ?season=newyear|halloween|easter|none
 # previews one; the visitor can switch the decorations off for that season.
 THEME_JS = ("<script>(function(){var d=document.documentElement,n=new Date(),t,s,off;"
@@ -188,7 +188,7 @@ THEME_JS = ("<script>(function(){var d=document.documentElement,n=new Date(),t,s
             "if(t!=='light'&&t!=='dark'){var h=n.getHours();t=h>=7&&h<19?'light':'dark'}d.dataset.theme=t;"
             "function ea(y){var a=y%4,b=y%7,c=y%19,e=(19*c+15)%30,f=(2*a+4*b-e+34)%7,m=Math.floor((e+f+114)/31),x=(e+f+114)%31+1;return new Date(y,m-1,x+13)}"
             "var m=n.getMonth()+1,x=n.getDate(),q=new URLSearchParams(location.search).get('season'),df=(n-ea(n.getFullYear()))/864e5;"
-            "s=q||((m==12&&x>=21)||(m==1&&x<=10)?'newyear':(m==10&&x>=24)||(m==11&&x==1)?'halloween':df>=-7&&df<2?'easter':'');"
+            "s=q||((m==12&&x>=19)||(m==1&&x<=10)?'newyear':(m==10&&x>=24)||(m==11&&x==1)?'halloween':df>=-7&&df<2?'easter':'');"
             "try{off=localStorage.getItem('fm-season-off')}catch(e){}"
             "if(s&&s!=='none'&&(q||off!==s+(n.getFullYear()-(m==1?1:0))))d.dataset.season=s"
             "})()</script>")
