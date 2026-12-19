@@ -821,3 +821,4 @@ p { margin: 0; }
 /* price inputs in the savings calculator: no spinner arrows */
 .calc-price input::-webkit-outer-spin-button, .calc-price input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .calc-price input { -moz-appearance: textfield; appearance: textfield; }
+.co b.nosave { font-size: 18px; line-height: 1.3; color: var(--muted); }

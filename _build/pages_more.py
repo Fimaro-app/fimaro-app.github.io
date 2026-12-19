@@ -284,9 +284,12 @@ def build_404(B):
 # ── Home blocks ────────────────────────────────────────────────────────────
 def savings_block(B, p):
     rows = ''.join(f'''<label class="calc-row"><input type="checkbox" data-tool{" checked" if on else ""}><span class="calc-name">{p.t(k)}</span>
-      <span class="calc-price"><input type="number" min="0" step="10" value="{v}" inputmode="numeric" aria-label="₴"><small>{p.t('sv.mo')}</small></span></label>'''
+      <span class="calc-price"><input type="number" min="0" step="10" value="{v}" inputmode="numeric" aria-label="₴"><small>{p.t('sv.seat')}</small></span></label>'''
                    for k, v, on in SAVINGS_TOOLS)
-    team = ''.join(f'<option value="{v}">{t}</option>' for v, t in ((1, '1'), (5, '2–5'), (15, '6–15'), (30, '16–30')))
+    # data-seats: the smallest team in the range — per-person prices are
+    # multiplied by it, so the estimate never overstates the saving.
+    team = ''.join(f'<option value="{v}" data-seats="{n}">{t}</option>' for v, n, t in ((1, 1, '1'), (5, 2, '2–5'), (15, 6, '6–15'), (30, 16, '16–30')))
+    p.raw('sv.nosave')
     prices = json.dumps({1: B.PLANS['pro']['m'], 5: B.PLANS['business']['m'], 15: B.PLANS['holding']['m'], 30: B.PLANS['enterprise']['m']})
     names = json.dumps({1: 'PRO', 5: 'BUSINESS', 15: 'HOLDING', 30: 'ENTERPRISE'})
     return f'''<section class="sec" id="savings">

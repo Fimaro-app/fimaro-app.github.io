@@ -178,12 +178,18 @@
         const cb = r.querySelector('[data-tool]'), inp = r.querySelector('input[type=number]')
         if (cb && cb.checked && inp) now += Math.max(0, parseFloat(inp.value) || 0)
       })
-      const team = calc.querySelector('[data-team]').value
+      const sel = calc.querySelector('[data-team]')
+      const team = sel.value
+      const seats = Number(sel.selectedOptions[0]?.dataset.seats) || 1
+      now *= seats // tools charge per person; Fimaro is one price for the team
       const fim = prices[team]
+      const save = (now - fim) * 12
       calc.querySelector('[data-now]').textContent = fmt(now)
       calc.querySelector('[data-fim]').textContent = fmt(fim)
       calc.querySelector('[data-plan]').textContent = names[team]
-      calc.querySelector('[data-save]').textContent = fmt(Math.max(0, now - fim) * 12)
+      const out = calc.querySelector('[data-save]')
+      out.textContent = save > 0 ? fmt(save) : (tr('sv.nosave') || '—')
+      out.classList.toggle('nosave', save <= 0)
     }
     calc.addEventListener('input', run)
     calc.addEventListener('change', run)
