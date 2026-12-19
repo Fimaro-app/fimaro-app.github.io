@@ -171,7 +171,7 @@ class Page:
     def script(self):
         keys = self.used | {'page.title', 'page.desc', 'dl.meta', 'pricing.day_note', 'pricing.year_note', 'pricing.free_note',
                             'season.newyear', 'season.halloween', 'season.easter', 'season.off',
-                            'season.ny.count', 'season.ny.came', 'season.days'}
+                            'season.ny.count', 'season.ny.came', 'season.days', 'season.ea.count', 'season.ea.reply'}
         data = {l: {k: v for k, v in self.T[l].items() if k in keys} for l in LANGS}
         return '<script>window.T=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '</script>'
 

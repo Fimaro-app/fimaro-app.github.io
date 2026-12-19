@@ -872,7 +872,34 @@ p { margin: 0; }
 .hw-fog i + i { animation-duration: 55s; animation-direction: reverse; opacity: .7; }
 @keyframes fog { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 900px) { .hw-moon { width: 120px; height: 120px; right: -20px; } .hw-web { transform: scale(.6); transform-origin: 0 0; } .hw-spider { left: 90px; } }
-@media (prefers-reduced-motion: reduce) { .garland .bulb ellipse, .hw-spider, .hw-fog i { animation: none; } }
+/* Easter: pysanky on ribbons, willow, a nest of eggs, embroidery ribbon */
+.ss-ea .hero::before {
+  background:
+    radial-gradient(620px 380px at 80% 26%, rgba(250, 204, 21, .20), transparent 70%),
+    radial-gradient(520px 320px at 14% 10%, rgba(244, 114, 182, .18), transparent 70%),
+    radial-gradient(420px 260px at 50% 0%, rgba(134, 239, 172, .14), transparent 70%);
+}
+.ea-eggs { position: absolute; left: 0; right: 0; top: 100%; height: 0; pointer-events: none; }
+.ea-eggs::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: repeating-linear-gradient(90deg, #C62828 0 14px, #FBC02D 14px 20px, #1B1B1B 20px 26px, #FBC02D 26px 32px); opacity: .85; }
+.ea-eggs .egg { position: absolute; top: 2px; display: flex; flex-direction: column; align-items: center; transform-origin: top center; animation: egg-swing 4s ease-in-out infinite; }
+.ea-eggs .egg i { width: 1px; background: #8D6E63; }
+.ea-eggs .egg svg { display: block; margin-top: -1px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+@keyframes egg-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.ea-willow { position: absolute; left: -6px; top: 0; pointer-events: none; transform-origin: 0 0; animation: willow 8s ease-in-out infinite; opacity: .95; }
+.ea-willow svg { display: block; }
+@keyframes willow { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(2.5deg); } }
+.ea-nest { position: absolute; left: -26px; bottom: -22px; z-index: 3; pointer-events: none; }
+.ea-nest .eggs { display: flex; align-items: flex-end; padding: 0 14px 10px; position: relative; }
+.ea-nest .eggs svg { display: block; margin: 0 -5px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.ea-nest .eggs svg:nth-child(1) { transform: rotate(-14deg); } .ea-nest .eggs svg:nth-child(3) { transform: rotate(12deg); }
+.ea-nest .eggs::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; border-radius: 0 0 60px 60px / 0 0 26px 26px;
+  background: repeating-linear-gradient(160deg, #A1887F 0 3px, #8D6E63 3px 6px, #BCAAA4 6px 8px); box-shadow: 0 6px 12px -6px rgba(0,0,0,.4); }
+.ea-ribbon { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; pointer-events: none; opacity: .85;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cpath d='M18 1l8 8-8 8-8-8z' fill='%23C62828'/%3E%3Cpath d='M18 5l4 4-4 4-4-4z' fill='%231B1B1B'/%3E%3Cpath d='M0 9l4-4 4 4-4 4zM28 9l4-4 4 4-4 4z' fill='%231B1B1B'/%3E%3Ccircle cx='9' cy='3' r='1.4' fill='%23C62828'/%3E%3Ccircle cx='27' cy='15' r='1.4' fill='%23C62828'/%3E%3Ccircle cx='9' cy='15' r='1.4' fill='%23C62828'/%3E%3Ccircle cx='27' cy='3' r='1.4' fill='%23C62828'/%3E%3C/svg%3E") repeat-x center / 36px 18px; }
+[data-theme="dark"] .ea-ribbon { filter: brightness(1.25); }
+.season-hat .ea-mark { transform: rotate(16deg) translate(6px, 4px); }
+@media (max-width: 900px) { .ea-willow { transform: scale(.6); animation: none; } .ea-nest { transform: scale(.75); transform-origin: left bottom; left: -10px; } }
+@media (prefers-reduced-motion: reduce) { .garland .bulb ellipse, .hw-spider, .hw-fog i, .ea-eggs .egg, .ea-willow { animation: none; } }
 
 .season-chip { position: fixed; left: 18px; bottom: 18px; z-index: 60; display: inline-flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 18px !important; border-radius: 999px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); font: 700 14px/1.2 var(--body); color: var(--ink); animation: chip-in .5s ease both .6s; }
 .season-ic { font-size: 26px; line-height: 1; }

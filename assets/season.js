@@ -209,18 +209,105 @@
   // ═══ Easter ═════════════════════════════════════════════════════════════
   if (season === 'easter') {
     root.classList.add('ss-ea')
-    const PETAL = ['#F9A8D4', '#FBCFE8', '#FDE68A', '#C4B5FD']
+    let uid = 0
+    // A pysanka: egg shape with ornament bands (diamonds, zigzag, dots).
+    const PALETTES = [['#C62828', '#FBC02D', '#1B1B1B'], ['#1565C0', '#FFFFFF', '#FBC02D'], ['#2E7D32', '#FBC02D', '#C62828'],
+                      ['#6A1B9A', '#F48FB1', '#FFFFFF'], ['#E65100', '#1B1B1B', '#FFF3E0']]
+    const pysanka = (pal, w) => {
+      const id = 'pk' + (uid++), [a, b, c] = pal
+      return '<svg viewBox="0 0 40 52" width="' + w + '" height="' + (w * 1.3).toFixed(1) + '"><defs><clipPath id="' + id + '"><path d="M20 1C30 1 38 18 38 31S30 51 20 51 2 44 2 31 10 1 20 1z"/></clipPath></defs>'
+        + '<g clip-path="url(#' + id + ')"><rect width="40" height="52" fill="' + a + '"/>'
+        + '<rect y="17" width="40" height="3" fill="' + b + '"/><rect y="33" width="40" height="3" fill="' + b + '"/>'
+        + '<path d="M0 27l4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5 4 5" fill="none" stroke="' + c + '" stroke-width="2"/>'
+        + '<path d="M20 4l5 6-5 6-5-6z M20 38l5 6-5 6-5-6z" fill="' + b + '"/><circle cx="20" cy="10" r="1.6" fill="' + c + '"/><circle cx="20" cy="44" r="1.6" fill="' + c + '"/>'
+        + '<circle cx="8" cy="11" r="1.3" fill="' + b + '"/><circle cx="32" cy="11" r="1.3" fill="' + b + '"/><circle cx="8" cy="43" r="1.3" fill="' + b + '"/><circle cx="32" cy="43" r="1.3" fill="' + b + '"/></g>'
+        + '<path d="M20 1C30 1 38 18 38 31S30 51 20 51 2 44 2 31 10 1 20 1z" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/>'
+        + '<ellipse cx="13" cy="16" rx="3" ry="6" fill="#fff" opacity=".28" transform="rotate(20 13 16)"/></svg>'
+    }
+
+    // Pysanky hanging on ribbons under the header, gently swinging.
+    document.querySelectorAll('.nav').forEach(nav => {
+      const g = el('div', 'ea-eggs')
+      g.setAttribute('aria-hidden', 'true')
+      nav.appendChild(g)
+      const build = () => {
+        const W = nav.clientWidth, step = W < 700 ? 90 : 120
+        let html = ''
+        for (let x = step / 2, k = 0; x < W; x += step, k++) {
+          const len = 10 + (k % 3) * 9
+          html += '<span class="egg" style="left:' + x + 'px;animation-delay:' + (-(k * 0.7) % 4).toFixed(2) + 's"><i style="height:' + len + 'px"></i>' + pysanka(PALETTES[k % PALETTES.length], 18) + '</span>'
+        }
+        g.innerHTML = html
+      }
+      build()
+      let to
+      addEventListener('resize', () => { clearTimeout(to); to = setTimeout(build, 150) })
+      cleanup.push(() => g.remove())
+    })
+
+    const hero = document.querySelector('.hero')
+    if (hero) {
+      // Pussy-willow branch (верба) in the corner, swaying.
+      let catkins = ''
+      const stems = [['M0 30 C60 40 120 70 190 150', 0.0], ['M0 10 C80 10 150 30 230 90', 0.35], ['M0 60 C40 80 70 120 100 200', 0.6]]
+      const paths = stems.map(([d]) => '<path d="' + d + '" fill="none" stroke="#6D4C41" stroke-width="2.4" stroke-linecap="round"/>').join('')
+      const pts = [[30, 33, 20], [62, 42, -10], [95, 58, 25], [128, 80, -15], [160, 112, 30], [40, 10, 30], [85, 14, -20], [130, 24, 25], [175, 45, -15], [210, 72, 20], [22, 72, 40], [45, 104, -20], [64, 140, 35], [84, 174, -10]]
+      for (const [x, y, r] of pts) catkins += '<ellipse cx="' + x + '" cy="' + y + '" rx="5.5" ry="8.5" fill="url(#ea-cat)" transform="rotate(' + r + ' ' + x + ' ' + y + ')"/><path d="M' + (x - 3) + ' ' + (y + 6) + 'q3 3 6 0" fill="none" stroke="#8D6E63" stroke-width="1.4"/>'
+      const willow = el('div', 'ea-willow', '<svg viewBox="0 0 240 210" width="240" height="210"><defs><radialGradient id="ea-cat" cx="40%" cy="35%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9C3BC"/></radialGradient></defs>' + paths + catkins + '</svg>')
+      // Painted eggs in a little nest by the hero picture.
+      const nest = el('div', 'ea-nest', '<div class="eggs">' + pysanka(PALETTES[0], 34) + pysanka(PALETTES[1], 40) + pysanka(PALETTES[2], 32) + '</div>')
+      // Embroidery (вишивка) ribbon along the bottom of the hero.
+      const ribbon = el('div', 'ea-ribbon')
+      for (const e of [willow, ribbon]) { e.setAttribute('aria-hidden', 'true'); hero.appendChild(e); cleanup.push(() => e.remove()) }
+      const visual = hero.querySelector('.hero-visual')
+      if (visual) { nest.setAttribute('aria-hidden', 'true'); visual.appendChild(nest); cleanup.push(() => nest.remove()) }
+    }
+
+    // Petals drifting down, and now and then a butterfly crossing.
+    const PETAL = ['#F9A8D4', '#FBCFE8', '#FDE68A', '#C4B5FD', '#FFFFFF']
     particles(
-      (w, h, first) => ({ x: rnd(0, w), y: first ? rnd(-h, h) : -20, s: rnd(4, 9), vy: rnd(0.4, 1.1), rot: rnd(0, 6.28), vr: rnd(-0.02, 0.02), ph: rnd(0, 6.28), c: PETAL[Math.floor(Math.random() * PETAL.length)] }),
-      (ctx, p, t, w, h) => {
-        p.y += p.vy; p.x += Math.sin(t / 1300 + p.ph) * 0.6; p.rot += p.vr
-        if (p.y > h + 20) return false
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot)
-        ctx.beginPath(); ctx.ellipse(0, 0, p.s * 0.55, p.s, 0, 0, 6.283)
-        ctx.fillStyle = p.c; ctx.globalAlpha = 0.8; ctx.fill(); ctx.restore()
+      (w, h, first) => {
+        if (Math.random() < 0.1) {
+          const dir = Math.random() < 0.5 ? 1 : -1
+          return { fly: true, dir, x: first ? rnd(0, w) : (dir > 0 ? -40 : w + 40), y: rnd(90, h * 0.8), v: rnd(0.6, 1.2) * dir, ph: rnd(0, 6.28), s: rnd(9, 14), c: ['#F472B6', '#FBBF24', '#60A5FA', '#A78BFA'][Math.floor(Math.random() * 4)] }
+        }
+        return { fly: false, x: rnd(0, w), y: first ? rnd(-h, h) : -20, s: rnd(4, 8), vy: rnd(0.35, 0.95), rot: rnd(0, 6.28), vr: rnd(-0.02, 0.02), ph: rnd(0, 6.28), c: PETAL[Math.floor(Math.random() * PETAL.length)] }
       },
-      { per: 22, max: 60 },
+      (ctx, p, t, w, h) => {
+        ctx.save()
+        if (p.fly) {
+          p.x += p.v
+          const y = p.y + Math.sin(t / 500 + p.ph) * 18
+          if (p.x < -60 || p.x > w + 60) { ctx.restore(); return false }
+          const k = Math.abs(Math.sin(t / 90 + p.ph)) * 0.75 + 0.25
+          ctx.translate(p.x, y); ctx.scale(k * p.dir, 1)
+          ctx.fillStyle = p.c; ctx.globalAlpha = 0.85
+          ctx.beginPath(); ctx.ellipse(-p.s * 0.55, -p.s * 0.3, p.s * 0.6, p.s * 0.45, -0.5, 0, 6.283); ctx.ellipse(p.s * 0.55, -p.s * 0.3, p.s * 0.6, p.s * 0.45, 0.5, 0, 6.283); ctx.fill()
+          ctx.beginPath(); ctx.ellipse(-p.s * 0.4, p.s * 0.3, p.s * 0.35, p.s * 0.28, 0.4, 0, 6.283); ctx.ellipse(p.s * 0.4, p.s * 0.3, p.s * 0.35, p.s * 0.28, -0.4, 0, 6.283); ctx.fill()
+          ctx.globalAlpha = 1; ctx.fillStyle = '#3F2D20'; ctx.fillRect(-0.8, -p.s * 0.5, 1.6, p.s)
+          ctx.restore(); return
+        }
+        p.y += p.vy; p.x += Math.sin(t / 1300 + p.ph) * 0.6; p.rot += p.vr
+        if (p.y > h + 20) { ctx.restore(); return false }
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot)
+        ctx.beginPath(); ctx.ellipse(0, 0, p.s * 0.55, p.s, 0, 0, 6.283)
+        ctx.fillStyle = p.c; ctx.globalAlpha = dark() ? 0.75 : 0.9; ctx.fill()
+        if (p.c === '#FFFFFF') { ctx.strokeStyle = 'rgba(219,39,119,.25)'; ctx.stroke() }
+        ctx.restore()
+      },
+      { per: 24, max: 56 },
     )
-    chip('🐣', 'season.easter')
+
+    hat(pysanka(PALETTES[0], 16).replace('<svg ', '<svg class="ea-mark" '))
+
+    // Before Easter: days left; on the day and after: the answer.
+    chip('🧺', 'season.easter', small => {
+      const now = new Date(), y = now.getFullYear()
+      const a = y % 4, b = y % 7, c = y % 19, e = (19 * c + 15) % 30, f = (2 * a + 4 * b - e + 34) % 7
+      const m = Math.floor((e + f + 114) / 31), d = (e + f + 114) % 31 + 1
+      const day = new Date(y, m - 1, d + 13)
+      const left = Math.ceil((day - new Date(y, now.getMonth(), now.getDate())) / 864e5)
+      small.textContent = left > 0 ? (tr('season.ea.count') || '') + ' ' + left + ' ' + (tr('season.days') || '') : (tr('season.ea.reply') || '')
+    })
   }
 })()
