@@ -490,12 +490,7 @@ def build_home():
 
 <section class="sec" id="features">
   <div class="wrap">
-    <div class="compare">
-      <div class="cmp bad rv"><h3>{ic('x')}{p.t('cmp.bad')}</h3><ul>{''.join(f'<li>{ic("x")}{p.t(f"cmp.b{i}")}</li>' for i in range(1, 5))}</ul></div>
-      <div class="cmp good rv"><h3><img class="brand-mark" style="width:28px;height:28px" src="{p.url('assets/logo-mark.png')}" alt="" width="34" height="34">{p.t('cmp.good')}</h3><ul>{''.join(f'<li>{ic("check")}{p.t(f"cmp.g{i}")}</li>' for i in range(1, 5))}</ul></div>
-    </div>
-
-    <div class="feat" style="margin-top:140px">
+    <div class="feat">
       <div class="feat-text rv">{p.t('f1.tag', 'span', 'eyebrow')}{p.t('f1.title', 'h2')}{p.t('f1.sub', 'p', 'lead')}{li_checks(p, ['f1.b1', 'f1.b2', 'f1.b3', 'f1.b4'])}</div>
       <div class="stage rv">{invoice_doc(p)}
         <div class="mini" style="left:18px;bottom:18px"><span class="ic amber" style="background:var(--amber-soft);color:#B45309">{ic('bell')}</span><div>{p.t('mk.rem')}{p.t('mk.rem.s', 'small')}</div></div>
@@ -515,7 +510,7 @@ def build_home():
 </section>
 ''')
     # 12-column grid: 8+4 / 4+4+4 / 8+4
-    order = [('kanban', 'b.1', 'w8 dark'), ('box', 'b.2', ''), ('users', 'b.3', ''), ('file', 'b.4', ''), ('truck', 'b.5', ''), ('chart', 'b.6', 'w12')]
+    order = [('kanban', 'b.1', 'w8'), ('box', 'b.2', ''), ('users', 'b.3', ''), ('file', 'b.4', ''), ('truck', 'b.5', ''), ('chart', 'b.6', 'w12')]
     bento = ''.join(f'<div class="cell {c} rv"><div class="ico">{ic(i)}</div>{p.t(k + ".t", "h3")}{p.t(k + ".d", "p")}</div>' for i, k, c in order)
     o.append(f'''<section class="sec sec-soft">
   <div class="wrap">
@@ -524,35 +519,24 @@ def build_home():
   </div>
 </section>
 ''')
-    ncards = ''.join(f'''<a class="niche rv" href="{f}/" style="--c:{c}"><div><span class="ico">{ic(i)}</span></div>
-        <div>{p.t(k, 'h3')}{p.t('n.' + f, 'p')}</div><span class="go">{p.t('n.go')}{ic('arrow')}</span></a>''' for f, k, i, c in NICHE_PAGES)
+    xniches = list(NICHE_PAGES) + [(n['path'], n['name'], XM.NEW_ICONS.get(n['path'], 'sparkle'), n['color']) for n in PM.NEW_NICHES]
     o.append(f'''<section class="sec" id="niches">
   <div class="wrap">
     <div class="head rv">{p.t('n.tag', 'span', 'eyebrow')}{p.t('n.title', 'h2')}{p.t('n.sub', 'p', 'lead')}</div>
-    <div class="niches">{ncards}</div>
-    {PM.niche_chips(sys.modules[__name__], p)}
-    {p.t('n.more', 'p', 'muted', 'style="text-align:center;margin-top:24px;font-weight:600"')}
+    {XM.explorer_block(sys.modules[__name__], p, xniches)}
   </div>
 </section>
-
-<section class="sec sec-dark">
-  <div class="wrap sec-grid">
-    <div class="rv">{p.t('s.tag', 'span', 'eyebrow')}<div style="height:18px"></div>{p.t('s.title', 'h2')}<div style="height:18px"></div>{p.t('s.sub', 'p', 'lead')}</div>
-    <div class="shield-list">{''.join(f'<div class="shield rv"><div class="ico">{ic(i)}</div>{p.t(f"s.{n}.t", "b")}{p.t(f"s.{n}.d", "p")}</div>' for n, i in ((1, 'shield'), (2, 'key'), (3, 'monitor'), (4, 'users')))}</div>
-  </div>
-</section>
-
 <section class="sec">
   <div class="wrap">
     <div class="head rv">{p.t('h.tag', 'span', 'eyebrow')}{p.t('h.title', 'h2')}</div>
     <div class="steps">{''.join(f'<div class="step rv">{p.t(f"h.{n}.t", "h3")}{p.t(f"h.{n}.d", "p")}</div>' for n in (1, 2, 3))}</div>
+    <div class="steps-cta rv">{dl_buttons(p)}</div>
   </div>
 </section>
 ''')
     B = sys.modules[__name__]
     o.append(PM.savings_block(B, p))
     o.append(pricing(p))
-    o.append(PM.quiz_block(B, p))
     o.append(PM.reviews_block(B, p))
     o.append(faq(p, [('q.1', 'a.1'), ('q.2', 'a.2'), ('faq.data.q', 'faq.data.a'), ('q.3', 'a.3'), ('q.4', 'a.4'),
                      ('faq.pay.q', 'faq.pay.a'), ('faq.cancel.q', 'faq.cancel.a'), ('q.5', 'a.5')]))
@@ -650,6 +634,7 @@ def build_niche(folder, name_key, icon, color):
   <div class="wrap">
     <div class="head rv">{p.t('how.title', 'h2')}</div>
     <div class="steps">{''.join(f'<div class="step rv">{p.t(f"how.s{n}.title", "h3")}{p.t(f"how.s{n}.desc", "p")}</div>' for n in (1, 2, 3))}</div>
+    <div class="steps-cta rv">{dl_buttons(p)}</div>
   </div>
 </section>
 ''')
@@ -708,6 +693,8 @@ def write(rel, text):
 
 import pages_more as PM  # noqa: E402 — needs the helpers above
 PM.setup(sys.modules[__name__])
+import explorer as XM  # noqa: E402
+XM.setup(sys.modules[__name__])
 
 
 def main():

@@ -104,6 +104,7 @@ def build_landing(B, pg):
   <div class="wrap">
     <div class="head rv">{p.t('how.title', 'h2')}</div>
     <div class="steps">{''.join(f'<div class="step rv">{p.t(f"how.s{n}.title", "h3")}{p.t(f"how.s{n}.desc", "p")}</div>' for n in (1, 2, 3))}</div>
+    <div class="steps-cta rv">{B.dl_buttons(p)}</div>
   </div>
 </section>
 ''')

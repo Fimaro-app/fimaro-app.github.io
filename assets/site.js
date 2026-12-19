@@ -245,5 +245,28 @@
       .catch(() => { cl.innerHTML = '<p class="muted">' + esc(tr('cl.err') || '') + '</p>' })
   }
 
+  // ── Niche explorer: a tab per niche; its modules light up in the grid below.
+  document.querySelectorAll('[data-explorer]').forEach(box => {
+    let sets = {}
+    try { sets = JSON.parse(box.dataset.mods) } catch (e) { return }
+    const tabs = box.querySelectorAll('[data-niche]')
+    const mods = box.querySelectorAll('[data-mod]')
+    const count = box.querySelector('[data-xm-count]')
+    const link = box.querySelector('[data-xm-link]')
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      const id = tab.dataset.niche
+      const on = new Set(sets[id] || [])
+      tabs.forEach(t => { const sel = t === tab; t.classList.toggle('on', sel); t.setAttribute('aria-selected', sel ? 'true' : 'false') })
+      mods.forEach(m => {
+        const was = m.classList.contains('on')
+        const now = on.has(m.dataset.mod)
+        m.classList.toggle('on', now)
+        if (now && !was) { m.classList.add('pop'); setTimeout(() => m.classList.remove('pop'), 300) }
+      })
+      if (count) count.textContent = on.size
+      if (link) link.href = id + '/'
+    }))
+  })
+
   loadRelease()
 })()
