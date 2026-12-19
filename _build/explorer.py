@@ -51,9 +51,12 @@ MODULES = [
 ]
 
 TEXT = {
-    'uk': {'xm.count': 'модулів увімкнеться', 'xm.go': 'Детальніше про нішу', 'xm.hint': 'Решту модулів можна ввімкнути будь-коли в налаштуваннях.'},
-    'ru': {'xm.count': 'модулей включится', 'xm.go': 'Подробнее о нише', 'xm.hint': 'Остальные модули можно включить в любой момент в настройках.'},
-    'en': {'xm.count': 'modules switch on', 'xm.go': 'More about this industry', 'xm.hint': 'Any other module can be switched on later in settings.'},
+    'uk': {'season.newyear': 'З Новим роком і Різдвом!', 'season.halloween': 'Щасливого Хелловіну!', 'season.easter': 'Христос воскрес!', 'season.off': 'Вимкнути святкове оформлення',
+           'xm.count': 'модулів увімкнеться', 'xm.go': 'Детальніше про нішу', 'xm.hint': 'Решту модулів можна ввімкнути будь-коли в налаштуваннях.'},
+    'ru': {'season.newyear': 'С Новым годом и Рождеством!', 'season.halloween': 'Счастливого Хеллоуина!', 'season.easter': 'Христос воскресе!', 'season.off': 'Выключить праздничное оформление',
+           'xm.count': 'модулей включится', 'xm.go': 'Подробнее о нише', 'xm.hint': 'Остальные модули можно включить в любой момент в настройках.'},
+    'en': {'season.newyear': 'Happy holidays and a happy New Year!', 'season.halloween': 'Happy Halloween!', 'season.easter': 'Happy Easter!', 'season.off': 'Turn off holiday decorations',
+           'xm.count': 'modules switch on', 'xm.go': 'More about this industry', 'xm.hint': 'Any other module can be switched on later in settings.'},
 }
 
 

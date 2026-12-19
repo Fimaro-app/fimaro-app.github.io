@@ -28,12 +28,14 @@
   document.querySelectorAll('[data-theme-toggle]').forEach(b => b.addEventListener('click', () => {
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true)
   }))
-  const mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)')
-  if (mq && mq.addEventListener) mq.addEventListener('change', e => {
+  // No saved choice: follow the clock (light 07:00–18:59, dark otherwise),
+  // re-checked every few minutes so an open tab darkens in the evening.
+  const byClock = () => { const h = new Date().getHours(); return h >= 7 && h < 19 ? 'light' : 'dark' }
+  setInterval(() => {
     let saved = null
     try { saved = localStorage.getItem(THEME_KEY) } catch (err) {}
-    if (!saved) setTheme(e.matches ? 'dark' : 'light', false)
-  })
+    if (saved !== 'light' && saved !== 'dark' && root.dataset.theme !== byClock()) setTheme(byClock(), false)
+  }, 5 * 60 * 1000)
 
   // ── Legal pages: the sidebar shows one section at a time (deep links via #id).
   const legal = document.querySelector('.legal')
@@ -273,6 +275,54 @@
       if (link) link.href = id + '/'
     }))
   })
+
+  // ── Holiday decorations: the <head> script set data-season (newyear,
+  // halloween, easter). A few drifting symbols plus a greeting the visitor
+  // can close; closing hides them until the same holiday next year.
+  const season = root.dataset.season
+  // Plain SVG shapes, not colour emoji: animated emoji layers stop some
+  // browsers from painting the page underneath.
+  const svg = (body, vb = '0 0 24 24') => '<svg viewBox="' + vb + '" width="1em" height="1em">' + body + '</svg>'
+  const BAT = svg('<path fill="#1F1530" stroke="#A78BFA" stroke-width=".6" d="M12 9c.8-1.4 1.6-1.6 2-1 .3-.6.9-.9 1.4-.5 1.5-1.6 4.3-2 7.6-.5-2 .6-3 2-3 3.6-1.3-.7-2.6-.5-3.4.5-.9-.6-2-.3-2.6.6-.7-.3-1.4-.2-2 .5-.6-.7-1.3-.8-2-.5-.6-.9-1.7-1.2-2.6-.6-.8-1-2.1-1.2-3.4-.5 0-1.6-1-3-3-3.6 3.3-1.5 6.1-1.1 7.6.5.5-.4 1.1-.1 1.4.5.4-.6 1.2-.4 2 1z"/>')
+  const PUMPKIN = svg('<path fill="#F97316" d="M12 7c5 0 8 2.6 8 6.5S17 20 12 20s-8-2.6-8-6.5S7 7 12 7z"/><path fill="none" stroke="#C2410C" stroke-width="1" d="M12 7c-2 2-2 11 0 13M12 7c2 2 2 11 0 13M7.5 8.5c-1.5 3-1.5 8 0 10.5M16.5 8.5c1.5 3 1.5 8 0 10.5"/><path fill="#65A30D" d="M11.4 3.5h1.4l-.2 4h-1z"/>')
+  const PETAL = svg('<g fill="#F9A8D4">' + [0, 72, 144, 216, 288].map(a => '<ellipse cx="12" cy="7" rx="3" ry="5" transform="rotate(' + a + ' 12 12)"/>').join('') + '</g><circle cx="12" cy="12" r="2.4" fill="#FACC15"/>')
+  const EGG = svg('<path fill="#FDE68A" d="M12 3c3.6 0 6.5 6 6.5 10.5S15.6 21 12 21s-6.5-3-6.5-7.5S8.4 3 12 3z"/><path fill="none" stroke="#EC4899" stroke-width="1.3" d="M6 12l2-1.5 2 1.5 2-1.5 2 1.5 2-1.5 2 1.5"/><circle cx="9.5" cy="16" r="1" fill="#22C55E"/><circle cx="14.5" cy="16" r="1" fill="#3B82F6"/>')
+  const FX = { newyear: { sym: ['❄', '❅', '❆'], n: 34, kind: 'fall', icon: '🎄' },
+               halloween: { sym: [BAT, PUMPKIN, BAT], n: 14, kind: 'fall', slow: true, icon: '🎃', html: true },
+               easter: { sym: [PETAL, PETAL, EGG], n: 18, kind: 'fall', icon: '🐣', html: true } }[season]
+  if (FX) {
+    const layer = document.createElement('div')
+    layer.className = 'season-fx ' + FX.kind
+    layer.setAttribute('aria-hidden', 'true')
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      for (let i = 0; i < FX.n; i++) {
+        const el = document.createElement('i')
+        if (FX.html) el.innerHTML = FX.sym[i % FX.sym.length]
+        else el.textContent = FX.sym[i % FX.sym.length]
+        el.style.left = (Math.random() * 100).toFixed(2) + '%'
+        el.style.fontSize = ((FX.html ? 16 : 10) + Math.random() * 12).toFixed(0) + 'px'
+        el.style.animationDuration = (FX.slow ? 16 + Math.random() * 12 : 9 + Math.random() * 9).toFixed(1) + 's'
+        el.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's'
+        el.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2)
+        layer.appendChild(el)
+      }
+    }
+    document.body.appendChild(layer)
+    const chip = document.createElement('div')
+    chip.className = 'season-chip'
+    chip.innerHTML = '<span class="season-ic"></span><span data-i18n="season.' + season + '"></span><button type="button">×</button>'
+    chip.querySelector('.season-ic').textContent = FX.icon
+    chip.querySelector('[data-i18n]').textContent = tr('season.' + season) || ''
+    const btn = chip.querySelector('button')
+    btn.title = btn.ariaLabel = tr('season.off') || ''
+    btn.addEventListener('click', () => {
+      const now = new Date()
+      try { localStorage.setItem('fm-season-off', season + (now.getFullYear() - (now.getMonth() === 0 ? 1 : 0))) } catch (e) {}
+      delete root.dataset.season
+      layer.remove(); chip.remove()
+    })
+    document.body.appendChild(chip)
+  }
 
   loadRelease()
 })()
