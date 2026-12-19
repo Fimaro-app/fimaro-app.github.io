@@ -55,6 +55,7 @@ _P = {
     'instagram': '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
     'xlogo': '<path fill="currentColor" stroke="none" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.18h1.7L7.4 4.73H5.58z"/>',
     'threads': '<path d="M19 7.5C17.7 4.5 15.2 3 12 3 7 3 4 6.5 4 12s3 9 8 9c4 0 7-2.4 7-6 0-3-2.2-4.8-5.6-4.8-3 0-4.6 1.6-4.6 3.4 0 1.8 1.5 3 3.4 3 3 0 4.3-2.3 4.3-6.6"/>',
+    'tiktok': '<path fill="currentColor" stroke="none" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/>',
     'github': '<path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>',
 }
 
@@ -354,7 +355,7 @@ def footer(p):
     far = home if p.solo else ''
     soc = [('https://t.me/fimaroapp_official', 'telegram', 'Telegram'), ('https://www.instagram.com/fimaro.app/', 'instagram', 'Instagram'),
            ('https://x.com/fimaroapp', 'xlogo', 'X'), ('https://www.threads.com/@fimaro.app', 'threads', 'Threads'),
-           ('https://github.com/Fimaro-App', 'github', 'GitHub')]
+           ('https://www.tiktok.com/@fimaro.app', 'tiktok', 'TikTok'), ('https://github.com/Fimaro-App', 'github', 'GitHub')]
     socials = ''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ic(i)}</a>' for u, i, n in soc)
     return f'''<footer class="foot">
   <div class="wrap">

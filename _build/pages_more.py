@@ -382,7 +382,7 @@ def footer_cols(B, p):
         return f'<div><h4>{p.t(h)}</h4><ul>' + ''.join(f'<li><a href="{u}">{p.t(k)}</a></li>' for u, k in items) + extra + '</ul></div>'
     social = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for u, n in
                      ((TG, 'Telegram'), ('https://www.instagram.com/fimaro.app/', 'Instagram'), ('https://x.com/fimaroapp', 'X'),
-                      ('https://www.threads.com/@fimaro.app', 'Threads')))
+                      ('https://www.threads.com/@fimaro.app', 'Threads'), ('https://www.tiktok.com/@fimaro.app', 'TikTok')))
     return col('foot.product', prod) + col('foot.features', feats) + col('foot.niches', niches) + col('foot.res', res, social)
 
 
